@@ -37,7 +37,8 @@ export default function HalliGalliPlay({
   const [windowPct, setWindowPct] = useState(100);
   const [timeLeft, setTimeLeft] = useState(null);
   const [autoFlipLeft, setAutoFlipLeft] = useState(null);
-  const [busy, setBusy] = useState(false);
+  const [bellBusy, setBellBusy] = useState(false);
+  const [flipBusy, setFlipBusy] = useState(false);
 
   const resolveCalledRef = useRef(false);
   const overlayTimerRef = useRef(null);
@@ -200,8 +201,8 @@ export default function HalliGalliPlay({
   }, [last_bell_winner_id, bell_correct, phase]);
 
   const handleBell = async () => {
-    if (busy || isBellResolving) return;
-    setBusy(true);
+    if (bellBusy || isBellResolving) return;
+    setBellBusy(true);
     let won = false;
     try {
       const result = await doRingBell(roomId, myId);
@@ -212,7 +213,7 @@ export default function HalliGalliPlay({
         setBellFeedback('second');
         setTimeout(() => setBellFeedback(null), 1200);
       } else if (result === 'first') {
-        won = true; // busy를 유지해 실시간 업데이트 전 이중 RPC 방지
+        won = true; // bellBusy를 유지해 실시간 업데이트 전 이중 RPC 방지
         // resolveCalledRef 선점 → useEffect 중복 호출 방지
         resolveCalledRef.current = true;
         const secondPlaceOn = options?.secondPlace;
@@ -220,24 +221,24 @@ export default function HalliGalliPlay({
         setTimeout(() => doResolveBell(roomId), delay);
       }
     } finally {
-      if (!won) setBusy(false);
+      if (!won) setBellBusy(false);
       // won=true 이면 phase가 playing으로 돌아올 때 아래 useEffect에서 해제
     }
   };
 
-  // bell_winner가 됐을 때 busy를 유지했다가 라운드 종료 후 해제
+  // bell_winner가 됐을 때 bellBusy를 유지했다가 라운드 종료 후 해제
   useEffect(() => {
-    if (phase === 'playing') setBusy(false);
+    if (phase === 'playing') setBellBusy(false);
   }, [phase]);
 
   const handleFlip = async () => {
-    if (!isMyTurn || busy || isBellResolving) return;
+    if (!isMyTurn || flipBusy || isBellResolving) return;
     if ((gameState.decks?.[myId]?.length ?? 0) === 0) return;
-    setBusy(true);
+    setFlipBusy(true);
     try {
       await doFlipCard(roomId, myId);
     } finally {
-      setBusy(false);
+      setFlipBusy(false);
     }
   };
 
@@ -281,7 +282,7 @@ export default function HalliGalliPlay({
   }
 
   const gridClass = `hg-players-grid n${Math.min(turn_order?.length ?? 2, 4)}`;
-  const canFlip = isMyTurn && !isBellResolving && (gameState.decks?.[myId]?.length ?? 0) > 0;
+  const canFlip = isMyTurn && !isBellResolving && !flipBusy && (gameState.decks?.[myId]?.length ?? 0) > 0;
 
   return (
     <div className="hg-page">
@@ -442,14 +443,14 @@ export default function HalliGalliPlay({
           <button
             className="hg-bell-btn"
             onClick={handleBell}
-            disabled={busy || phase !== 'playing'}
+            disabled={bellBusy || phase !== 'playing'}
           >
             🔔 <span className="hg-bell-btn-text">벨!</span>
           </button>
           <button
             className={`hg-flip-btn${isMyTurn && !isBellResolving ? ' hg-flip-btn-active' : ''}`}
             onClick={handleFlip}
-            disabled={!canFlip || busy}
+            disabled={!canFlip || flipBusy}
           >
             {isMyTurn ? '카드 뒤집기 ▶' : `${players.find((p) => p.id === currentTurnId)?.player_name ?? '?'} 차례`}
           </button>
