@@ -70,6 +70,11 @@ const Mandalart = () => {
   const flushTextLogRef = useRef(() => {});
   const [logOpen, setLogOpen] = useState(false);
   const [lockNotice, setLockNotice] = useState(null); // { reason: 'sub', sectorIndex } — 세부 목표 없는 영역의 실천 과제 클릭
+  // 간략히/자세히 보기 (모바일·태블릿 전용)
+  const [viewMode, setViewMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 1180 ? 'compact' : 'detail'
+  );
+  const [compactSector, setCompactSector] = useState(null); // null = 중앙 3×3, 0~8(4제외) = 해당 외부 섹터
 
   // 마운트 시 데이터 로드
   useEffect(() => {
@@ -142,6 +147,7 @@ const Mandalart = () => {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        if (compactSector !== null) { setCompactSector(null); return; }
         if (focusSector !== null) { setFocusSector(null); return; }
         setSettingsOpen(false);
         setLogOpen(false);
@@ -153,7 +159,7 @@ const Mandalart = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [focusSector]);
+  }, [focusSector, compactSector]);
 
   // 외부 클릭 시 컨텍스트 메뉴 닫기
   useEffect(() => {
@@ -222,6 +228,25 @@ const Mandalart = () => {
     if (!isAuthenticated) {
       alert('로그인 후 이용 가능합니다.');
       return;
+    }
+    // 간략히 보기 네비게이션
+    if (viewMode === 'compact') {
+      if (compactSector === null) {
+        // 중앙 3×3: 미러 셀 탭 → 해당 섹터로 드릴다운
+        if (CENTER_TO_SECTOR[cell.id]) {
+          const { row, col } = CENTER_TO_SECTOR[cell.id];
+          setCompactSector(getSectorIndex(row, col));
+          return;
+        }
+        // core cell(4,4): fall-through → 패널 정상 오픈
+      } else {
+        // 외부 섹터 3×3: 가운데 셀(세부 목표) 탭 → 중앙으로 복귀
+        if (isCenterOfSector(cell.row, cell.col)) {
+          setCompactSector(null);
+          return;
+        }
+        // 나머지 셀: fall-through → 패널 정상 오픈
+      }
     }
     let target = cell;
     if (CENTER_TO_SECTOR[cell.id]) {
@@ -518,6 +543,10 @@ const Mandalart = () => {
                     onClick={() => setSettingsOpen(true)}
                     title="내 설정"
                   >⚙️ {user?.userName || user?.loginId}</button>
+                  <button
+                    className={`view-mode-toggle${viewMode === 'compact' ? ' compact-active' : ''}`}
+                    onClick={() => { setViewMode(m => m === 'compact' ? 'detail' : 'compact'); setCompactSector(null); }}
+                  >{viewMode === 'compact' ? '자세히 보기' : '간략히 보기'}</button>
                 </>
               )}
             </>
@@ -566,11 +595,31 @@ const Mandalart = () => {
         </div>
       )}
 
-      <div className="mandalart-grid-wrapper">
-        <div className="mandalart-grid">
-          {Array.from({ length: 9 }, (_, i) => renderSector(i))}
+      {viewMode === 'compact' ? (
+        <div className="compact-view-wrapper">
+          <div className="compact-nav">
+            {compactSector !== null && (
+              <button className="compact-back-btn" onClick={() => setCompactSector(null)}>
+                ← 중앙으로
+              </button>
+            )}
+            <span className="compact-nav-title">
+              {compactSector === null
+                ? '중앙 목표'
+                : `세부 목표 ${getSubGoalNo(compactSector)}`}
+            </span>
+          </div>
+          <div className="compact-sector-display">
+            {renderSector(compactSector ?? 4, true)}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="mandalart-grid-wrapper">
+          <div className="mandalart-grid">
+            {Array.from({ length: 9 }, (_, i) => renderSector(i))}
+          </div>
+        </div>
+      )}
 
       <div className={`detail-panel${panelOpen ? ' open' : ''}`}>
         <div className="panel-header">

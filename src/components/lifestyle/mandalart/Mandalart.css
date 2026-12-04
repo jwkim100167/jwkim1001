@@ -1080,3 +1080,77 @@
   font-weight: 500;
 }
 .step.step-optional.done { border-style: solid; border-color: #A7F3D0; background: #ECFDF5; }
+
+/* ── 뷰 모드 토글 버튼 — 모바일/태블릿만 ── */
+.view-mode-toggle { display: none; }
+@media (max-width: 1180px) {
+  .view-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1.5px solid #4A6FDC;
+    background: #fff;
+    color: #4A6FDC;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .view-mode-toggle:hover { background: #EEF2FF; }
+  .view-mode-toggle.compact-active { background: #4A6FDC; color: #fff; }
+}
+
+/* ── 간략히 보기 — 컴팩트 뷰 ── */
+.compact-view-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+}
+
+.compact-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  width: min(calc(100vw - 32px), 420px);
+}
+
+.compact-back-btn {
+  border: none;
+  background: none;
+  color: #4A6FDC;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  transition: background 0.1s;
+}
+.compact-back-btn:hover { background: #EEF2FF; }
+
+.compact-nav-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.compact-sector-display {
+  width: min(calc(100vw - 32px), 420px);
+  height: min(calc(100vw - 32px), 420px);
+}
+
+/* 컴팩트 뷰 셀 — 3×3이므로 폰트 크게 */
+.compact-sector-display .focus-sector-grid {
+  width: 100%;
+  height: 100%;
+}
+.compact-sector-display .focus-sector-grid .mandalart-cell {
+  font-size: clamp(14px, 5vw, 22px);
+  border-radius: 10px;
+}
