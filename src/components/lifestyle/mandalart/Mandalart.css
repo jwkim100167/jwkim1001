@@ -94,7 +94,7 @@
   align-items: center;
   justify-content: center;
   padding: 12px;
-  overflow: hidden;
+  overflow: auto;
 }
 
 .mandalart-grid {
@@ -102,8 +102,9 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 6px;
-  width: min(calc(100vh - 130px), calc(100vw - 24px), 720px);
-  height: min(calc(100vh - 130px), calc(100vw - 24px), 720px);
+  /* 세로 모드: vw 기준으로 크기 결정 (헤더 높이 추정 불필요) */
+  width: min(calc(100vw - 24px), 720px);
+  height: min(calc(100vw - 24px), 720px);
 }
 
 .mandalart-sector {
@@ -761,11 +762,19 @@
   .focus-sector-grid .mandalart-cell { font-size: clamp(15px, 3vw, 20px); }
 }
 
+/* ── 가로 모드: vw가 vh보다 커지므로 dvh 기준으로 크기 제한 ── */
+@media (orientation: landscape) and (max-width: 900px) {
+  .mandalart-grid {
+    width:  min(calc(100dvh - 120px), calc(100vw - 24px), 720px);
+    height: min(calc(100dvh - 120px), calc(100vw - 24px), 720px);
+  }
+}
+
 /* ── Tablet: shrink grid when detail panel is open ── */
 @media (min-width: 641px) and (max-width: 1180px) {
   .mandalart-app.panel-open .mandalart-grid {
-    width: min(calc(100vh - 130px), calc(100vw - 348px), 720px);
-    height: min(calc(100vh - 130px), calc(100vw - 348px), 720px);
+    width: min(calc(100dvh - 130px), calc(100vw - 348px), 720px);
+    height: min(calc(100dvh - 130px), calc(100vw - 348px), 720px);
   }
 }
 
