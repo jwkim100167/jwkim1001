@@ -41,6 +41,7 @@ import TasteHub from './components/lifestyle/TasteHub';
 import BonusHub from './components/lifestyle/BonusHub';
 import GatsaengHub from './components/lifestyle/GatsaengHub';
 import MonthlyReview from './components/lifestyle/monthlyReview/MonthlyReview';
+import WallBadukGame from './components/games/wallBaduk/WallBadukGame';
 
 function App() {
   // GitHub Pages의 경우 basename 설정
@@ -90,6 +91,7 @@ function App() {
           <Route path="/bonus" element={<BonusHub />} />
           <Route path="/gatsaeng" element={<GatsaengHub />} />
           <Route path="/monthly-review" element={<MonthlyReview />} />
+          <Route path="/wall-baduk" element={<WallBadukGame />} />
         </Routes>
       </Router>
     </AuthProvider>

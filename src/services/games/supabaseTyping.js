@@ -40,6 +40,15 @@ import {
   discardTopCards as halliDiscard,
   advanceTurn as halliAdvanceTurn,
 } from '../../utils/games/halliGalliGameLogic';
+import {
+  dealCasinoBills,
+  rollDice,
+  settleAllCasinos,
+  isRoundOver,
+  advanceTurnLV,
+  initLasVegasState,
+  determineWinners,
+} from '../../utils/games/lasVegasLogic';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_PLAYERS = 6;
@@ -397,6 +406,9 @@ export async function startUnifiedGame(roomId, selectedGame, players, options = 
     const userIdMap = {};
     players.forEach((p) => { if (p.user_id) userIdMap[p.id] = p.user_id; });
     gameState = { selected_game: 'cobra', ...rawState, user_id_map: userIdMap };
+  } else if (selectedGame === 'lasvegas') {
+    const playerList = players.map(p => ({ id: String(p.id), name: p.player_name }));
+    gameState = initLasVegasState(playerList, options ?? {});
   } else {
     throw new Error('알 수 없는 게임입니다.');
   }
@@ -712,4 +724,91 @@ export async function blokusKickColor(roomId, color) {
     state.scores = _blokusCalcScores(state);
   }
   await updateGameState(roomId, state);
+}
+
+// ─────────────────────────────────────────
+// 라스베가스 액션 (typing_rooms)
+// ─────────────────────────────────────────
+
+export async function lasVegasRollDice(roomId, playerId) {
+  try {
+    const state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    if (state.phase !== 'playing') return { error: '게임 진행 중이 아닙니다.' };
+    if (state.current_player !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
+    if (state.current_roll !== null) return { error: '이미 주사위를 굴렸습니다.' };
+    const count = state.dice[String(playerId)];
+    if (count <= 0) return { error: '주사위가 없습니다.' };
+    const results = rollDice(count);
+    state.current_roll = { player_id: String(playerId), results };
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+export async function lasVegasPlaceDice(roomId, playerId, diceValue) {
+  try {
+    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    if (state.phase !== 'playing') return { error: '게임 진행 중이 아닙니다.' };
+    if (state.current_player !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
+    if (state.current_roll === null) return { error: '주사위를 먼저 굴려주세요.' };
+    if (state.current_roll.player_id !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
+    const key = String(diceValue);
+    if (!state.current_roll.results[key] || state.current_roll.results[key] <= 0) return { error: '유효하지 않은 선택입니다.' };
+    const count = state.current_roll.results[key];
+    const pid = String(playerId);
+    state.casinos[key].placements[pid] = (state.casinos[key].placements[pid] || 0) + count;
+    state.dice[pid] -= count;
+    state.current_roll = null;
+    if (state.dice[pid] === 0) state.finished_players.push(pid);
+    if (isRoundOver(state)) {
+      state = settleAllCasinos(state);
+    } else {
+      state = advanceTurnLV(state);
+    }
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+export async function lasVegasShowRoundResult(roomId) {
+  try {
+    const state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    if (state.phase !== 'round_end') return { error: '정산 중이 아닙니다.' };
+    state.phase = 'round_result_shown';
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+export async function lasVegasInitNextRound(roomId) {
+  try {
+    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    if (state.phase !== 'round_result_shown') return { error: '라운드 결과 확인 단계가 아닙니다.' };
+    if (state.round >= 4) {
+      state.phase = 'finished';
+      state.winners = determineWinners(state.scores, state.player_order);
+    } else {
+      state.round += 1;
+      state.phase = 'playing';
+      state.finished_players = [];
+      state.current_roll = null;
+      state.round_results = null;
+      for (const pid of state.player_order) {
+        state.dice[pid] = 8;
+      }
+      const newCasinos = dealCasinoBills();
+      state.casinos = newCasinos;
+      state.current_player = state.player_order[0];
+    }
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
 }

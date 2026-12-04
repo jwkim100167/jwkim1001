@@ -22,12 +22,14 @@ import {
   cobraTakeFromDiscard, cobraSeonjeomInterrupt, cobraResolveSpecialPeek, cobraResolveSpecialSwap,
   cobraSkipSpecialAbility, cobraCallCobra,
   halligalliFlipCard, halligalliRingBell, halligalliResolveBell, halligalliDiscardTopCards, halligalliKickPlayer,
+  lasVegasRollDice, lasVegasPlaceDice, lasVegasShowRoundResult, lasVegasInitNextRound,
 } from '../../../services/games/supabaseTyping';
 import TypingGamePlay from './TypingGamePlay';
 import BlokusPlay from '../blokus/BlokusPlay';
 import TurneyKiaPlay from '../turneyKia/TurneyKiaPlay';
 import CobraGamePlay from '../cobra/CobraGamePlay';
 import HalliGalliPlay from '../halligalli/HalliGalliPlay';
+import LasVegasPlay from '../lasvegas/LasVegasPlay';
 import menuData from '../../../data/games/menuDatabase.json';
 import songData from '../../../data/games/songDatabase.json';
 import './BrainHub.css';
@@ -40,6 +42,8 @@ const GAMES = [
   { id: 'cobra',     icon: '🐍', title: '코브라 게임',     desc: '카드 게임 대결',        active: true,  color: '#43e97b' },
   { id: 'blokus',    icon: '🟦', title: '블로커스',        desc: '전략 타일 배치 대결',   active: true,  color: '#3b82f6' },
   { id: 'halligalli', icon: '🔔', title: '할리갈리',       desc: '과일 5개면 벨!',        active: true,  color: '#d97706' },
+  { id: 'wallbaduk',  icon: '🧱', title: '벽바둑2',        desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1' },
+  { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
   { id: 'counting',  icon: '🔢', title: '순서대로',        desc: '숫자 순서 클릭',       active: false, color: '#43e97b' },
@@ -319,7 +323,7 @@ export default function TypingGame() {
   if (view === 'waiting' && gameState) {
     const sel = gameState.selected_game;
     const phase = gameState.phase;
-    const isActive = phase === 'playing' || phase === 'ended' || phase === 'viewing' || phase === 'hinting' || phase === 'reveal' || phase === 'cobra' || phase === 'bell_resolving';
+    const isActive = phase === 'playing' || phase === 'ended' || phase === 'viewing' || phase === 'hinting' || phase === 'reveal' || phase === 'cobra' || phase === 'bell_resolving' || phase === 'round_end' || phase === 'round_result_shown' || phase === 'finished';
 
     if (isActive) {
       const handleResetToWaiting = async () => {
@@ -416,6 +420,27 @@ export default function TypingGame() {
         );
       }
 
+      if (sel === 'lasvegas') {
+        return (
+          <LasVegasPlay
+            gameState={gameState}
+            currentPlayer={currentPlayer}
+            players={players}
+            roomId={currentRoom.id}
+            onResetGame={currentPlayer?.is_host ? handleResetToWaiting : null}
+            onLeaveToRoom={handleLeave}
+            onLeaveToHome={handleLeaveToHome}
+            onlinePlayerIds={onlinePlayerIds}
+            actions={{
+              rollDice: lasVegasRollDice,
+              placeDice: lasVegasPlaceDice,
+              showRoundResult: lasVegasShowRoundResult,
+              initNextRound: lasVegasInitNextRound,
+            }}
+          />
+        );
+      }
+
       // 기본: 타자연습 (selected_game 없거나 'typing')
       if (!sel || sel === 'typing') {
         return (
@@ -505,7 +530,8 @@ export default function TypingGame() {
                 <div
                   key={game.id}
                   className="tg-direct-card"
-                  style={{ '--gc': game.color }}
+                  style={{ '--gc': game.color, cursor: game.path ? 'pointer' : 'default' }}
+                  onClick={() => game.path && navigate(game.path)}
                 >
                   <span className="tg-direct-icon">{game.icon}</span>
                   <span className="tg-direct-title">{game.title}</span>
@@ -877,7 +903,11 @@ export default function TypingGame() {
                     ${!isHost ? 'tg-game-card-readonly' : ''}
                   `}
                   style={{ '--gc': game.color }}
-                  onClick={() => isHost && game.active && setSelectedGame(game)}
+                  onClick={() => {
+                    if (!isHost || !game.active) return;
+                    if (game.path) { navigate(game.path); return; }
+                    setSelectedGame(game);
+                  }}
                 >
                   <div className="tg-game-card-icon">{game.icon}</div>
                   <div className="tg-game-card-title">{game.title}</div>

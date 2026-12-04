@@ -1,0 +1,258 @@
+import React from 'react';
+import './LasVegasPlay.css';
+
+function formatMoney(amount) {
+  return `${(amount / 10000).toFixed(0)}만원`;
+}
+
+export default function LasVegasPlay({
+  gameState,
+  currentPlayer,
+  players,
+  roomId,
+  onResetGame,
+  onLeaveToRoom,
+  onLeaveToHome,
+  onlinePlayerIds = null,
+  actions = {},
+}) {
+  const myPlayerId = String(currentPlayer?.id);
+  const isMyTurn = gameState?.current_player === myPlayerId;
+  const isHost = currentPlayer?.is_host;
+
+  if (!gameState) return <div className="lv-wrap"><p>게임 데이터를 불러오는 중...</p></div>;
+
+  const {
+    phase,
+    round,
+    player_order,
+    current_player,
+    dice,
+    current_roll,
+    casinos,
+    scores,
+    round_results,
+    winners,
+  } = gameState;
+
+  const getPlayerName = (pid) => {
+    const p = players.find((pl) => String(pl.id) === String(pid));
+    return p?.player_name ?? pid;
+  };
+
+  const isOnline = (pid) => {
+    if (!onlinePlayerIds) return true;
+    return onlinePlayerIds.includes(String(pid));
+  };
+
+  // ── playing 화면 ──
+  if (phase === 'playing') {
+    const currentTurnName = getPlayerName(current_player);
+
+    const handleRollDice = () => {
+      actions.rollDice?.(roomId, myPlayerId);
+    };
+
+    const handlePlaceDice = (diceValue) => {
+      actions.placeDice?.(roomId, myPlayerId, diceValue);
+    };
+
+    // current_roll.results 는 { "1": 2, "3": 1, ... } 형태
+    const rollResults = current_roll?.results ?? null;
+    const rollEntries = rollResults
+      ? Object.entries(rollResults).filter(([, cnt]) => cnt > 0)
+      : [];
+
+    return (
+      <div className="lv-wrap">
+        {/* 헤더 */}
+        <div className="lv-header">
+          <span className="lv-round-label">라운드 {round} / 4</span>
+          <span className="lv-turn-label">
+            {isMyTurn ? '내 차례' : `${currentTurnName}의 차례`}
+          </span>
+        </div>
+
+        {/* 플레이어 점수 목록 */}
+        <div className="lv-players">
+          {player_order.map((pid) => {
+            const name = getPlayerName(pid);
+            const score = scores?.[pid] ?? 0;
+            const diceLeft = dice?.[pid] ?? 0;
+            const isMe = pid === myPlayerId;
+            const online = isOnline(pid);
+            const isCurrent = pid === current_player;
+            return (
+              <div
+                key={pid}
+                className={`lv-player-chip${isMe ? ' lv-player-chip-me' : ''}${isCurrent ? ' lv-player-chip-active' : ''}${!online ? ' lv-player-chip-offline' : ''}`}
+              >
+                <span className="lv-player-name">{name}{isMe ? ' (나)' : ''}</span>
+                <span className="lv-player-score">{formatMoney(score)}</span>
+                <span className="lv-player-dice">주사위 {diceLeft}개</span>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 카지노 보드 */}
+        <div className="lv-casinos">
+          {Object.entries(casinos).map(([num, casino]) => {
+            const placements = casino.placements ?? {};
+            return (
+              <div key={num} className="lv-casino-card">
+                <div className="lv-casino-num">{num}</div>
+                <div className="lv-casino-bills">
+                  {(casino.bills ?? []).map((bill, i) => (
+                    <span key={i} className="lv-bill">{formatMoney(bill)}</span>
+                  ))}
+                </div>
+                <div className="lv-placements">
+                  {Object.entries(placements).map(([pid, cnt]) => (
+                    <span key={pid} className="lv-placement-entry">
+                      {getPlayerName(pid)}: {cnt}개
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 하단 액션 패널 */}
+        <div className="lv-action-panel">
+          {!isMyTurn && (
+            <p className="lv-wait-msg">상대방의 턴입니다</p>
+          )}
+          {isMyTurn && current_roll === null && (
+            <button className="lv-roll-btn" onClick={handleRollDice}>
+              주사위 굴리기 (남은 주사위 {dice?.[myPlayerId] ?? 0}개)
+            </button>
+          )}
+          {isMyTurn && current_roll !== null && (
+            <div className="lv-dice-result">
+              <p className="lv-dice-result-title">주사위 결과 — 카지노를 선택하세요</p>
+              <div className="lv-dice-entries">
+                {rollEntries.map(([val, cnt]) => (
+                  <button
+                    key={val}
+                    className="lv-select-btn"
+                    onClick={() => handlePlaceDice(Number(val))}
+                  >
+                    {val}번 카지노에 {cnt}개 배치
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ── round_end 화면 ──
+  if (phase === 'round_end') {
+    return (
+      <div className="lv-wrap">
+        <div className="lv-modal">
+          <h2 className="lv-modal-title">라운드 {round} 정산</h2>
+          {round_results && (
+            <div className="lv-round-results">
+              {Object.entries(round_results).map(([casinoNum, result]) => (
+                <div key={casinoNum} className="lv-result-row">
+                  <span className="lv-result-casino">{casinoNum}번 카지노</span>
+                  {result.awards?.map((award, j) => (
+                    <span key={j} className="lv-result-payout">
+                      {getPlayerName(award.player_id)}: {formatMoney(award.amount)}
+                    </span>
+                  ))}
+                  {(!result.awards || result.awards.length === 0) && (
+                    <span className="lv-result-no-payout">지급 없음</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {isHost && (
+            <button
+              className="lv-modal-btn"
+              onClick={() => actions.showRoundResult?.(roomId)}
+            >
+              결과 확인
+            </button>
+          )}
+          {!isHost && <p className="lv-wait-msg">방장이 결과를 확인 중입니다...</p>}
+        </div>
+      </div>
+    );
+  }
+
+  // ── round_result_shown 화면 ──
+  if (phase === 'round_result_shown') {
+    const sorted = [...player_order].sort((a, b) => (scores?.[b] ?? 0) - (scores?.[a] ?? 0));
+    return (
+      <div className="lv-wrap">
+        <div className="lv-modal">
+          <h2 className="lv-modal-title">라운드 {round} 종료</h2>
+          <p className="lv-modal-sub">현재 누적 점수</p>
+          <div className="lv-score-list">
+            {sorted.map((pid, rank) => (
+              <div key={pid} className={`lv-score-row${pid === myPlayerId ? ' lv-score-row-me' : ''}`}>
+                <span className="lv-score-rank">{rank + 1}위</span>
+                <span className="lv-score-name">{getPlayerName(pid)}</span>
+                <span className="lv-score-val">{formatMoney(scores?.[pid] ?? 0)}</span>
+              </div>
+            ))}
+          </div>
+          {isHost && (
+            <button
+              className="lv-modal-btn"
+              onClick={() => actions.initNextRound?.(roomId)}
+            >
+              {round >= 4 ? '최종 결과 보기' : '다음 라운드'}
+            </button>
+          )}
+          {!isHost && <p className="lv-wait-msg">방장이 다음 라운드를 준비 중입니다...</p>}
+        </div>
+      </div>
+    );
+  }
+
+  // ── finished 화면 ──
+  if (phase === 'finished') {
+    const sorted = [...(player_order ?? [])].sort((a, b) => (scores?.[b] ?? 0) - (scores?.[a] ?? 0));
+    const winnerSet = new Set((winners ?? []).map(String));
+    return (
+      <div className="lv-wrap">
+        <div className="lv-modal lv-modal-finished">
+          <h2 className="lv-modal-title">게임 종료!</h2>
+          <div className="lv-score-list">
+            {sorted.map((pid, rank) => {
+              const isWinner = winnerSet.has(String(pid));
+              return (
+                <div
+                  key={pid}
+                  className={`lv-score-row${pid === myPlayerId ? ' lv-score-row-me' : ''}${isWinner ? ' lv-score-row-winner' : ''}`}
+                >
+                  <span className="lv-score-rank">{rank + 1}위{isWinner ? ' 우승' : ''}</span>
+                  <span className="lv-score-name">{getPlayerName(pid)}</span>
+                  <span className="lv-score-val">{formatMoney(scores?.[pid] ?? 0)}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="lv-modal-actions">
+            {onResetGame && (
+              <button className="lv-modal-btn" onClick={onResetGame}>다시 하기</button>
+            )}
+            <button className="lv-modal-btn lv-modal-btn-secondary" onClick={onLeaveToRoom}>
+              방으로 돌아가기
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return <div className="lv-wrap"><p>알 수 없는 게임 상태입니다: {phase}</p></div>;
+}

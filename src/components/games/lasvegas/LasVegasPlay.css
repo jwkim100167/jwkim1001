@@ -1,0 +1,422 @@
+/* ── 전체 컨테이너 ── */
+.lv-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #1a1a2e;
+  color: #e2e8f0;
+  padding: 12px;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+/* ── 헤더 ── */
+.lv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #16213e;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+
+.lv-round-label {
+  font-weight: 700;
+  color: #f59e0b;
+  font-size: 16px;
+}
+
+.lv-turn-label {
+  color: #60a5fa;
+  font-size: 14px;
+}
+
+/* ── 플레이어 점수 목록 ── */
+.lv-players {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lv-player-chip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: #16213e;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 80px;
+  font-size: 12px;
+  transition: border-color 0.2s;
+}
+
+.lv-player-chip-me {
+  border-color: #60a5fa;
+}
+
+.lv-player-chip-active {
+  border-color: #f59e0b;
+  background: #1e1a0e;
+}
+
+.lv-player-chip-offline {
+  opacity: 0.45;
+}
+
+.lv-player-name {
+  font-weight: 600;
+  color: #e2e8f0;
+  text-align: center;
+  word-break: break-all;
+}
+
+.lv-player-score {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.lv-player-dice {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* ── 카지노 보드 2열 그리드 ── */
+.lv-casinos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ── 카지노 카드 ── */
+.lv-casino-card {
+  background: #16213e;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv-casino-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #f59e0b;
+  line-height: 1;
+  text-align: center;
+}
+
+/* ── 지폐 목록 ── */
+.lv-casino-bills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+
+.lv-bill {
+  background: #14532d;
+  color: #86efac;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #166534;
+}
+
+/* ── 플레이어별 배치 ── */
+.lv-placements {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 18px;
+}
+
+.lv-placement-entry {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* ── 하단 액션 패널 ── */
+.lv-action-panel {
+  position: sticky;
+  bottom: 0;
+  background: #16213e;
+  border-top: 2px solid #334155;
+  border-radius: 12px 12px 0 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.lv-wait-msg {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.lv-roll-btn {
+  width: 100%;
+  min-height: 48px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.lv-roll-btn:hover {
+  opacity: 0.9;
+}
+
+.lv-roll-btn:active {
+  opacity: 0.75;
+}
+
+/* ── 주사위 결과 ── */
+.lv-dice-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lv-dice-result-title {
+  font-size: 13px;
+  color: #60a5fa;
+  margin: 0;
+  text-align: center;
+}
+
+.lv-dice-entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ── 주사위 선택 버튼 ── */
+.lv-select-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: #1e3a5f;
+  color: #93c5fd;
+  border: 2px solid #3b82f6;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lv-select-btn:hover {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.lv-select-btn:active {
+  opacity: 0.75;
+}
+
+/* ── 모달 오버레이 ── */
+.lv-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 100;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.lv-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin: 0;
+  text-align: center;
+}
+
+.lv-modal-sub {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0;
+  text-align: center;
+}
+
+/* ── 라운드 정산 결과 ── */
+.lv-round-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.lv-result-row {
+  background: #16213e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lv-result-casino {
+  font-weight: 700;
+  color: #f59e0b;
+  font-size: 14px;
+}
+
+.lv-result-payout {
+  font-size: 13px;
+  color: #4ade80;
+}
+
+.lv-result-no-payout {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ── 점수 순위표 ── */
+.lv-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.lv-score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #16213e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+}
+
+.lv-score-row-me {
+  border-color: #60a5fa;
+}
+
+.lv-score-row-winner {
+  border-color: #f59e0b;
+  background: #1a1500;
+}
+
+.lv-score-rank {
+  font-size: 12px;
+  color: #94a3b8;
+  min-width: 36px;
+}
+
+.lv-score-name {
+  flex: 1;
+  font-weight: 600;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.lv-score-val {
+  font-weight: 700;
+  color: #4ade80;
+  font-size: 15px;
+}
+
+/* ── 모달 버튼 ── */
+.lv-modal-btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.lv-modal-btn:hover {
+  opacity: 0.9;
+}
+
+.lv-modal-btn:active {
+  opacity: 0.75;
+}
+
+.lv-modal-btn-secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.lv-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lv-modal-finished .lv-score-row-winner .lv-score-rank::before {
+  content: '';
+}
+
+/* ── 모바일 반응형 ── */
+@media (max-width: 480px) {
+  .lv-wrap {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .lv-casinos {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .lv-casino-num {
+    font-size: 22px;
+  }
+
+  .lv-casino-card {
+    padding: 8px 6px;
+  }
+
+  .lv-modal-title {
+    font-size: 18px;
+  }
+
+  .lv-modal-btn {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+
+  .lv-roll-btn {
+    font-size: 14px;
+  }
+
+  .lv-select-btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
