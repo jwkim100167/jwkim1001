@@ -5,29 +5,32 @@
  *   gameState      — game_state 전체
  *   myColor        — 'black' | 'white' | null
  *   selectedPiece  — 현재 선택된 말 id | null
- *   validMoves     — [{row, col}] (move 단계 이동 가능 목적지)
- *   wallMode       — 'place' | 'break' | null
+ *   wallOptions    — 지금 설치 가능한 벽 키 목록 (wall 단계, 이동한 말의 빈 면)
+ *   pendingWall    — 골랐지만 아직 확정하지 않은 벽 키
+ *   preview        — { pieceId, row, col, breakWall } 조이스틱 이동 미리보기 | null
  *   onCellClick    — (row, col) => void
  *   onPieceClick   — (pieceId, row, col) => void
  *   onWallClick    — (wallKey) => void
+ *   children       — 보드 위에 겹쳐 띄울 오버레이 (조이스틱 패널)
  */
 export default function WallBadukBoard({
   gameState,
   myColor,
   selectedPiece,
-  validMoves = [],
-  wallMode,
+  wallOptions = [],
+  pendingWall = null,
+  preview = null,
   onCellClick,
   onPieceClick,
   onWallClick,
+  children,
 }) {
   if (!gameState) return null;
 
-  const { boardSize = 7, pieces = [], walls = [], phase, currentTurn, turnSubPhase } = gameState;
+  const { boardSize = 7, pieces = [], walls = [], phase, currentTurn, turnSubPhase, movedPieceId } = gameState;
   const isMyTurn = myColor && myColor === currentTurn;
 
-  // 유효 이동 목적지 빠른 조회
-  const validSet = new Set(validMoves.map((m) => `${m.row},${m.col}`));
+  const wallOptionSet = new Set(wallOptions);
 
   // 말 위치 맵
   const pieceAt = {};
@@ -41,56 +44,46 @@ export default function WallBadukBoard({
     for (let col = 0; col < boardSize; col++) {
       const key = `${row},${col}`;
       const piece = pieceAt[key];
-      const isValidMove = validSet.has(key);
       const isSelected = piece && piece.id === selectedPiece;
+      const isMoved = piece && phase === 'playing' && turnSubPhase === 'wall' && piece.id === movedPieceId;
+      const movingPiece = preview && pieces.find((p) => p.id === preview.pieceId);
+      const isPreviewOrigin = piece && preview && piece.id === preview.pieceId &&
+        (preview.row !== row || preview.col !== col);
+      const isPreviewTarget = movingPiece && preview.row === row && preview.col === col && !piece;
 
-      // 아래쪽 벽 키: r{row}c{col}-down
+      // 아래쪽 / 오른쪽 벽 키
       const wallDownKey = `r${row}c${col}-down`;
-      const hasWallDown = walls.includes(wallDownKey);
-      const showWallTriggerDown = row < boardSize - 1 && isMyTurn && turnSubPhase === 'wall' && wallMode !== null;
-      const isBreakableDown = wallMode === 'break' && hasWallDown;
-
-      // 오른쪽 벽 키: r{row}c{col}-right
       const wallRightKey = `r${row}c${col}-right`;
+      const hasWallDown = walls.includes(wallDownKey);
       const hasWallRight = walls.includes(wallRightKey);
-      const showWallTriggerRight = col < boardSize - 1 && isMyTurn && turnSubPhase === 'wall' && wallMode !== null;
-      const isBreakableRight = wallMode === 'break' && hasWallRight;
 
-      // 셀 클릭 핸들러 결정
+      // 셀 클릭: 배치 단계에서 빈 칸만 (이동은 조이스틱 패널로)
+      const isCellClickable = isMyTurn && phase === 'placing' && !piece;
       const handleCellClick = () => {
-        if (!isMyTurn) return;
-        if (phase === 'placing') {
-          if (!piece) onCellClick(row, col);
-        } else if (phase === 'playing' && turnSubPhase === 'move') {
-          if (isValidMove) onCellClick(row, col);
-        }
+        if (isCellClickable) onCellClick(row, col);
       };
-
-      // 셀 클릭 가능 여부
-      const isCellClickable =
-        isMyTurn &&
-        ((phase === 'placing' && !piece) ||
-          (phase === 'playing' && turnSubPhase === 'move' && isValidMove));
 
       cells.push(
         <div
           key={key}
           className={[
             'wb-cell',
-            isValidMove ? 'valid-move' : '',
             isCellClickable ? 'clickable' : '',
           ]
             .filter(Boolean)
             .join(' ')}
           onClick={handleCellClick}
         >
-          {/* 말 */}
+          {/* 말 (사각 / 원형) */}
           {piece && (
             <div
               className={[
                 'wb-piece',
                 piece.color,
+                piece.shape === 'square' ? 'square' : 'circle',
                 isSelected ? 'selected' : '',
+                isMoved ? 'moved' : '',
+                isPreviewOrigin ? 'preview-origin' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
@@ -103,80 +96,45 @@ export default function WallBadukBoard({
             />
           )}
 
-          {/* 아래쪽 벽 (설치됨) */}
+          {/* 이동 미리보기 (반투명 말) */}
+          {isPreviewTarget && (
+            <div
+              className={[
+                'wb-piece',
+                movingPiece.color,
+                movingPiece.shape === 'square' ? 'square' : 'circle',
+                'preview-ghost',
+              ].join(' ')}
+            />
+          )}
+
+          {/* 아래쪽 벽 (설치됨, 부술 예정이면 표시) */}
           {hasWallDown && row < boardSize - 1 && (
-            <div
-              className={[
-                'wb-wall-h',
-                wallMode === 'break' ? 'breakable-wall' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            />
+            <div className={`wb-wall-h${preview?.breakWall === wallDownKey ? ' breaking' : ''}`} />
           )}
 
-          {/* 오른쪽 벽 (설치됨) */}
+          {/* 오른쪽 벽 (설치됨, 부술 예정이면 표시) */}
           {hasWallRight && col < boardSize - 1 && (
-            <div
-              className={[
-                'wb-wall-v',
-                wallMode === 'break' ? 'breakable-wall' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            />
+            <div className={`wb-wall-v${preview?.breakWall === wallRightKey ? ' breaking' : ''}`} />
           )}
 
-          {/* 아래쪽 벽 트리거 (클릭 영역) */}
-          {row < boardSize - 1 && showWallTriggerDown && (
+          {/* 벽 설치 후보 (클릭 영역) */}
+          {isMyTurn && wallOptionSet.has(wallDownKey) && (
             <div
-              className={[
-                'wb-wall-trigger-h',
-                isBreakableDown ? 'breakable' : '',
-                // place 모드일 때 이미 벽이 있으면 비활성
-                wallMode === 'place' && hasWallDown ? 'blocked' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              className={`wb-wall-trigger-h option${pendingWall === wallDownKey ? ' pending' : ''}`}
               onClick={(e) => {
                 e.stopPropagation();
-                if (wallMode === 'place' && !hasWallDown) {
-                  onWallClick(wallDownKey);
-                } else if (wallMode === 'break' && hasWallDown) {
-                  onWallClick(wallDownKey);
-                }
+                onWallClick(wallDownKey);
               }}
-              style={
-                wallMode === 'place' && hasWallDown
-                  ? { cursor: 'not-allowed', opacity: 0 }
-                  : {}
-              }
             />
           )}
-
-          {/* 오른쪽 벽 트리거 (클릭 영역) */}
-          {col < boardSize - 1 && showWallTriggerRight && (
+          {isMyTurn && wallOptionSet.has(wallRightKey) && (
             <div
-              className={[
-                'wb-wall-trigger-v',
-                isBreakableRight ? 'breakable' : '',
-                wallMode === 'place' && hasWallRight ? 'blocked' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              className={`wb-wall-trigger-v option${pendingWall === wallRightKey ? ' pending' : ''}`}
               onClick={(e) => {
                 e.stopPropagation();
-                if (wallMode === 'place' && !hasWallRight) {
-                  onWallClick(wallRightKey);
-                } else if (wallMode === 'break' && hasWallRight) {
-                  onWallClick(wallRightKey);
-                }
+                onWallClick(wallRightKey);
               }}
-              style={
-                wallMode === 'place' && hasWallRight
-                  ? { cursor: 'not-allowed', opacity: 0 }
-                  : {}
-              }
             />
           )}
         </div>
@@ -187,6 +145,7 @@ export default function WallBadukBoard({
   return (
     <div className="wb-board-wrap">
       <div className="wb-board">{cells}</div>
+      {children}
     </div>
   );
 }

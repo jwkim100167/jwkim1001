@@ -1,40 +1,19 @@
 /**
- * 벽바둑2 (Wall Baduk) Supabase 서비스
+ * 벽바둑 (Wall Baduk) Supabase 서비스 — 2인 / 3인 공용
  *
- * 필요한 SQL (SQL Editor에서 실행):
- *
- * CREATE TABLE wall_baduk_rooms (
- *   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
- *   code TEXT UNIQUE NOT NULL,
- *   status TEXT DEFAULT 'waiting',
- *   game_state JSONB DEFAULT NULL,
- *   created_at TIMESTAMPTZ DEFAULT NOW()
- * );
- *
- * CREATE TABLE wall_baduk_players (
- *   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
- *   room_id uuid REFERENCES wall_baduk_rooms(id) ON DELETE CASCADE,
- *   player_name TEXT NOT NULL,
- *   color TEXT DEFAULT NULL,
- *   is_host BOOLEAN DEFAULT FALSE,
- *   user_id TEXT DEFAULT NULL,
- *   joined_at TIMESTAMPTZ DEFAULT NOW()
- * );
- *
- * ALTER TABLE wall_baduk_rooms DISABLE ROW LEVEL SECURITY;
- * ALTER TABLE wall_baduk_players DISABLE ROW LEVEL SECURITY;
- *
- * -- Realtime 활성화
- * ALTER PUBLICATION supabase_realtime ADD TABLE wall_baduk_players;
- * ALTER PUBLICATION supabase_realtime ADD TABLE wall_baduk_rooms;
+ * 테이블 생성 SQL: scripts/create_wallbaduk_tables.sql
  */
 
 import { supabase } from '../../supabaseClient';
 import {
   createInitialState,
-  isValidMove,
+  resolvePath,
   isGameOver,
-  determineWinnerWithScores,
+  determineResult,
+  getWallOptions,
+  getModeConfig,
+  remainingShapes,
+  TURN_SECONDS,
 } from '../../utils/games/wallBadukLogic';
 
 // ─────────────────────────────────────────
@@ -85,41 +64,63 @@ async function updateGameState(roomId, gameState) {
   if (error) throw error;
 }
 
+const turnOrderOf = (state) => state.turnOrder ?? getModeConfig(state.mode).colors;
+
 /** 종료 조건 체크 후 finished 상태로 전환 */
 function checkAndFinish(state) {
   if (isGameOver(state.pieces, state.walls, state.boardSize)) {
-    const { winner, scores } = determineWinnerWithScores(
+    const { winner, scores, ranking } = determineResult(
       state.pieces,
       state.walls,
-      state.boardSize
+      state.boardSize,
+      turnOrderOf(state)
     );
     state.phase = 'finished';
     state.winner = winner;
     state.scores = scores;
+    state.ranking = ranking;
+    state.turnDeadline = null;
   }
   return state;
 }
 
-/** 턴 교체 헬퍼 */
+/** 턴 교체 헬퍼 (다음 색으로 순환 + 90초 타이머 재설정) */
 function nextTurn(state) {
-  state.currentTurn = state.currentTurn === 'black' ? 'white' : 'black';
+  const order = turnOrderOf(state);
+  state.currentTurn = order[(order.indexOf(state.currentTurn) + 1) % order.length];
   state.turnSubPhase = 'move';
   state.movedPieceId = null;
+  state.turnNo = (state.turnNo ?? 0) + 1;
+  state.turnDeadline = Date.now() + TURN_SECONDS * 1000;
   return state;
 }
+
+/** 벽 추가 후 턴 교체 + 종료 체크. wallKey 가 null 이면 벽 없이 턴만 넘김 */
+function finishTurnWithWall(state, wallKey) {
+  let newState = { ...state, walls: wallKey ? [...state.walls, wallKey] : state.walls };
+  newState = nextTurn(newState);
+  return checkAndFinish(newState);
+}
+
+/** 이번 턴에 벽 부수기를 쓸 수 있는지 */
+export function canBreakWall(state, color) {
+  return getModeConfig(state.mode).wallBreak && !state.wallBreakUsed?.[color];
+}
+
+const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 // ─────────────────────────────────────────
 // 방 관리
 // ─────────────────────────────────────────
 
-/** 방 생성 — 호스트는 흑(black) */
-export async function createRoom(hostName, userId = null) {
+/** 방 생성 — 호스트는 모드의 첫 번째 색 (2인: 흑 / 3인: 빨) */
+export async function createRoom(hostName, userId = null, mode = 2) {
   try {
     const code = await getUniqueCode();
 
     const { data: room, error: roomError } = await supabase
       .from('wall_baduk_rooms')
-      .insert({ code, status: 'waiting' })
+      .insert({ code, status: 'waiting', mode })
       .select()
       .single();
     if (roomError) throw new Error('방 생성에 실패했습니다.');
@@ -127,7 +128,7 @@ export async function createRoom(hostName, userId = null) {
     const playerRow = {
       room_id: room.id,
       player_name: hostName,
-      color: 'black',
+      color: getModeConfig(mode).colors[0],
       is_host: true,
     };
     if (userId) playerRow.user_id = userId;
@@ -145,8 +146,8 @@ export async function createRoom(hostName, userId = null) {
   }
 }
 
-/** 방 입장 — 입장자는 백(white) */
-export async function joinRoom(code, playerName, userId = null) {
+/** 방 입장 — 비어 있는 색 중 첫 번째를 배정 (2인: 백 / 3인: 초 → 파) */
+export async function joinRoom(code, playerName, userId = null, mode = 2) {
   try {
     const { data: room, error: roomError } = await supabase
       .from('wall_baduk_rooms')
@@ -156,16 +157,24 @@ export async function joinRoom(code, playerName, userId = null) {
       .single();
     if (roomError || !room) throw new Error('방을 찾을 수 없습니다. 코드를 확인해주세요.');
 
-    const { count } = await supabase
+    const roomMode = room.mode ?? 2;
+    if (roomMode !== mode) throw new Error(`벽바둑(${roomMode}인) 방입니다. 해당 메뉴에서 입장해주세요.`);
+
+    const cfg = getModeConfig(roomMode);
+    const { data: existing } = await supabase
       .from('wall_baduk_players')
-      .select('id', { count: 'exact', head: true })
+      .select('color')
       .eq('room_id', room.id);
-    if (count >= 2) throw new Error('방이 가득 찼습니다. (최대 2명)');
+    if ((existing?.length ?? 0) >= cfg.players)
+      throw new Error(`방이 가득 찼습니다. (최대 ${cfg.players}명)`);
+
+    const used = new Set((existing ?? []).map(p => p.color));
+    const color = cfg.colors.find(c => !used.has(c));
 
     const joinRow = {
       room_id: room.id,
       player_name: playerName,
-      color: 'white',
+      color,
       is_host: false,
     };
     if (userId) joinRow.user_id = userId;
@@ -231,6 +240,50 @@ export async function deleteRoom(roomId) {
   }
 }
 
+/** 남은 플레이어가 없으면 방 삭제 (게임 시작 후 나갈 때 사용) */
+export async function deleteRoomIfEmpty(roomId) {
+  try {
+    const { count, error } = await supabase
+      .from('wall_baduk_players')
+      .select('id', { count: 'exact', head: true })
+      .eq('room_id', roomId);
+    if (!error && count === 0) await deleteRoom(roomId);
+  } catch (e) {
+    console.error('deleteRoomIfEmpty error:', e);
+  }
+}
+
+/**
+ * 게임 중 플레이어 이탈 → 게임 종료 (승패 없음)
+ * 진행 중(placing/playing)일 때만 반영되도록 조건부 업데이트
+ * @param {string[]} leftColors - 나간 플레이어 색
+ */
+export async function endGameByLeave(roomId, leftColors) {
+  try {
+    const state = await fetchLatestState(roomId);
+    if (!state || (state.phase !== 'placing' && state.phase !== 'playing')) return { ok: true, skipped: true };
+
+    const newState = {
+      ...state,
+      phase: 'finished',
+      endReason: 'left',
+      leftColors,
+      winner: null,
+      ranking: [],
+      turnDeadline: null,
+    };
+    const { error } = await supabase
+      .from('wall_baduk_rooms')
+      .update({ game_state: newState })
+      .eq('id', roomId)
+      .in('game_state->>phase', ['placing', 'playing']);
+    if (error) throw error;
+    return { ok: true };
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
 export async function promoteToHost(playerId) {
   try {
     const { error } = await supabase
@@ -243,9 +296,14 @@ export async function promoteToHost(playerId) {
   }
 }
 
-export function subscribeToRoom(roomId, onUpdate, onRoomDeleted) {
+/**
+ * 방 Realtime 구독
+ * @param {string} suffix - 채널 구분자. realtime-js 는 같은 topic 이면 기존 채널을 재사용하므로
+ *                          로비('lobby')와 플레이 화면('play')이 서로의 구독을 끊지 않도록 분리한다.
+ */
+export function subscribeToRoom(roomId, onUpdate, onRoomDeleted, suffix = 'lobby') {
   return supabase
-    .channel(`wall-baduk-room-${roomId}`)
+    .channel(`wall-baduk-room-${roomId}-${suffix}`)
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'wall_baduk_players', filter: `room_id=eq.${roomId}` },
@@ -276,16 +334,20 @@ export function unsubscribeFromRoom(channel) {
  * 호스트가 게임을 시작할 때 호출
  * @param {string} roomId
  * @param {{ id: string, color: string, user_id?: string }[]} players
+ * @param {2 | 3} mode
+ * @param {string} [firstColor] - 3인 모드에서 방장이 지정한 선 플레이어 색
  */
-export async function startGame(roomId, players) {
+export async function startGame(roomId, players, mode = 2, firstColor = null) {
   try {
-    // user_id_map: playerId(color) → userId
     const userIdMap = {};
     players.forEach(p => {
       if (p.user_id) userIdMap[p.color] = p.user_id;
     });
 
-    const gameState = createInitialState(userIdMap);
+    const gameState = createInitialState(mode, userIdMap, firstColor);
+    // 배치 단계도 턴마다 90초 제한 (turnNo 는 배치/게임 단계 통틀어 1씩 증가)
+    gameState.turnNo = 1;
+    gameState.turnDeadline = Date.now() + TURN_SECONDS * 1000;
 
     await supabase
       .from('wall_baduk_rooms')
@@ -315,45 +377,49 @@ export async function resetGame(roomId) {
 // 배치 단계
 // ─────────────────────────────────────────
 
+/** 배치 상태 전이 (검증은 호출 측에서) — 말 추가 후 다음 배치 차례 또는 게임 단계로 */
+function applyPlacement(state, color, row, col, shape) {
+  const index = state.pieces.filter(p => p.color === color && p.shape === shape).length;
+  const pieceId = `${color}-${shape === 'square' ? 's' : 'c'}${index}`;
+  const placeOrder = state.placeOrder ?? getModeConfig(state.mode).placeOrder;
+  const nextIndex = (state.placeIndex ?? 0) + 1;
+  const allDone = nextIndex >= placeOrder.length;
+
+  return {
+    ...state,
+    pieces: [...state.pieces, { id: pieceId, color, shape, row, col }],
+    placeIndex: nextIndex,
+    currentTurn: allDone ? turnOrderOf(state)[0] : placeOrder[nextIndex],
+    phase: allDone ? 'playing' : 'placing',
+    turnSubPhase: 'move',
+    turnNo: (state.turnNo ?? 0) + 1,
+    turnDeadline: Date.now() + TURN_SECONDS * 1000,
+  };
+}
+
 /**
  * 배치 단계에서 말 놓기
+ *  - 2인: 사각 말만 (원형 말은 고정 위치에 미리 놓임)
+ *  - 3인: 사각/원형 중 남은 종류를 골라 놓음
  * @param {string} roomId
- * @param {'black' | 'white'} color
+ * @param {string} color
  * @param {number} row
  * @param {number} col
+ * @param {'square' | 'circle'} shape
  */
-export async function placePiece(roomId, color, row, col) {
+export async function placePiece(roomId, color, row, col, shape = 'square') {
   try {
     const state = await fetchLatestState(roomId);
     if (!state) throw new Error('게임 상태를 불러올 수 없습니다.');
 
     if (state.phase !== 'placing') throw new Error('배치 단계가 아닙니다.');
     if (state.currentTurn !== color) throw new Error('당신의 차례가 아닙니다.');
-    if (state.placingCounts[color] >= 4) throw new Error('이미 4개를 모두 배치했습니다.');
+    if (!remainingShapes(state, color).includes(shape))
+      throw new Error('이미 모두 배치한 말 종류입니다.');
     if (state.pieces.some(p => p.row === row && p.col === col))
       throw new Error('이미 말이 있는 칸입니다.');
 
-    const pieceId = `${color}-${state.placingCounts[color]}`;
-    const newPieces = [...state.pieces, { id: pieceId, color, row, col }];
-    const newPlacingCounts = {
-      ...state.placingCounts,
-      [color]: state.placingCounts[color] + 1,
-    };
-
-    const nextColor = color === 'black' ? 'white' : 'black';
-    const bothDone =
-      newPlacingCounts.black >= 4 && newPlacingCounts.white >= 4;
-
-    const newState = {
-      ...state,
-      pieces: newPieces,
-      placingCounts: newPlacingCounts,
-      currentTurn: bothDone ? 'black' : nextColor,
-      phase: bothDone ? 'playing' : 'placing',
-      turnSubPhase: bothDone ? 'move' : state.turnSubPhase,
-    };
-
-    await updateGameState(roomId, newState);
+    await updateGameState(roomId, applyPlacement(state, color, row, col, shape));
     return { ok: true };
   } catch (e) {
     return { error: e.message };
@@ -366,13 +432,10 @@ export async function placePiece(roomId, color, row, col) {
 
 /**
  * 말 이동 (move 서브페이즈)
- * @param {string} roomId
- * @param {'black' | 'white'} color
- * @param {string} pieceId
- * @param {number} toRow
- * @param {number} toCol
+ * 3인 모드에서 벽 부수기가 남아 있으면 경로의 벽 하나를 부수고 지나갈 수 있다.
+ * @param {string[]} path - 이동 방향 목록 (예: ['up', 'right']). 빈 배열 = 제자리
  */
-export async function movePiece(roomId, color, pieceId, toRow, toCol) {
+export async function movePiece(roomId, color, pieceId, path) {
   try {
     const state = await fetchLatestState(roomId);
     if (!state) throw new Error('게임 상태를 불러올 수 없습니다.');
@@ -385,11 +448,13 @@ export async function movePiece(roomId, color, pieceId, toRow, toCol) {
     if (!piece) throw new Error('해당 말을 찾을 수 없습니다.');
     if (piece.color !== color) throw new Error('자신의 말만 이동할 수 있습니다.');
 
-    if (!isValidMove(state.pieces, state.walls, pieceId, toRow, toCol))
-      throw new Error('유효하지 않은 이동입니다.');
+    const move = resolvePath(
+      state.pieces, state.walls, pieceId, path, state.boardSize, canBreakWall(state, color)
+    );
+    if (!move) throw new Error('유효하지 않은 이동입니다.');
 
     const newPieces = state.pieces.map(p =>
-      p.id === pieceId ? { ...p, row: toRow, col: toCol } : p
+      p.id === pieceId ? { ...p, row: move.row, col: move.col } : p
     );
 
     let newState = {
@@ -399,8 +464,16 @@ export async function movePiece(roomId, color, pieceId, toRow, toCol) {
       movedPieceId: pieceId,
     };
 
-    // 이동 후 종료 조건 체크
-    newState = checkAndFinish(newState);
+    if (move.breakWall) {
+      newState.walls = state.walls.filter(w => w !== move.breakWall);
+      newState.wallBreakUsed = { ...state.wallBreakUsed, [color]: true };
+    }
+
+    // 이동한 말 주변에 벽을 세울 면이 하나도 없으면 벽 없이 턴 종료
+    const movedPiece = newPieces.find(p => p.id === pieceId);
+    if (getWallOptions(newState.walls, movedPiece, newState.boardSize).length === 0) {
+      newState = finishTurnWithWall(newState, null);
+    }
 
     await updateGameState(roomId, newState);
     return { ok: true };
@@ -410,13 +483,11 @@ export async function movePiece(roomId, color, pieceId, toRow, toCol) {
 }
 
 // ─────────────────────────────────────────
-// 게임 단계 — 벽 액션
+// 게임 단계 — 벽 설치
 // ─────────────────────────────────────────
 
 /**
- * 벽 설치 (wall 서브페이즈)
- * @param {string} roomId
- * @param {'black' | 'white'} color
+ * 벽 설치 (wall 서브페이즈) — 방금 이동한 말의 빈 면에만 가능
  * @param {string} wallKey - 예: 'r2c3-right', 'r3c2-down'
  */
 export async function placeWall(roomId, color, wallKey) {
@@ -426,15 +497,13 @@ export async function placeWall(roomId, color, wallKey) {
 
     if (state.phase !== 'playing') throw new Error('게임 단계가 아닙니다.');
     if (state.currentTurn !== color) throw new Error('당신의 차례가 아닙니다.');
-    if (state.turnSubPhase !== 'wall') throw new Error('벽 액션 단계가 아닙니다.');
-    if (state.walls.includes(wallKey)) throw new Error('이미 벽이 있습니다.');
+    if (state.turnSubPhase !== 'wall') throw new Error('벽 설치 단계가 아닙니다.');
 
-    const newWalls = [...state.walls, wallKey];
-    let newState = { ...state, walls: newWalls };
-    newState = nextTurn(newState);
-    newState = checkAndFinish(newState);
+    const movedPiece = state.pieces.find(p => p.id === state.movedPieceId);
+    if (!getWallOptions(state.walls, movedPiece, state.boardSize).includes(wallKey))
+      throw new Error('방금 이동한 말의 빈 면에만 벽을 세울 수 있습니다.');
 
-    await updateGameState(roomId, newState);
+    await updateGameState(roomId, finishTurnWithWall(state, wallKey));
     return { ok: true };
   } catch (e) {
     return { error: e.message };
@@ -442,54 +511,59 @@ export async function placeWall(roomId, color, wallKey) {
 }
 
 /**
- * 벽 부수기 (wall 서브페이즈, 게임당 1회)
+ * 턴 시간 초과 처리
+ *  - 배치 단계: 남은 말 종류 중 하나를 무작위 빈 칸에 자동 배치
+ *  - 게임 단계: 임의의 면에 벽을 자동 설치하고 턴을 넘김
+ *    · 이동 전이면: 벽을 세울 수 있는 내 말 하나를 무작위로 골라 그 주변에 설치 (말은 이동하지 않음)
+ *    · 이동 후면: 이동한 말 주변에 무작위 설치
+ * 여러 클라이언트가 동시에 호출해도 turnNo 조건부 업데이트로 한 번만 반영된다.
  * @param {string} roomId
- * @param {'black' | 'white'} color
- * @param {string} wallKey - 제거할 벽 키
+ * @param {number} turnNo - 호출 시점에 클라이언트가 본 턴 번호
  */
-export async function breakWall(roomId, color, wallKey) {
+export async function timeoutTurn(roomId, turnNo) {
   try {
     const state = await fetchLatestState(roomId);
     if (!state) throw new Error('게임 상태를 불러올 수 없습니다.');
+    const timed = state.phase === 'placing' || state.phase === 'playing';
+    if (!timed || state.turnNo !== turnNo) return { ok: true, skipped: true };
+    if (!state.turnDeadline || Date.now() < state.turnDeadline) return { ok: true, skipped: true };
 
-    if (state.phase !== 'playing') throw new Error('게임 단계가 아닙니다.');
-    if (state.currentTurn !== color) throw new Error('당신의 차례가 아닙니다.');
-    if (state.turnSubPhase !== 'wall') throw new Error('벽 액션 단계가 아닙니다.');
-    if (state.wallBreakUsed[color]) throw new Error('벽 부수기를 이미 사용했습니다.');
-    if (!state.walls.includes(wallKey)) throw new Error('해당 벽이 존재하지 않습니다.');
+    const writeIfSameTurn = async (newState) => {
+      const { error } = await supabase
+        .from('wall_baduk_rooms')
+        .update({ game_state: newState })
+        .eq('id', roomId)
+        .eq('game_state->>turnNo', String(turnNo));
+      if (error) throw error;
+    };
 
-    const newWalls = state.walls.filter(w => w !== wallKey);
-    const newWallBreakUsed = { ...state.wallBreakUsed, [color]: true };
-    let newState = { ...state, walls: newWalls, wallBreakUsed: newWallBreakUsed };
-    newState = nextTurn(newState);
-    newState = checkAndFinish(newState);
+    if (state.phase === 'placing') {
+      const color = state.currentTurn;
+      const shape = pickRandom(remainingShapes(state, color));
+      const empty = [];
+      for (let r = 0; r < state.boardSize; r++)
+        for (let c = 0; c < state.boardSize; c++)
+          if (!state.pieces.some(p => p.row === r && p.col === c)) empty.push([r, c]);
+      if (!shape || empty.length === 0) return { ok: true, skipped: true };
+      const [row, col] = pickRandom(empty);
+      await writeIfSameTurn(applyPlacement(state, color, row, col, shape));
+      return { ok: true };
+    }
 
-    await updateGameState(roomId, newState);
-    return { ok: true };
-  } catch (e) {
-    return { error: e.message };
-  }
-}
+    let candidates;
+    if (state.turnSubPhase === 'wall') {
+      const moved = state.pieces.find(p => p.id === state.movedPieceId);
+      candidates = getWallOptions(state.walls, moved, state.boardSize);
+    } else {
+      const myPieces = state.pieces.filter(p => p.color === state.currentTurn);
+      const withOptions = myPieces
+        .map(p => getWallOptions(state.walls, p, state.boardSize))
+        .filter(opts => opts.length > 0);
+      candidates = withOptions.length > 0 ? pickRandom(withOptions) : [];
+    }
 
-/**
- * 벽 액션 패스 (wall 서브페이즈)
- * @param {string} roomId
- * @param {'black' | 'white'} color
- */
-export async function skipWallAction(roomId, color) {
-  try {
-    const state = await fetchLatestState(roomId);
-    if (!state) throw new Error('게임 상태를 불러올 수 없습니다.');
-
-    if (state.phase !== 'playing') throw new Error('게임 단계가 아닙니다.');
-    if (state.currentTurn !== color) throw new Error('당신의 차례가 아닙니다.');
-    if (state.turnSubPhase !== 'wall') throw new Error('벽 액션 단계가 아닙니다.');
-
-    let newState = { ...state };
-    newState = nextTurn(newState);
-    newState = checkAndFinish(newState);
-
-    await updateGameState(roomId, newState);
+    const wallKey = candidates.length > 0 ? pickRandom(candidates) : null;
+    await writeIfSameTurn(finishTurnWithWall(state, wallKey));
     return { ok: true };
   } catch (e) {
     return { error: e.message };

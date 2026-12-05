@@ -23,7 +23,7 @@ import { test, expect } from '@playwright/test';
 async function goToLobby(page) {
   await page.goto('/wall-baduk');
   // 로비 타이틀 확인
-  await expect(page.locator('h1')).toContainText('벽바둑2');
+  await expect(page.locator('h1')).toContainText('벽바둑(2인)');
 }
 
 /**
@@ -97,7 +97,7 @@ test.describe('벽바둑2', () => {
     await goToJoinView(page);
 
     await page.getByRole('button', { name: '← 뒤로' }).click();
-    await expect(page.locator('h1')).toContainText('벽바둑2');
+    await expect(page.locator('h1')).toContainText('벽바둑(2인)');
     await expect(page.getByRole('button', { name: '방 만들기' })).toBeVisible();
   });
 
@@ -189,7 +189,7 @@ test.describe('벽바둑2', () => {
 
       // 나가기
       await page.getByRole('button', { name: '방 삭제하고 나가기' }).click();
-      await expect(page.locator('h1')).toContainText('벽바둑2');
+      await expect(page.locator('h1')).toContainText('벽바둑(2인)');
     });
 
     test('두 플레이어가 같은 방에 입장하면 게임 시작 버튼이 활성화된다', async ({ browser }) => {
@@ -296,8 +296,10 @@ test.describe('벽바둑2', () => {
       await expect(clickableCells.first()).toBeVisible({ timeout: 5000 });
       await clickableCells.first().click();
 
-      // 클릭 후 흑 말(.wb-piece.black)이 하나 이상 보드에 나타났는지 확인
-      await expect(host.locator('.wb-piece.black')).toHaveCount(1, { timeout: 8000 });
+      // 원형 말 2개는 시작 위치에 미리 놓여 있음
+      await expect(host.locator('.wb-piece.black.circle')).toHaveCount(2);
+      // 클릭 후 흑 사각 말이 1개 놓였는지 확인
+      await expect(host.locator('.wb-piece.black.square')).toHaveCount(1, { timeout: 8000 });
 
       // 정리
       await ctx1.close();

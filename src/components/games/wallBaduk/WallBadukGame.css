@@ -443,6 +443,65 @@
   border: 1px solid rgba(226, 232, 240, 0.3);
 }
 
+.wb-color-badge.red {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.wb-color-badge.green {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.wb-color-badge.blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.4);
+}
+
+/* 3인 대기실: 선 플레이어 선택 */
+.wb-first-picker {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 3인 모드 배치 단계: 말 종류 선택 */
+.wb-shape-picker {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.wb-shape-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wb-shape-btn.active {
+  background: rgba(99, 102, 241, 0.4);
+  border-color: #818cf8;
+  color: white;
+}
+
+.wb-shape-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.wb-break-status {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
 .wb-waiting-actions {
   display: flex;
   flex-direction: column;
@@ -698,6 +757,331 @@
   transform: translate(-50%, -50%) scale(1.12);
 }
 
+/* 3인 모드 말 (빨 / 초 / 파) */
+.wb-piece.red {
+  background: radial-gradient(circle at 35% 30%, #f87171, #991b1b);
+  border: 2px solid rgba(248, 113, 113, 0.7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+.wb-piece.green {
+  background: radial-gradient(circle at 35% 30%, #4ade80, #166534);
+  border: 2px solid rgba(74, 222, 128, 0.7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+.wb-piece.blue {
+  background: radial-gradient(circle at 35% 30%, #60a5fa, #1e40af);
+  border: 2px solid rgba(96, 165, 250, 0.7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+/* 사각 말 */
+.wb-piece.square {
+  border-radius: 18%;
+  width: 62%;
+  height: 62%;
+}
+
+/* 이번 턴에 이동한 말 (벽 설치 대상) */
+.wb-piece.moved {
+  box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* 벽 설치 후보 면 */
+.wb-wall-trigger-h.option,
+.wb-wall-trigger-v.option {
+  background: rgba(251, 191, 36, 0.45);
+  animation: wb-wall-option-pulse 1.2s ease-in-out infinite;
+}
+
+.wb-wall-trigger-h.option:hover,
+.wb-wall-trigger-v.option:hover {
+  background: rgba(251, 191, 36, 0.9);
+  animation: none;
+}
+
+@keyframes wb-wall-option-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* ===========================
+   이동 미리보기
+   =========================== */
+.wb-piece.preview-origin {
+  opacity: 0.3;
+}
+
+.wb-piece.preview-ghost {
+  opacity: 0.75;
+  outline: 2px dashed #34d399;
+  outline-offset: 2px;
+  pointer-events: none;
+}
+
+.wb-wall-h.breaking,
+.wb-wall-v.breaking {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  animation: wb-wall-option-pulse 0.6s ease-in-out infinite;
+}
+
+/* ===========================
+   조이스틱 패널 (보드 위 반투명 오버레이)
+   =========================== */
+.wb-pad-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;   /* 패널 밖은 보드 클릭 통과 */
+  z-index: 40;
+}
+
+.wb-pad {
+  pointer-events: auto;
+  position: relative;
+  width: min(78%, 260px);
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/* 흐리게: 판이 잘 보이도록 패널 내용과 배경을 투명하게 (눈 버튼만 유지) */
+.wb-pad.faded {
+  background: rgba(15, 23, 42, 0.12);
+  border-color: rgba(129, 140, 248, 0.15);
+  box-shadow: none;
+}
+
+.wb-pad.faded > *:not(.wb-pad-eye) {
+  opacity: 0.18;
+  pointer-events: none;   /* 흐린 상태에서 보이지 않는 버튼이 눌리지 않도록 */
+}
+
+/* 벽 부수기 확인 중: 보드 클릭(다른 말 선택 등) 차단 */
+.wb-pad-overlay.blocking {
+  pointer-events: auto;
+}
+
+/* 벽 단계: 고른 면 */
+.wb-pad-dir.wall.picked {
+  background: rgba(251, 191, 36, 0.85);
+  color: #1e293b;
+}
+
+/* 보드 위 확정 대기 중인 벽 */
+.wb-wall-trigger-h.pending,
+.wb-wall-trigger-v.pending {
+  background: #fbbf24;
+  animation: none;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.wb-pad-eye {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(30, 41, 59, 0.9);
+  font-size: 0.85rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.wb-pad-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  padding-right: 26px;
+  text-align: center;
+}
+
+.wb-pad-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.wb-pad-piece {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wb-pad-piece.active {
+  background: rgba(52, 211, 153, 0.25);
+  border-color: #34d399;
+  color: white;
+}
+
+.wb-pad-stick {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 46px);
+  grid-template-areas:
+    ".    up    ."
+    "left center right"
+    ".    down  .";
+  gap: 4px;
+}
+
+.wb-pad-up { grid-area: up; }
+.wb-pad-down { grid-area: down; }
+.wb-pad-left { grid-area: left; }
+.wb-pad-right { grid-area: right; }
+
+.wb-pad-dir {
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  background: rgba(99, 102, 241, 0.35);
+  color: white;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.wb-pad-dir:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+.wb-pad-dir:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.wb-pad-dir:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.wb-pad-dir.break {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
+.wb-pad-dir.wall {
+  background: rgba(251, 191, 36, 0.3);
+  border-color: rgba(251, 191, 36, 0.7);
+}
+
+.wb-pad-center {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: 1.1rem;
+}
+
+.wb-pad-steps {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.wb-pad-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+}
+
+.wb-pad-btn {
+  flex: 1;
+  max-width: 130px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wb-pad-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wb-pad-btn.primary {
+  background: rgba(52, 211, 153, 0.3);
+  border-color: #34d399;
+  color: white;
+}
+
+.wb-pad-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.wb-pad-btn.danger {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: #f87171;
+  color: white;
+}
+
+/* 벽 부수기 확인 */
+.wb-pad-confirm {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  text-align: center;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.wb-pad-confirm p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.wb-pad-confirm small {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* 턴 타이머 */
+.wb-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.wb-timer.urgent {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.15);
+}
+
 /* 벽 클릭 영역 (트리거) */
 .wb-wall-trigger-h {
   position: absolute;
@@ -886,6 +1270,28 @@
 .wb-score-card.white {
   background: rgba(241, 245, 249, 0.07);
   border: 1px solid rgba(226, 232, 240, 0.2);
+}
+
+.wb-score-card.red {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.wb-score-card.green {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.wb-score-card.blue {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.wb-score-rank {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 2px;
 }
 
 .wb-score-label {

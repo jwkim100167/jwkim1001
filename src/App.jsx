@@ -91,7 +91,8 @@ function App() {
           <Route path="/bonus" element={<BonusHub />} />
           <Route path="/gatsaeng" element={<GatsaengHub />} />
           <Route path="/monthly-review" element={<MonthlyReview />} />
-          <Route path="/wall-baduk" element={<WallBadukGame />} />
+          <Route path="/wall-baduk" element={<WallBadukGame key="wb2" mode={2} />} />
+          <Route path="/wall-baduk-3" element={<WallBadukGame key="wb3" mode={3} />} />
         </Routes>
       </Router>
     </AuthProvider>

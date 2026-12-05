@@ -12,20 +12,26 @@ import {
   getRoomData,
   leaveRoom,
   deleteRoom,
+  deleteRoomIfEmpty,
   promoteToHost,
   startGame,
   subscribeToRoom,
   unsubscribeFromRoom,
 } from '../../../services/games/supabaseWallBaduk';
+import { getModeConfig, COLOR_LABEL } from '../../../utils/games/wallBadukLogic';
 import WallBadukPlay from './WallBadukPlay';
 import RulesModal from './RulesModal';
 import './WallBadukGame.css';
 
-const COLOR_BORDER = { black: '#475569', white: '#cbd5e1' };
-const COLOR_AVATAR_BG = { black: '#1e293b', white: '#e2e8f0' };
-const COLOR_AVATAR_TEXT = { black: '#94a3b8', white: '#334155' };
+const COLOR_BORDER = { black: '#475569', white: '#cbd5e1', red: '#ef4444', green: '#22c55e', blue: '#3b82f6' };
+const COLOR_AVATAR_BG = { black: '#1e293b', white: '#e2e8f0', red: '#7f1d1d', green: '#14532d', blue: '#1e3a8a' };
+const COLOR_AVATAR_TEXT = { black: '#94a3b8', white: '#334155', red: '#fecaca', green: '#bbf7d0', blue: '#bfdbfe' };
 
-export default function WallBadukGame() {
+/**
+ * @param {{ mode?: 2 | 3 }} props - 2: 벽바둑(2인), 3: 벽바둑(3인)
+ */
+export default function WallBadukGame({ mode = 2 }) {
+  const maxPlayers = getModeConfig(mode).players;
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
 
@@ -33,7 +39,6 @@ export default function WallBadukGame() {
   const [playerName, setPlayerName] = useState('');
   const [joinCode, setJoinCode] = useState('');
   const [currentRoom, setCurrentRoom] = useState(null);
-  const [roomData, setRoomData] = useState(null);
   const [currentPlayer, setCurrentPlayer] = useState(null);
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -42,6 +47,7 @@ export default function WallBadukGame() {
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [showRules, setShowRules] = useState(false);
   const [gameStarted, setGameStarted] = useState(false);
+  const [firstColor, setFirstColor] = useState(null); // 3인: 방장이 지정한 선 플레이어 색 (null = 방장)
 
   const channelRef = useRef(null);
   const currentPlayerRef = useRef(null);
@@ -58,7 +64,6 @@ export default function WallBadukGame() {
           getRoomData(currentRoom.id),
         ]);
         setPlayers(playersData);
-        setRoomData(roomFull);
 
         // 호스트 이탈 시 첫 번째 플레이어가 자동 승계
         const self = currentPlayerRef.current;
@@ -90,7 +95,6 @@ export default function WallBadukGame() {
       () => {
         // 방 삭제됨 (호스트가 나감)
         setCurrentRoom(null);
-        setRoomData(null);
         setCurrentPlayer(null);
         setPlayers([]);
         setGameStarted(false);
@@ -112,7 +116,6 @@ export default function WallBadukGame() {
     const timer = setInterval(async () => {
       try {
         const roomFull = await getRoomData(currentRoom.id);
-        setRoomData(roomFull);
         const phase = roomFull?.game_state?.phase;
         if (phase === 'placing' || phase === 'playing') {
           setGameStarted(true);
@@ -136,7 +139,7 @@ export default function WallBadukGame() {
     if (playerName.trim().length > 8) return setError('이름은 8자 이하로 입력해주세요.');
     setLoading(true); setError('');
     try {
-      const result = await createRoom(playerName.trim(), user?.uuid ?? null);
+      const result = await createRoom(playerName.trim(), user?.uuid ?? null, mode);
       if (result?.error) throw new Error(result.error);
       setCurrentRoom(result.room);
       setCurrentPlayer(result.player);
@@ -154,7 +157,7 @@ export default function WallBadukGame() {
     if (playerName.trim().length > 8) return setError('이름은 8자 이하로 입력해주세요.');
     setLoading(true); setError('');
     try {
-      const result = await joinRoom(joinCode.trim(), playerName.trim(), user?.uuid ?? null);
+      const result = await joinRoom(joinCode.trim(), playerName.trim(), user?.uuid ?? null, mode);
       if (result?.error) throw new Error(result.error);
       setCurrentRoom(result.room);
       setCurrentPlayer(result.player);
@@ -170,23 +173,29 @@ export default function WallBadukGame() {
     if (currentPlayer) {
       try {
         await leaveRoom(currentPlayer.id);
-        if (currentPlayer.is_host && currentRoom) await deleteRoom(currentRoom.id);
+        if (currentRoom) {
+          // 대기실: 방장이 나가면 방 삭제
+          // 게임 시작 후: 남은 사람이 이탈 종료/결과 화면을 볼 수 있도록 마지막 사람이 나갈 때 삭제
+          if (gameStarted) await deleteRoomIfEmpty(currentRoom.id);
+          else if (currentPlayer.is_host) await deleteRoom(currentRoom.id);
+        }
       } catch { /* ignore */ }
     }
     setCurrentRoom(null);
-    setRoomData(null);
     setCurrentPlayer(null);
     setPlayers([]);
     setGameStarted(false);
+    setFirstColor(null);
     setError('');
     setView('lobby');
   };
 
   const handleStartGame = async () => {
-    if (players.length < 2) return;
+    if (players.length < maxPlayers) return;
     setLoading(true); setError('');
     try {
-      const result = await startGame(currentRoom.id, players);
+      const first = players.some((p) => p.color === firstColor) ? firstColor : currentPlayer.color;
+      const result = await startGame(currentRoom.id, players, mode, first);
       if (result?.error) throw new Error(result.error);
     } catch (e) {
       setError(e.message || '게임 시작에 실패했습니다.');
@@ -232,7 +241,7 @@ export default function WallBadukGame() {
   const rulesBtn = (
     <button className="wb-rules-btn" onClick={() => setShowRules(true)}>📖</button>
   );
-  const rulesModal = showRules && <RulesModal onClose={() => setShowRules(false)} />;
+  const rulesModal = showRules && <RulesModal mode={mode} onClose={() => setShowRules(false)} />;
 
   // ────── LOBBY ──────
   if (view === 'lobby') {
@@ -245,7 +254,7 @@ export default function WallBadukGame() {
         <div className="wb-container">
           <div className="wb-logo">
             <div className="wb-logo-icon">🧱</div>
-            <h1 className="wb-title">벽바둑2</h1>
+            <h1 className="wb-title">벽바둑({maxPlayers}인)</h1>
             <p className="wb-subtitle">벽을 세워 영역을 차지하라</p>
           </div>
           <div className="wb-lobby-actions">
@@ -264,7 +273,7 @@ export default function WallBadukGame() {
           </div>
           <div className="wb-info">
             <div className="wb-info-item">
-              <span className="wb-info-num">2</span>
+              <span className="wb-info-num">{maxPlayers}</span>
               <span className="wb-info-label">인원</span>
             </div>
             <div className="wb-info-divider" />
@@ -394,10 +403,10 @@ export default function WallBadukGame() {
           <div className="wb-players-section">
             <div className="wb-players-header">
               <span>플레이어</span>
-              <span className="wb-player-count">{players.length} / 2</span>
+              <span className="wb-player-count">{players.length} / {maxPlayers}</span>
             </div>
             <div className="wb-player-slots">
-              {Array.from({ length: 2 }).map((_, idx) => {
+              {Array.from({ length: maxPlayers }).map((_, idx) => {
                 const p = players[idx];
                 const color = p?.color;
                 return (
@@ -428,7 +437,7 @@ export default function WallBadukGame() {
                         {p.is_host && <span className="wb-host-badge">방장</span>}
                         {color && (
                           <span className={`wb-color-badge ${color}`}>
-                            {color === 'black' ? '흑' : '백'}
+                            {COLOR_LABEL[color] ?? color}
                           </span>
                         )}
                       </>
@@ -444,6 +453,28 @@ export default function WallBadukGame() {
             </div>
           </div>
 
+          {/* 3인: 방장이 선 플레이어 지정 */}
+          {isHost && maxPlayers === 3 && players.length > 1 && (
+            <div className="wb-first-picker">
+              <div className="wb-label">선 플레이어</div>
+              <div className="wb-shape-picker">
+                {players.map((p) => {
+                  const selected = (firstColor ?? currentPlayer.color) === p.color;
+                  return (
+                    <button
+                      key={p.id}
+                      className={`wb-shape-btn${selected ? ' active' : ''}`}
+                      style={selected ? { borderColor: COLOR_BORDER[p.color] } : {}}
+                      onClick={() => setFirstColor(p.color)}
+                    >
+                      {COLOR_LABEL[p.color]} {p.player_name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {error && <div className="wb-error">{error}</div>}
 
           <div className="wb-waiting-actions">
@@ -451,13 +482,13 @@ export default function WallBadukGame() {
               <button
                 className="wb-btn wb-btn-start"
                 onClick={handleStartGame}
-                disabled={players.length < 2 || loading}
-                title={players.length < 2 ? '2명이어야 시작할 수 있습니다' : ''}
+                disabled={players.length < maxPlayers || loading}
+                title={players.length < maxPlayers ? `${maxPlayers}명이어야 시작할 수 있습니다` : ''}
               >
                 {loading
                   ? '시작 중...'
-                  : players.length < 2
-                  ? '상대방을 기다리는 중...'
+                  : players.length < maxPlayers
+                  ? '다른 플레이어를 기다리는 중...'
                   : '게임 시작 🧱'}
               </button>
             )}
