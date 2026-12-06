@@ -23,7 +23,9 @@ import {
   cobraSkipSpecialAbility, cobraCallCobra,
   halligalliFlipCard, halligalliRingBell, halligalliResolveBell, halligalliDiscardTopCards, halligalliKickPlayer,
   lasVegasRollDice, lasVegasPlaceDice, lasVegasShowRoundResult, lasVegasInitNextRound,
+  wallBadukBackToRoom,
 } from '../../../services/games/supabaseTyping';
+import WallBadukPlay from '../wallBaduk/WallBadukPlay';
 import TypingGamePlay from './TypingGamePlay';
 import BlokusPlay from '../blokus/BlokusPlay';
 import TurneyKiaPlay from '../turneyKia/TurneyKiaPlay';
@@ -42,8 +44,8 @@ const GAMES = [
   { id: 'cobra',     icon: '🐍', title: '코브라 게임',     desc: '카드 게임 대결',        active: true,  color: '#43e97b' },
   { id: 'blokus',    icon: '🟦', title: '블로커스',        desc: '전략 타일 배치 대결',   active: true,  color: '#3b82f6' },
   { id: 'halligalli', icon: '🔔', title: '할리갈리',       desc: '과일 5개면 벨!',        active: true,  color: '#d97706' },
-  { id: 'wallbaduk',  icon: '🧱', title: '벽바둑(2인)',    desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1', path: '/wall-baduk' },
-  { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', path: '/wall-baduk-3' },
+  { id: 'wallbaduk',  icon: '🧱', title: '벽바둑(2인)',    desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1', exactPlayers: 2 },
+  { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
   { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
@@ -286,6 +288,9 @@ export default function TypingGame() {
 
   const handleStartClick = () => {
     if (!selectedGame) return setError('게임을 먼저 선택해주세요.');
+    if (selectedGame.exactPlayers && players.length !== selectedGame.exactPlayers) {
+      return setError(`${selectedGame.title}은 ${selectedGame.exactPlayers}명이 있어야 시작할 수 있습니다. (현재 ${players.length}명)`);
+    }
     if (players.length < 2) {
       setShowSoloConfirm(true);
     } else {
@@ -438,6 +443,26 @@ export default function TypingGame() {
               showRoundResult: lasVegasShowRoundResult,
               initNextRound: lasVegasInitNextRound,
             }}
+          />
+        );
+      }
+
+      if (sel === 'wallbaduk' || sel === 'wallbaduk3') {
+        // 게임 진행은 wall_baduk_rooms 에서 — 현재 방 인원을 벽바둑 색으로 매핑해 전달
+        const colors = gameState.wb_colors || {};
+        const wbPlayers = players
+          .filter((p) => colors[p.id])
+          .map((p) => ({ ...p, color: colors[p.id] }));
+        const backToRoom = async () => {
+          try { await wallBadukBackToRoom(currentRoom.id, gameState.wb_room_id); } catch { /* ignore */ }
+        };
+        return (
+          <WallBadukPlay
+            key={gameState.wb_room_id}
+            roomId={gameState.wb_room_id}
+            myColor={colors[currentPlayer?.id] ?? null}
+            players={wbPlayers}
+            onLeave={backToRoom}
           />
         );
       }
@@ -844,6 +869,24 @@ export default function TypingGame() {
                     </div>
                   )}
                 </>)}
+
+                {/* 벽바둑(3인) 옵션 — 선 플레이어 지정 */}
+                {selectedGame.id === 'wallbaduk3' && (
+                  <div className="tg-option-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+                    <div className="tg-option-info">
+                      <div className="tg-option-name">🎯 선 플레이어</div>
+                      <div className="tg-option-desc">배치와 이동을 가장 먼저 하는 사람</div>
+                    </div>
+                    <div className="tg-count-btns" style={{ flexWrap: 'wrap', gap: 6 }}>
+                      {players.map((p) => (
+                        <button key={p.id}
+                          className={`tg-count-btn ${(gameOptions.firstPlayerId ?? players[0]?.id) === p.id ? 'tg-count-btn-on' : ''}`}
+                          onClick={() => setGameOptions(o => ({ ...o, firstPlayerId: p.id }))}
+                        >{p.player_name}</button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* 코브라 옵션 */}
                 {selectedGame.id === 'cobra' && (

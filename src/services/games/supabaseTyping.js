@@ -32,6 +32,7 @@ import { PIECES, COLOR_CORNERS, TWO_PLAYER_PAIRS } from '../../data/games/blokus
 import { generatePersonWithHints, buildNamePattern } from './turneyKiaAI';
 import { initGame } from '../../utils/games/cobraGameLogic';
 import * as cobraService from './supabaseCobra';
+import { createRoomWithPlayers as createWallBadukRoom, deleteRoom as deleteWallBadukRoom } from './supabaseWallBaduk';
 import {
   dealCards as halliDeal,
   checkBellCondition,
@@ -244,6 +245,12 @@ export async function resetToWaiting(roomId) {
   if (error) throw error;
 }
 
+/** 벽바둑 종료/나가기 → 모두 대기실로 복귀하고 연결된 벽바둑 방 삭제 */
+export async function wallBadukBackToRoom(roomId, wbRoomId) {
+  await resetToWaiting(roomId);
+  if (wbRoomId) await deleteWallBadukRoom(wbRoomId);
+}
+
 // ─────────────────────────────────────────
 // 실시간 구독
 // ─────────────────────────────────────────
@@ -409,6 +416,11 @@ export async function startUnifiedGame(roomId, selectedGame, players, options = 
   } else if (selectedGame === 'lasvegas') {
     const playerList = players.map(p => ({ id: String(p.id), name: p.player_name }));
     gameState = initLasVegasState(playerList, options ?? {});
+  } else if (selectedGame === 'wallbaduk' || selectedGame === 'wallbaduk3') {
+    // 실제 게임 진행은 wall_baduk_rooms 에서, typing_rooms 에는 연결 정보만 저장
+    const mode = selectedGame === 'wallbaduk3' ? 3 : 2;
+    const { roomId: wbRoomId, colorMap } = await createWallBadukRoom(players, mode, options.firstPlayerId ?? null);
+    gameState = { selected_game: selectedGame, phase: 'playing', wb_room_id: wbRoomId, wb_colors: colorMap };
   } else {
     throw new Error('알 수 없는 게임입니다.');
   }

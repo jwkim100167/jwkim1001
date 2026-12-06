@@ -28,6 +28,7 @@ import {
 import WallBadukBoard from './WallBadukBoard';
 import TurnPad from './TurnPad';
 import RulesModal from './RulesModal';
+import './WallBadukGame.css'; // 미니게임천국(BrainHub) 방에서 단독으로 렌더링될 때도 스타일 적용
 
 const COLOR_TURN_DOT = { black: '#475569', white: '#e2e8f0', red: '#ef4444', green: '#22c55e', blue: '#3b82f6' };
 const SHAPE_LABEL = { square: '⬛ 사각', circle: '⚪ 원형' };

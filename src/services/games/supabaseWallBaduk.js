@@ -360,6 +360,49 @@ export async function startGame(roomId, players, mode = 2, firstColor = null) {
   }
 }
 
+/**
+ * 미니게임천국(typing_rooms) 방에서 바로 시작할 때 사용
+ * 방 인원 그대로 벽바둑 방과 플레이어를 만들고 게임까지 시작한다.
+ * @param {{ id: string, player_name: string, user_id?: string }[]} players - 입장 순서대로 색 배정
+ * @param {2 | 3} mode
+ * @param {string} [firstPlayerId] - 3인 모드 선 플레이어 (미니게임천국 player id)
+ * @returns {Promise<{ roomId: number, colorMap: Record<string, string> }>} colorMap: 미니게임천국 player id → 색
+ */
+export async function createRoomWithPlayers(players, mode = 2, firstPlayerId = null) {
+  const cfg = getModeConfig(mode);
+  if (players.length !== cfg.players)
+    throw new Error(`벽바둑(${cfg.players}인)은 ${cfg.players}명이 있어야 시작할 수 있습니다. (현재 ${players.length}명)`);
+
+  const code = await getUniqueCode();
+  const { data: room, error: roomError } = await supabase
+    .from('wall_baduk_rooms')
+    .insert({ code, status: 'waiting', mode })
+    .select()
+    .single();
+  if (roomError) throw new Error('벽바둑 방 생성에 실패했습니다.');
+
+  const rows = players.map((p, i) => {
+    const row = { room_id: room.id, player_name: p.player_name, color: cfg.colors[i], is_host: i === 0 };
+    if (p.user_id) row.user_id = p.user_id;
+    return row;
+  });
+  const { error: playersError } = await supabase.from('wall_baduk_players').insert(rows);
+  if (playersError) {
+    await deleteRoom(room.id);
+    throw new Error('플레이어 등록에 실패했습니다.');
+  }
+
+  const colorMap = {};
+  players.forEach((p, i) => { colorMap[p.id] = cfg.colors[i]; });
+
+  const result = await startGame(room.id, rows, mode, colorMap[firstPlayerId] ?? null);
+  if (result?.error) {
+    await deleteRoom(room.id);
+    throw new Error(result.error);
+  }
+  return { roomId: room.id, colorMap };
+}
+
 /** 게임을 초기 대기 상태로 리셋 */
 export async function resetGame(roomId) {
   try {
