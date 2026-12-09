@@ -297,70 +297,177 @@
   border-radius: 1px;
 }
 
-/* ── Board Overlay (d-pad + place button) ── */
-.blk-board-overlay {
+/* ── 블럭 조작 패널 (보드 위 반투명 오버레이, 벽바둑 TurnPad 형식) ── */
+.blk-pad-overlay {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  justify-content: center;
+  padding: 14px;
+  pointer-events: none;   /* 패널 밖은 보드 클릭/드래그 통과 */
+  z-index: 40;
+}
+.blk-pad-overlay.blk-pad-top    { align-items: flex-start; }
+.blk-pad-overlay.blk-pad-bottom { align-items: flex-end; }
+.blk-pad-overlay.blk-pad-center-pos { align-items: center; }
+
+/* 놓을 곳 없음 안내 */
+.blk-nomove {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(15, 23, 42, 0.85);
+  text-align: center;
+}
+.blk-nomove p {
+  margin: 0;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.blk-nomove .blk-pad-btn { flex: none; padding: 8px 16px; }
+
+.blk-pad {
+  pointer-events: auto;
+  position: relative;
   padding: 10px;
-  gap: 8px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.blk-dpad {
-  pointer-events: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr;
-  gap: 4px;
-  width: 108px;
+/* 흐리게: 판이 잘 보이도록 패널을 거의 투명하게 (눈 버튼만 유지) */
+.blk-pad.faded {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(129, 140, 248, 0.12);
+  box-shadow: none;
+  backdrop-filter: none;
 }
-.blk-dpad-btn {
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: white;
-  font-size: 1.1rem;
-  width: 34px;
-  height: 34px;
+.blk-pad.faded > *:not(.blk-pad-eye) {
+  opacity: 0.15;
+  pointer-events: none;   /* 흐린 상태에서 안 보이는 버튼이 눌리지 않도록 */
+}
+
+.blk-pad-eye {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(30, 41, 59, 0.9);
+  font-size: 0.85rem;
+  line-height: 1;
   cursor: pointer;
+  z-index: 1;
+}
+
+.blk-pad-body {
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.1s;
-  backdrop-filter: blur(4px);
+  gap: 10px;
 }
-.blk-dpad-btn:active { background: rgba(255,255,255,0.25); }
-/* d-pad 방향 배치 */
-.blk-dpad-up    { grid-column: 2; grid-row: 1; }
-.blk-dpad-left  { grid-column: 1; grid-row: 2; }
-.blk-dpad-right { grid-column: 3; grid-row: 2; }
-.blk-dpad-down  { grid-column: 2; grid-row: 3; }
 
-.blk-place-overlay-btn {
-  pointer-events: auto;
-  background: rgba(99, 102, 241, 0.85);
-  border: 1px solid rgba(165, 180, 252, 0.6);
-  border-radius: 10px;
-  color: white;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 8px 14px;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-  transition: background 0.15s;
-  white-space: nowrap;
+.blk-pad-stick {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  grid-template-areas:
+    ".    up     ."
+    "left center right"
+    ".    down   .";
+  gap: 4px;
 }
-.blk-place-overlay-btn:disabled {
-  background: rgba(99, 102, 241, 0.3);
-  border-color: rgba(165, 180, 252, 0.2);
-  opacity: 0.5;
+.blk-pad-up    { grid-area: up; }
+.blk-pad-down  { grid-area: down; }
+.blk-pad-left  { grid-area: left; }
+.blk-pad-right { grid-area: right; }
+
+.blk-pad-dir {
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.5);
+  background: rgba(99, 102, 241, 0.35);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.blk-pad-dir:hover:not(:disabled)  { background: rgba(99, 102, 241, 0.6); }
+.blk-pad-dir:active:not(:disabled) { transform: scale(0.94); }
+.blk-pad-dir:disabled {
+  opacity: 0.2;
   cursor: not-allowed;
 }
-.blk-place-overlay-btn:not(:disabled):active {
-  background: rgba(99, 102, 241, 1);
+
+.blk-pad-center {
+  grid-area: center;
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.blk-pad-center.invalid {
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.blk-pad-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 132px;
+}
+
+.blk-pad-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.blk-pad-btn {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.blk-pad-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.blk-pad-btn.primary {
+  background: rgba(52, 211, 153, 0.35);
+  border-color: #34d399;
+  color: white;
+}
+.blk-pad-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+}
+.blk-pad-btn.danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+}
+
+@media (max-width: 640px) {
+  .blk-pad-overlay { padding: 8px; }
+  .blk-pad { padding: 8px; }
+  .blk-pad-stick {
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(3, 38px);
+    gap: 3px;
+  }
+  .blk-pad-side { width: 116px; gap: 5px; }
+  .blk-pad-btn { padding: 7px 4px; font-size: 0.72rem; }
 }
 
 /* ── Lives ── */

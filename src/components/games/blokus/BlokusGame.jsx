@@ -148,11 +148,16 @@ export default function BlokusGame() {
     }
   };
 
+  // 게임 중 호스트가 나가면 방을 지우지 않음 → 남은 사람 중 첫 번째가 호스트 승계 후 계속 진행
+  // (대기실이거나 나 혼자 남은 경우에만 삭제)
+  const shouldDeleteRoomOnLeave = () =>
+    roomData?.status !== 'playing' || players.filter((p) => p.id !== currentPlayer?.id).length === 0;
+
   const handleLeave = async () => {
     if (currentPlayer) {
       try {
         await leaveRoom(currentPlayer.id);
-        if (currentPlayer.is_host && currentRoom) await deleteRoom(currentRoom.id);
+        if (currentPlayer.is_host && currentRoom && shouldDeleteRoomOnLeave()) await deleteRoom(currentRoom.id);
       } catch { /* ignore */ }
     }
     setCurrentRoom(null);
@@ -167,7 +172,7 @@ export default function BlokusGame() {
     if (currentPlayer) {
       try {
         await leaveRoom(currentPlayer.id);
-        if (currentPlayer.is_host && currentRoom) await deleteRoom(currentRoom.id);
+        if (currentPlayer.is_host && currentRoom && shouldDeleteRoomOnLeave()) await deleteRoom(currentRoom.id);
       } catch { /* ignore */ }
     }
     navigate('/');

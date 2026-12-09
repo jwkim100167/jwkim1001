@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { PIECES, COLOR_HEX, getTransforms } from '../../../data/games/blokusPieces';
 import { placePiece, passTurn, autoPass, kickColor } from '../../../services/games/supabaseBlokus';
+import BlokusPad, { PieceMini } from './BlokusPad';
 import './BlokusPlay.css';
 
 const BOARD_SIZE = 20;
@@ -53,6 +54,23 @@ function applyCells(baseCells, rotation, flipped) {
   return cells;
 }
 
+// 블럭 크기 (행 수, 열 수) — cells 는 0 기준으로 정규화되어 있음
+function pieceSize(cells) {
+  return [
+    Math.max(...cells.map(([r]) => r)) + 1,
+    Math.max(...cells.map(([, c]) => c)) + 1,
+  ];
+}
+
+// 블럭 전체가 판 안에 들어오도록 기준칸 보정
+function clampAnchor(anchor, cells) {
+  const [h, w] = pieceSize(cells);
+  return [
+    Math.max(0, Math.min(BOARD_SIZE - h, anchor[0])),
+    Math.max(0, Math.min(BOARD_SIZE - w, anchor[1])),
+  ];
+}
+
 function isValidPlacement(board, cells, color, isFirstMove, cornerCell, remaining) {
   for (const [r, c] of cells) {
     if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
@@ -85,6 +103,23 @@ function isValidPlacement(board, cells, color, isFirstMove, cornerCell, remainin
   return hasDiagonal;
 }
 
+// 남은 블럭 중 하나라도 판 어딘가에 놓을 수 있는지 (회전/뒤집기 전부 포함)
+function hasAnyValidMove(board, color, remaining, isFirstMove, cornerCell) {
+  for (const piece of PIECES) {
+    if (!remaining?.[piece.id]) continue;
+    for (const cells of getTransforms(piece.cells)) {
+      const [h, w] = pieceSize(cells);
+      for (let r = 0; r <= BOARD_SIZE - h; r++) {
+        for (let c = 0; c <= BOARD_SIZE - w; c++) {
+          const placed = cells.map(([dr, dc]) => [r + dr, c + dc]);
+          if (isValidPlacement(board, placed, color, isFirstMove, cornerCell)) return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 function colorName(color) {
   const map = { blue: '파랑', yellow: '노랑', red: '빨강', green: '초록' };
   return map[color] || color;
@@ -100,6 +135,7 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
   const [rotation, setRotation] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [hoverCell, setHoverCell] = useState(null); // [r, c]
+  const [padFaded, setPadFaded] = useState(false); // 조작 패널 흐리게 (턴 안에서 유지)
   const [soundOn, setSoundOn] = useState(true);
   const [timeLeft, setTimeLeft] = useState(null);
 
@@ -127,9 +163,15 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
 
   // ── 연결 끊긴 플레이어 턴 자동 스킵 + 3회 강퇴 (호스트 전용) ──
   useEffect(() => {
-    if (!isHost || isEnded || !onlinePlayerIds) return;
+    if (!isHost || isEnded) return;
     const currentTurnPlayer = players.find((p) => p.color === currentColor);
-    if (!currentTurnPlayer || onlinePlayerIds.includes(currentTurnPlayer.id)) return;
+    // 방을 나간 플레이어(행 삭제됨) 차례 → 기다리지 않고 바로 탈락 처리
+    if (!currentTurnPlayer) {
+      if (players.length === 0) return; // 목록 로딩 중
+      const timer = setTimeout(() => doKickColor(roomId, currentColor), 2000);
+      return () => clearTimeout(timer);
+    }
+    if (!onlinePlayerIds || onlinePlayerIds.includes(currentTurnPlayer.id)) return;
     const timer = setTimeout(async () => {
       const ref = offlineSkipRef.current;
       const pid = currentTurnPlayer.id;
@@ -191,6 +233,7 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
     setRotation(0);
     setFlipped(false);
     setHoverCell(null);
+    setPadFaded(false);
   }, [gameState.turn_index, gameState.turn_started_at]);
 
   // Keep ref in sync for passive touch handler
@@ -218,6 +261,13 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
   const isFirstMove = myColor ? !gameState.board.flat().includes(myColor) : false;
   const cornerCell = myColor ? gameState.corners[myColor] : null;
 
+  // 내 차례에 놓을 곳이 하나도 없는지 (보드가 바뀔 때만 다시 계산)
+  const myRemainingPieces = myColor ? gameState.remaining[myColor] : null;
+  const noMoveLeft = useMemo(() => {
+    if (!isMyTurn || isEnded || !myColor) return false;
+    return !hasAnyValidMove(gameState.board, myColor, myRemainingPieces, isFirstMove, cornerCell);
+  }, [isMyTurn, isEnded, myColor, gameState.board, myRemainingPieces, isFirstMove, cornerCell]);
+
   const hoverValid = hoveredBoardCells.length > 0 && myColor
     ? isValidPlacement(gameState.board, hoveredBoardCells, myColor, isFirstMove, cornerCell, gameState.remaining[myColor])
     : false;
@@ -237,23 +287,64 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
     }
   }, [isMyTurn, selectedPiece, hoveredBoardCells, hoverValid, roomId, myColor, selectedPieceId, soundOn]);
 
-  // ── D-pad move ─────────────────────────────────────────
-  const moveHover = useCallback((dr, dc) => {
+  // ── D-pad move (블럭이 판 밖으로 나가지 않도록 제한) ──────
+  const moveHover = (dr, dc) => {
+    if (!selectedPiece) return;
     setHoverCell((prev) => {
       const base = prev ?? [9, 9];
-      return [
-        Math.max(0, Math.min(19, base[0] + dr)),
-        Math.max(0, Math.min(19, base[1] + dc)),
-      ];
+      return clampAnchor([base[0] + dr, base[1] + dc], currentCells);
     });
-  }, []);
+  };
+
+  // 회전/뒤집기 — 크기가 바뀌므로 기준칸 다시 보정
+  const applyTransform = (nextRotation, nextFlipped) => {
+    if (!selectedPiece) return;
+    setRotation(nextRotation);
+    setFlipped(nextFlipped);
+    const nextCells = applyCells(selectedPiece.cells, nextRotation, nextFlipped);
+    // 첫 수면 회전/뒤집기 후에도 구석에 다시 맞춰줌
+    setHoverCell((prev) => clampAnchor(isFirstMove ? cornerCell : (prev ?? [9, 9]), nextCells));
+  };
+  const handleRotate = () => applyTransform((rotation + 1) % 4, flipped);
+  const handleFlip = () => applyTransform(rotation, !flipped);
+  const handleCancel = () => {
+    setSelectedPieceId(null);
+    setRotation(0);
+    setFlipped(false);
+    setHoverCell(null);
+  };
+
+  // 조이스틱 방향별 이동 가능 여부 + 패널 위치 (블럭 반대편)
+  let canMove = {};
+  let padPosition = 'bottom';
+  if (selectedPiece) {
+    const [h, w] = pieceSize(currentCells);
+    const [ar, ac] = hoverCell ?? [9, 9];
+    canMove = {
+      up: ar > 0,
+      down: ar < BOARD_SIZE - h,
+      left: ac > 0,
+      right: ac < BOARD_SIZE - w,
+    };
+    padPosition = ar + h / 2 >= BOARD_SIZE / 2 ? 'top' : 'bottom';
+  }
 
   // ── Pass ───────────────────────────────────────────────
   const handlePass = useCallback(async () => {
     if (!isMyTurn) return;
-    if (!window.confirm('정말 기권하시겠습니까?')) return;
+    const lives = gameState.lives?.[myColor];
+    const msg = lives !== undefined
+      ? `이번 턴을 넘기면 목숨이 1개 줄어요. (남은 목숨 ${lives}개${lives <= 1 ? ' → 탈락' : ''})\n넘기시겠습니까?`
+      : '기권하면 바로 탈락해요. 기권하시겠습니까?';
+    if (!window.confirm(msg)) return;
     await doPassTurn(roomId, myColor);
-  }, [isMyTurn, roomId, myColor]);
+  }, [isMyTurn, roomId, myColor, gameState.lives, doPassTurn]);
+
+  // ── 놓을 곳 없음 → 바로 탈락 (목숨 소모 없이 종료) ──────
+  const handleFinish = async () => {
+    if (!isMyTurn) return;
+    await doKickColor(roomId, myColor);
+  };
 
   // ── Board cell click ────────────────────────────────────
   const handleBoardCellClick = (r, c) => {
@@ -343,7 +434,6 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
           className={cellClass}
           style={style}
           onMouseEnter={() => isMyTurn && selectedPiece && setHoverCell([r, c])}
-          onMouseLeave={() => isMyTurn && selectedPiece && setHoverCell(null)}
           onClick={() => handleBoardCellClick(r, c)}
         />
       );
@@ -364,11 +454,13 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
         <div className="blk-result-container">
           <h2 className="blk-result-title">게임 종료!</h2>
           <div className="blk-result-list">
-            {sortedColors.map((color, i) => {
+            {sortedColors.map((color) => {
               const p = players.find((pl) => pl.color === color);
+              // 동점이면 같은 순위(같은 메달)
+              const rank = sortedColors.filter((c) => (scores[c] || 0) > (scores[color] || 0)).length;
               return (
                 <div key={color} className="blk-result-row" style={{ borderLeftColor: COLOR_HEX[color] }}>
-                  <span className="blk-result-medal">{medals[i]}</span>
+                  <span className="blk-result-medal">{medals[rank]}</span>
                   <span className="blk-result-color" style={{ color: COLOR_HEX[color] }}>{colorName(color)}</span>
                   <span className="blk-result-name">{p?.player_name || '?'}</span>
                   <span className="blk-result-score">{scores[color] >= 0 ? `+${scores[color]}` : scores[color]}점</span>
@@ -446,22 +538,31 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
           >
             {boardCells}
           </div>
-          {isMyTurn && selectedPiece && (
-            <div className="blk-board-overlay">
-              <div className="blk-dpad">
-                <button className="blk-dpad-btn blk-dpad-up" onClick={() => moveHover(-1, 0)}>↑</button>
-                <button className="blk-dpad-btn blk-dpad-left" onClick={() => moveHover(0, -1)}>←</button>
-                <button className="blk-dpad-btn blk-dpad-right" onClick={() => moveHover(0, 1)}>→</button>
-                <button className="blk-dpad-btn blk-dpad-down" onClick={() => moveHover(1, 0)}>↓</button>
+          {isMyTurn && noMoveLeft && (
+            <div className="blk-pad-overlay blk-pad-center-pos">
+              <div className="blk-pad blk-nomove">
+                <p>🚫 놓을 수 있는 곳이 없어요</p>
+                <button className="blk-pad-btn danger" onClick={handleFinish}>
+                  턴 종료 (탈락)
+                </button>
               </div>
-              <button
-                className="blk-place-overlay-btn"
-                disabled={!hoverValid}
-                onClick={handlePlace}
-              >
-                여기에 놓기
-              </button>
             </div>
+          )}
+          {isMyTurn && selectedPiece && !noMoveLeft && (
+            <BlokusPad
+              pieceCells={currentCells}
+              color={COLOR_HEX[myColor]}
+              valid={hoverValid}
+              canMove={canMove}
+              position={padPosition}
+              faded={padFaded}
+              onToggleFade={() => setPadFaded((f) => !f)}
+              onMove={moveHover}
+              onRotate={handleRotate}
+              onFlip={handleFlip}
+              onCancel={handleCancel}
+              onPlace={handlePlace}
+            />
           )}
         </div>
 
@@ -500,24 +601,6 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
             })}
           </div>
 
-          {/* Controls */}
-          {isMyTurn && (
-            <div className="blk-panel-section">
-              <div className="blk-panel-label">조작</div>
-              <div className="blk-controls">
-                <button className="blk-ctrl-btn" onClick={() => setRotation((r) => (r + 1) % 4)} disabled={!selectedPiece}>
-                  ↻ 회전
-                </button>
-                <button className="blk-ctrl-btn" onClick={() => setFlipped((f) => !f)} disabled={!selectedPiece}>
-                  ↔ 뒤집기
-                </button>
-                <button className="blk-ctrl-btn blk-ctrl-cancel" onClick={() => { setSelectedPieceId(null); setRotation(0); setFlipped(false); setHoverCell(null); }} disabled={!selectedPiece}>
-                  ✕ 취소
-                </button>
-              </div>
-            </div>
-          )}
-
           {/* Piece Grid */}
           {isMyTurn && (
             <div className="blk-panel-section blk-pieces-section">
@@ -535,7 +618,8 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
                         setSelectedPieceId(piece.id);
                         setRotation(0);
                         setFlipped(false);
-                        setHoverCell((prev) => prev ?? [9, 9]);
+                        // 첫 수는 내 시작 구석에서, 이후엔 직전 위치에서 시작
+                        setHoverCell((prev) => clampAnchor(isFirstMove ? cornerCell : (prev ?? [9, 9]), piece.cells));
                       }}
                       title={piece.name}
                     >
@@ -564,34 +648,6 @@ export default function BlokusPlay({ gameState, currentPlayer, players, roomId, 
           )}
         </div>
       </div>
-    </div>
-  );
-}
-
-// ── Piece Mini Renderer ────────────────────────────────────
-function PieceMini({ cells, color }) {
-  const SIZE = 5;
-  const cellSet = new Set(cells.map(([r, c]) => `${r},${c}`));
-
-  return (
-    <div
-      className="blk-piece-mini"
-      style={{
-        gridTemplateColumns: `repeat(${SIZE}, 1fr)`,
-        gridTemplateRows: `repeat(${SIZE}, 1fr)`,
-      }}
-    >
-      {Array.from({ length: SIZE * SIZE }).map((_, i) => {
-        const r = Math.floor(i / SIZE);
-        const c = i % SIZE;
-        return (
-          <div
-            key={i}
-            className="blk-piece-mini-cell"
-            style={{ background: cellSet.has(`${r},${c}`) ? color : 'transparent' }}
-          />
-        );
-      })}
     </div>
   );
 }
