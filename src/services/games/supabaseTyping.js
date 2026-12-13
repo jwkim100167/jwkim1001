@@ -50,6 +50,16 @@ import {
   initLasVegasState,
   determineWinners,
 } from '../../utils/games/lasVegasLogic';
+import {
+  initYachtState,
+  rollFive as yachtRollFive,
+  scoreCategory as yachtScoreCategory,
+  advanceTurn as yachtAdvanceTurn,
+  currentPlayerId as yachtCurrentPlayerId,
+  determineWinners as yachtDetermineWinners,
+  CATEGORY_KEYS as YACHT_CATEGORY_KEYS,
+  MAX_ROLLS as YACHT_MAX_ROLLS,
+} from '../../utils/games/yachtLogic';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_PLAYERS = 6;
@@ -416,6 +426,8 @@ export async function startUnifiedGame(roomId, selectedGame, players, options = 
   } else if (selectedGame === 'lasvegas') {
     const playerList = players.map(p => ({ id: String(p.id), name: p.player_name }));
     gameState = initLasVegasState(playerList, options ?? {});
+  } else if (selectedGame === 'yacht') {
+    gameState = initYachtState(players);
   } else if (selectedGame === 'wallbaduk' || selectedGame === 'wallbaduk3') {
     // 실제 게임 진행은 wall_baduk_rooms 에서, typing_rooms 에는 연결 정보만 저장
     const mode = selectedGame === 'wallbaduk3' ? 3 : 2;
@@ -819,6 +831,93 @@ export async function lasVegasInitNextRound(roomId) {
       state.current_player = state.player_order[0];
     }
     await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+// ─────────────────────────────────────────
+// 요트다이스 액션 (typing_rooms)
+// ─────────────────────────────────────────
+
+function yachtCheckTurn(state, playerId) {
+  if (!state || state.selected_game !== 'yacht') return '요트다이스 진행 중이 아닙니다.';
+  if (state.phase !== 'playing') return '게임 진행 중이 아닙니다.';
+  if (yachtCurrentPlayerId(state) !== String(playerId)) return '현재 차례가 아닙니다.';
+  return null;
+}
+
+/** 주사위 굴리기 — held(5개 boolean)인 주사위는 유지 */
+export async function yachtRoll(roomId, playerId, held) {
+  try {
+    const state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    const err = yachtCheckTurn(state, playerId);
+    if (err) return { error: err };
+    if (state.rolls_left <= 0) return { error: '더 이상 굴릴 수 없습니다.' };
+    const firstRoll = state.rolls_left === YACHT_MAX_ROLLS;
+    const keep = firstRoll ? [false, false, false, false, false]
+      : Array.from({ length: 5 }, (_, i) => Boolean(held?.[i]));
+    if (keep.every(Boolean)) return { error: '모든 주사위가 고정되어 있습니다.' };
+    state.held = keep;
+    state.dice = yachtRollFive(state.dice, keep);
+    state.rolls_left -= 1;
+    state.roll_seq = (state.roll_seq ?? 0) + 1;
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+/** 점수 기록 — 점수는 저장된 주사위로 다시 계산 */
+export async function yachtScore(roomId, playerId, category) {
+  try {
+    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    const err = yachtCheckTurn(state, playerId);
+    if (err) return { error: err };
+    if (state.rolls_left >= YACHT_MAX_ROLLS) return { error: '먼저 주사위를 굴려주세요.' };
+    if (!YACHT_CATEGORY_KEYS.includes(category)) return { error: '알 수 없는 칸입니다.' };
+    const pid = String(playerId);
+    if (state.scores[pid][category] != null) return { error: '이미 기록한 칸입니다.' };
+    const score = yachtScoreCategory(state.dice, category);
+    state.scores[pid][category] = score;
+    state.last_action = { player_id: pid, category, score, dice: state.dice };
+    state = yachtAdvanceTurn(state);
+    await updateGameState(roomId, state);
+    return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+/** 방장 전용: 접속이 끊긴 플레이어를 순서에서 제외 (점수판은 결과에서 빠짐) */
+export async function yachtRemovePlayer(roomId, targetId) {
+  try {
+    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    if (!state || state.selected_game !== 'yacht' || state.phase !== 'playing') return { error: '게임 진행 중이 아닙니다.' };
+    const tid = String(targetId);
+    const idx = state.player_order.indexOf(tid);
+    if (idx < 0) return { error: '플레이어를 찾을 수 없습니다.' };
+    const wasCurrent = idx === state.turn_index;
+    state.player_order.splice(idx, 1);
+    delete state.scores[tid];
+    if (state.player_order.length === 0) {
+      state.phase = 'finished';
+      state.winners = [];
+    } else if (wasCurrent) {
+      // 다음 사람 차례로: advanceTurn 은 turn_index+1 부터 찾으므로 한 칸 앞으로
+      state.turn_index = (idx - 1 + state.player_order.length) % state.player_order.length;
+      state = yachtAdvanceTurn(state);
+    } else {
+      if (idx < state.turn_index) state.turn_index -= 1;
+      if (state.player_order.length > 0 && state.player_order.every((p) => YACHT_CATEGORY_KEYS.every((k) => state.scores[p][k] != null))) {
+        state.phase = 'finished';
+        state.winners = yachtDetermineWinners(state);
+      }
+    }
+    await updateGameState(roomId, state);
+    await leaveRoom(tid);
     return state;
   } catch (e) {
     return { error: e.message };

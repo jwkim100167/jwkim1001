@@ -24,7 +24,9 @@ import {
   halligalliFlipCard, halligalliRingBell, halligalliResolveBell, halligalliDiscardTopCards, halligalliKickPlayer,
   lasVegasRollDice, lasVegasPlaceDice, lasVegasShowRoundResult, lasVegasInitNextRound,
   wallBadukBackToRoom,
+  yachtRoll, yachtScore, yachtRemovePlayer,
 } from '../../../services/games/supabaseTyping';
+import YachtPlay from '../yacht/YachtPlay';
 import WallBadukPlay from '../wallBaduk/WallBadukPlay';
 import TypingGamePlay from './TypingGamePlay';
 import BlokusPlay from '../blokus/BlokusPlay';
@@ -35,6 +37,8 @@ import LasVegasPlay from '../lasvegas/LasVegasPlay';
 import menuData from '../../../data/games/menuDatabase.json';
 import songData from '../../../data/games/songDatabase.json';
 import './BrainHub.css';
+
+const SESSION_KEY = 'mini_arcade_session';
 
 const PLAYER_COLORS = ['#00d2ff', '#f7971e', '#a18cd1', '#43e97b', '#f44369', '#f093fb'];
 
@@ -47,6 +51,7 @@ const GAMES = [
   { id: 'wallbaduk',  icon: '🧱', title: '벽바둑(2인)',    desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1', exactPlayers: 2 },
   { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
   { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
+  { id: 'yacht',     icon: '🎲', title: '요트다이스',      desc: '주사위 5개로 족보를 완성하라!', active: true, color: '#0ea5e9' },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
   { id: 'counting',  icon: '🔢', title: '순서대로',        desc: '숫자 순서 클릭',       active: false, color: '#43e97b' },
@@ -208,9 +213,44 @@ export default function TypingGame() {
     };
   }, [currentRoom?.id, currentPlayer?.id]);
 
+  // 요트다이스 진행 중 새로고침 복원용 세션
+  const roomDataRef = useRef(null);
+  useEffect(() => { roomDataRef.current = roomData; }, [roomData]);
+
+  useEffect(() => {
+    if (!currentRoom || !currentPlayer) return;
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ roomId: currentRoom.id, playerId: currentPlayer.id }));
+  }, [currentRoom, currentPlayer]);
+
+  useEffect(() => {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { /* ignore */ }
+    if (!raw?.roomId || !raw?.playerId) return;
+    (async () => {
+      try {
+        const [room, roomPlayers] = await Promise.all([getRoomData(raw.roomId), getRoomPlayers(raw.roomId)]);
+        const me = roomPlayers.find((p) => p.id === raw.playerId);
+        const gs = room?.game_state;
+        if (me && room.status === 'playing' && gs?.selected_game === 'yacht' && gs.phase === 'playing'
+          && gs.player_order?.includes(String(me.id))) {
+          setCurrentRoom(room);
+          setCurrentPlayer(me);
+          setView('waiting');
+          return;
+        }
+      } catch { /* ignore */ }
+      localStorage.removeItem(SESSION_KEY);
+    })();
+  }, []);
+
   useEffect(() => {
     if (!currentPlayer) return;
-    const handleBeforeUnload = () => leaveRoom(currentPlayer.id);
+    const handleBeforeUnload = () => {
+      // 요트다이스 진행 중에는 자리를 유지해 새로고침 후 복원
+      const gs = roomDataRef.current?.game_state;
+      if (gs?.selected_game === 'yacht' && gs.phase === 'playing') return;
+      leaveRoom(currentPlayer.id);
+    };
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [currentPlayer]);
@@ -261,6 +301,7 @@ export default function TypingGame() {
   };
 
   const handleLeave = async () => {
+    localStorage.removeItem(SESSION_KEY);
     if (currentPlayer) {
       try {
         await leaveRoom(currentPlayer.id);
@@ -277,6 +318,7 @@ export default function TypingGame() {
   };
 
   const handleLeaveToHome = async () => {
+    localStorage.removeItem(SESSION_KEY);
     if (currentPlayer) {
       try {
         await leaveRoom(currentPlayer.id);
@@ -442,6 +484,25 @@ export default function TypingGame() {
               placeDice: lasVegasPlaceDice,
               showRoundResult: lasVegasShowRoundResult,
               initNextRound: lasVegasInitNextRound,
+            }}
+          />
+        );
+      }
+
+      if (sel === 'yacht') {
+        return (
+          <YachtPlay
+            gameState={gameState}
+            currentPlayer={currentPlayer}
+            players={players}
+            roomId={currentRoom.id}
+            onResetGame={currentPlayer?.is_host ? handleResetToWaiting : null}
+            onLeaveToRoom={handleLeave}
+            onlinePlayerIds={onlinePlayerIds}
+            actions={{
+              roll: yachtRoll,
+              score: yachtScore,
+              removePlayer: yachtRemovePlayer,
             }}
           />
         );
