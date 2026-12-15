@@ -1,35 +1,69 @@
-/* ========================
-   LAYOUT
-   ======================== */
+/* ═══════════════════════════════════════════
+   코브라 — "뱀의 신전 카드 테이블" 테마
+   (CSS만 변경. 클래스 이름은 CobraGamePlay.jsx 그대로)
+   ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap');
+
+.cgp-wrap, .cgp-overlay {
+  --emerald: #19d18a;
+  --emerald-deep: #0b6b45;
+  --gold: #f6c453;
+  --gold-deep: #b9811a;
+  --venom: #ff2e5b;
+  --panel: rgba(8, 28, 22, 0.78);
+  --line: rgba(246, 196, 83, 0.18);
+  --display: 'Black Han Sans', 'Pretendard', system-ui, sans-serif;
+}
 .cgp-wrap {
   min-height: 100vh;
-  background: linear-gradient(160deg, #0d0d1a 0%, #1a0a2e 50%, #0d1a0d 100%);
+  min-height: 100dvh;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 16px;
+  padding: 14px 12px;
   overflow-y: auto;
   position: relative;
+  color: #eafff4;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 42%, rgba(25, 209, 138, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 0% 0%, rgba(124, 58, 237, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 100% 100%, rgba(255, 46, 91, 0.14), transparent 70%),
+    linear-gradient(180deg, #05140f 0%, #071c15 45%, #040d0a 100%);
+}
+.cgp-wrap *, .cgp-wrap *::before, .cgp-wrap *::after { box-sizing: border-box; }
+
+/* 정글 잎 그림자 (장식) */
+.cgp-wrap::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background:
+    radial-gradient(ellipse 30% 18% at 6% 12%, rgba(4, 60, 36, 0.9), transparent 70%),
+    radial-gradient(ellipse 26% 16% at 96% 20%, rgba(4, 60, 36, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 16% at 4% 88%, rgba(4, 60, 36, 0.85), transparent 70%),
+    radial-gradient(ellipse 26% 18% at 98% 84%, rgba(4, 60, 36, 0.9), transparent 70%);
 }
 
+/* 내 차례: 테이블 가장자리가 에메랄드빛으로 숨쉰다 */
 .cgp-wrap::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: linear-gradient(160deg, rgba(46, 213, 115, 0.13) 0%, rgba(0, 184, 148, 0.08) 50%, rgba(78, 205, 196, 0.06) 100%);
-  opacity: 0;
-  transition: opacity 0.7s ease;
   pointer-events: none;
   z-index: 0;
+  opacity: 0;
+  box-shadow: inset 0 0 0 3px rgba(25, 209, 138, 0.55), inset 0 0 80px rgba(25, 209, 138, 0.35);
+  transition: opacity 0.6s ease;
 }
-
 .cgp-wrap-my-turn::before {
   opacity: 1;
-  animation: myTurnPulse 2.5s ease-in-out infinite;
+  animation: myTurnPulse 2.2s ease-in-out infinite;
 }
-
 @keyframes myTurnPulse {
-  0%, 100% { opacity: 0.7; }
+  0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
 
@@ -42,626 +76,696 @@
   flex-direction: column;
   gap: 12px;
   padding-bottom: 24px;
-  padding-top: 44px; /* rules btn 공간 */
+  padding-top: 44px; /* 규칙 버튼 공간 */
 }
 
-/* ========================
-   RULES BUTTON (corner)
-   ======================== */
+/* ═════════ 규칙 버튼 ═════════ */
 .cgp-rules-btn {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   z-index: 200;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  padding: 7px 11px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: background 0.2s;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle at 35% 30%, #1d5c43, #072a1d);
+  box-shadow: 0 0 12px rgba(246, 196, 83, 0.35), 0 3px 0 #031510;
+  font-size: 1.15rem;
   line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s;
 }
-.cgp-rules-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.cgp-rules-btn:hover { transform: rotate(-10deg) scale(1.08); }
 
-/* ========================
-   OVERLAY / MODAL
-   ======================== */
+/* ═════════ 오버레이 / 모달 ═════════ */
 .cgp-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
   z-index: 500;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  backdrop-filter: blur(4px);
+  background: rgba(2, 10, 7, 0.8);
+  backdrop-filter: blur(5px);
+  animation: cgpFade 0.2s ease-out;
 }
+@keyframes cgpFade { from { opacity: 0; } }
 
-/* Confirm dialog */
 .cgp-dialog {
-  background: #1e1235;
-  border: 1px solid rgba(233, 69, 96, 0.4);
-  border-radius: 16px;
-  padding: 28px 24px 20px;
-  max-width: 340px;
   width: 100%;
+  max-width: 340px;
+  padding: 26px 22px 20px;
+  border-radius: 20px;
   text-align: center;
+  background: linear-gradient(170deg, #12392b, #071a13);
+  border: 2px solid var(--venom);
+  box-shadow: 0 0 30px rgba(255, 46, 91, 0.35);
+  animation: cgpPop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
-
 .cgp-dialog-msg {
-  color: white;
-  font-size: 0.95rem;
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
   line-height: 1.6;
-  margin: 0 0 20px 0;
   white-space: pre-wrap;
 }
+.cgp-dialog-btns { display: flex; gap: 10px; }
+@keyframes cgpPop { from { opacity: 0; transform: scale(0.85); } }
 
-.cgp-dialog-btns {
-  display: flex;
-  gap: 10px;
-}
-
-/* Rules modal */
+/* 규칙 모달 — 고대 두루마리 느낌 */
 .cgp-rules-modal {
-  background: #13102a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  max-width: 400px;
   width: 100%;
+  max-width: 400px;
   max-height: 80vh;
   overflow-y: auto;
+  border-radius: 20px;
+  background: linear-gradient(175deg, #0f3326, #06160f);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.12), 0 20px 50px rgba(0, 0, 0, 0.6);
+  animation: cgpPop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
-
 .cgp-rules-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: white;
-  font-size: 1rem;
-  font-weight: 700;
-  position: sticky;
-  top: 0;
-  background: #13102a;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #154a37, #0f3326);
+  border-bottom: 1px solid var(--line);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 1px;
 }
-
 .cgp-close-btn {
-  background: none;
+  padding: 4px 8px;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  background: none;
+  color: rgba(255, 255, 255, 0.55);
   font-size: 1.1rem;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: color 0.2s;
 }
-.cgp-close-btn:hover { color: white; }
-
-.cgp-rules-body {
-  padding: 10px 16px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.cgp-rules-section {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
+.cgp-close-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.cgp-rules-body { display: flex; flex-direction: column; gap: 14px; padding: 12px 14px 20px; }
+.cgp-rules-section { display: flex; flex-direction: column; gap: 4px; }
 .cgp-rules-section-title {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(233, 69, 96, 0.8);
-  padding: 0 4px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  align-self: flex-start;
   margin-bottom: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(25, 209, 138, 0.15);
+  color: var(--emerald);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
-
 .cgp-rule-item {
   display: flex;
-  gap: 10px;
   align-items: baseline;
-  padding: 6px 8px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.86rem;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  color: rgba(234, 255, 244, 0.85);
+  font-size: 0.87rem;
   line-height: 1.45;
-  border-radius: 6px;
 }
-.cgp-rule-item:hover { background: rgba(255,255,255,0.04); }
+.cgp-rule-item:hover { background: rgba(255, 255, 255, 0.04); }
+.cgp-rule-item b { color: var(--gold); }
+.cgp-rule-icon { flex-shrink: 0; width: 22px; text-align: center; font-weight: 900; color: var(--gold); }
 
-.cgp-rule-icon {
-  font-size: 0.9rem;
-  flex-shrink: 0;
-  width: 20px;
-  text-align: center;
-  opacity: 0.85;
-}
-
-/* ========================
-   SPECIAL ABILITY BANNERS
-   ======================== */
+/* ═════════ 특수 능력 배너 ═════════ */
 .cgp-special-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
   gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
 }
-
 .cgp-special-active {
-  background: rgba(162, 155, 254, 0.14);
-  border: 1px solid rgba(162, 155, 254, 0.45);
-  color: #a29bfe;
-  animation: cobraFlash 1s ease-in-out infinite alternate;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.28), rgba(124, 58, 237, 0.14));
+  border: 1.5px solid #a78bfa;
+  color: #e4dbff;
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.35);
+  animation: cgpGlowViolet 1.1s ease-in-out infinite alternate, cgpDrop 0.35s ease-out;
 }
-
+@keyframes cgpGlowViolet { to { box-shadow: 0 0 28px rgba(167, 139, 250, 0.6); } }
 .cgp-special-wait {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: rgba(234, 255, 244, 0.6);
 }
 
-/* ========================
-   PHASE BANNERS
-   ======================== */
+/* ═════════ 단계 배너 (간판) ═════════ */
 .cgp-phase-banner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 14px 20px;
-  color: white;
-  font-size: 1.1rem;
-  font-weight: 700;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #154a37, #0a2a1e);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.1), 0 10px 30px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(25, 209, 138, 0.7);
+  animation: cgpDrop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
+.cgp-phase-banner span:first-child { font-size: 1.7rem; animation: cgpBob 2.4s ease-in-out infinite; }
+.cgp-open-banner { border-color: var(--emerald); text-shadow: 0 0 14px var(--emerald); }
+@keyframes cgpDrop { from { opacity: 0; transform: translateY(-14px) scale(0.92); } }
+@keyframes cgpBob { 50% { transform: translateY(-4px) rotate(-6deg); } }
 
-.cgp-open-banner {
-  background: rgba(78, 205, 196, 0.1);
-  border-color: rgba(78, 205, 196, 0.3);
-  color: #4ecdc4;
-}
-
+/* 코브라 선언 — 독이 번지는 빨간 경고 */
 .cgp-cobra-banner {
-  background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(142, 36, 170, 0.15));
-  border: 1px solid rgba(233, 69, 96, 0.5);
-  border-radius: 10px;
-  padding: 11px 16px;
-  color: #e94560;
-  font-weight: 700;
-  font-size: 0.92rem;
+  position: relative;
+  overflow: hidden;
+  padding: 13px 16px;
+  border-radius: 14px;
   text-align: center;
-  animation: cobraFlash 1.1s ease-in-out infinite alternate;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  background:
+    radial-gradient(circle at 50% 100%, transparent 38%, rgba(0, 0, 0, 0.18) 40% 46%, transparent 48%) 0 0 / 16px 12px,
+    linear-gradient(90deg, #8a0f2c, var(--venom), #8a0f2c);
+  border: 2px solid #ff8fa8;
+  box-shadow: 0 0 26px rgba(255, 46, 91, 0.6);
+  animation: cgpShake 0.5s ease-in-out, cobraFlash 0.9s 0.5s ease-in-out infinite alternate;
 }
-
 @keyframes cobraFlash {
-  from { opacity: 0.75; }
-  to { opacity: 1; }
+  from { box-shadow: 0 0 14px rgba(255, 46, 91, 0.45); }
+  to { box-shadow: 0 0 34px rgba(255, 46, 91, 0.85); }
+}
+@keyframes cgpShake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
 }
 
-/* ========================
-   TURN ROW + TIMER
-   ======================== */
-.cgp-turn-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
+/* ═════════ 차례 + 타이머 ═════════ */
+.cgp-turn-row { display: flex; align-items: center; gap: 10px; }
 .cgp-turn-info {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
   padding: 10px 14px;
-  color: white;
-  font-weight: 600;
-  font-size: 0.92rem;
-  flex: 1;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 800;
 }
-
+.cgp-wrap-my-turn .cgp-turn-info {
+  border-color: var(--emerald);
+  background: linear-gradient(90deg, rgba(25, 209, 138, 0.28), var(--panel));
+  box-shadow: 0 0 16px rgba(25, 209, 138, 0.35);
+  animation: cgpDrop 0.4s ease-out;
+}
 .cgp-turn-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
   flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15), 0 0 10px currentColor;
+  animation: cgpPing 1.4s ease-out infinite;
+}
+@keyframes cgpPing {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
 }
 
+/* 타이머 — 타들어가는 도화선 */
 .cgp-timer-wrap {
   position: relative;
-  width: 72px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  overflow: hidden;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 76px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
 }
-
 .cgp-timer-bar {
   position: absolute;
-  left: 0;
   top: 0;
+  left: 0;
   height: 100%;
+  opacity: 0.75;
   transition: width 0.9s linear, background 0.3s;
-  opacity: 0.3;
+  box-shadow: 4px 0 10px rgba(255, 255, 255, 0.5);
 }
-
 .cgp-timer-text {
   position: relative;
   z-index: 1;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: white;
-  letter-spacing: 0.03em;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
-/* ========================
-   SEONJEOM POPUP (선점 팝업)
-   ======================== */
+/* ═════════ 선점 팝업 — 번개 ═════════ */
 .cgp-seonjeom-popup {
   position: fixed;
-  top: 72px;
+  top: 76px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 300;
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(20, 18, 38, 0.92);
-  border: 1.5px solid rgba(245, 166, 35, 0.7);
-  border-radius: 12px;
-  padding: 12px 22px;
-  color: #f5a623;
-  font-size: 1rem;
-  font-weight: 700;
-  box-shadow: 0 4px 24px rgba(245, 166, 35, 0.25);
-  animation: seonjeomPopIn 0.25s ease-out;
-  pointer-events: none;
+  padding: 14px 26px;
+  border-radius: 999px;
   white-space: nowrap;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ffe066, #ffb703);
+  border: 3px solid #fff;
+  color: #2b1600;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  box-shadow: 0 0 0 6px rgba(255, 224, 102, 0.3), 0 0 40px rgba(255, 200, 0, 0.8);
+  animation: seonjeomPopIn 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
 }
-
-.cgp-seonjeom-popup-icon {
-  font-size: 1.2rem;
-}
-
+.cgp-seonjeom-popup-icon { font-size: 1.6rem; animation: cgpZap 0.3s steps(2) 4; }
 @keyframes seonjeomPopIn {
-  from { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.9); }
-  to   { opacity: 1; transform: translateX(-50%) translateY(0)      scale(1); }
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.5) rotate(-6deg); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(0); }
 }
+@keyframes cgpZap { 50% { opacity: 0.2; } }
 
-/* ========================
-   SEONJEOM (선점)
-   ======================== */
+/* ═════════ 선점 안내 ═════════ */
 .cgp-seonjeom-hint {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(162, 155, 254, 0.12);
-  border: 1px solid rgba(162, 155, 254, 0.35);
-  border-radius: 10px;
-  padding: 10px 14px;
-  color: #a29bfe;
-  font-size: 0.88rem;
-  font-weight: 600;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.25), rgba(167, 139, 250, 0.08));
+  border: 1.5px solid #a78bfa;
+  color: #e4dbff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  animation: cgpDrop 0.35s ease-out;
 }
-
 .cgp-interrupt-hint {
-  animation: cobraFlash 0.8s ease-in-out infinite alternate;
-  border-color: rgba(245, 166, 35, 0.5) !important;
-  background: rgba(245, 166, 35, 0.1) !important;
-  color: #f5a623 !important;
+  border-color: #ffd23f !important;
+  background: linear-gradient(90deg, rgba(255, 210, 63, 0.3), rgba(255, 210, 63, 0.08)) !important;
+  color: #fff3c4 !important;
+  box-shadow: 0 0 18px rgba(255, 210, 63, 0.45);
+  animation: cgpDrop 0.35s ease-out, cgpGlowGold 0.7s ease-in-out infinite alternate;
 }
-
+@keyframes cgpGlowGold { to { box-shadow: 0 0 30px rgba(255, 210, 63, 0.8); } }
 .cgp-cancel-sm {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px;
-  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
   font-size: 0.78rem;
-  padding: 4px 10px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.cgp-cancel-sm:hover { background: rgba(255, 255, 255, 0.18); }
-
-.cgp-seonjeom-label {
-  color: #a29bfe;
   font-weight: 700;
+  cursor: pointer;
 }
-
+.cgp-cancel-sm:hover { background: rgba(255, 255, 255, 0.15); }
+.cgp-seonjeom-label { color: #ffd23f; font-weight: 900; text-shadow: 0 0 8px rgba(255, 210, 63, 0.7); }
 .cgp-seonjeom-badge {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-  color: white;
-  font-size: 0.62rem;
-  font-weight: 800;
-  border-radius: 5px;
-  padding: 2px 5px;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe066, #ffb703);
+  border: 2px solid #fff;
+  color: #2b1600;
+  font-size: 0.68rem;
+  font-weight: 900;
   pointer-events: none;
-  animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.8);
+  animation: badgePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both, cgpWiggle 1s 0.4s ease-in-out infinite;
 }
+@keyframes cgpWiggle { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 
-/* ========================
-   CARDS
-   ======================== */
+/* ═════════ 카드 ═════════ */
 .cgp-card {
-  width: 64px;
-  height: 90px;
-  border-radius: 8px;
+  position: relative;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
-  flex-shrink: 0;
+  width: 66px;
+  height: 94px;
+  border-radius: 9px;
   user-select: none;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.18s;
 }
+.cgp-card.cgp-sm { width: 40px; height: 57px; border-radius: 6px; }
 
-.cgp-card.cgp-sm {
-  width: 40px;
-  height: 56px;
-  border-radius: 5px;
-}
-
+/* 앞면 — 상아색 카드 */
 .cgp-front {
-  background: #fff;
-  border: 1px solid #ccc;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
   padding: 3px;
+  background: linear-gradient(160deg, #fffdf6 0%, #f3ecd9 100%);
+  border: 1px solid #d8cba5;
+  box-shadow: inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(185, 129, 26, 0.35), 0 4px 10px rgba(0, 0, 0, 0.45);
 }
-
-.cgp-back {
-  background: linear-gradient(135deg, #1a0a2e, #2d1a4e);
-  border: 1px solid rgba(233, 69, 96, 0.4);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  color: rgba(255,255,255,0.55);
-  font-size: 1.55rem;
-}
-
-.cgp-joker {
-  background: linear-gradient(135deg, #1e0533, #0d2137);
-  border: 2px solid #9b59b6;
-  box-shadow: 0 0 14px rgba(155, 89, 182, 0.4);
-  color: white;
-}
-
-.cgp-red .cgp-card-top,
-.cgp-red .cgp-card-center { color: #c0392b; }
-
 .cgp-card-top {
   position: absolute;
-  top: 4px;
-  left: 6px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #222;
+  top: 5px;
+  left: 7px;
+  color: #1b1b1b;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
 }
-.cgp-card-top span { font-size: 0.62rem; }
-
+.cgp-card-top span { font-family: system-ui, sans-serif; font-size: 0.7rem; }
 .cgp-card-center {
-  font-size: 1.35rem;
+  color: #1b1b1b;
+  font-size: 1.75rem;
   line-height: 1;
-  color: #222;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
 }
+.cgp-red .cgp-card-top,
+.cgp-red .cgp-card-center { color: #d6213f; }
+.cgp-sm .cgp-card-top { top: 3px; left: 4px; font-size: 0.62rem; }
+.cgp-sm .cgp-card-top span { font-size: 0.52rem; }
+.cgp-sm .cgp-card-center { font-size: 1.05rem; margin-top: 8px; }
+.cgp-sm.cgp-front { box-shadow: inset 0 0 0 2px #fffdf6, inset 0 0 0 3px rgba(185, 129, 26, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45); }
 
-.cgp-card-back-icon { font-size: 1.5rem; }
+/* 뒷면 — 뱀 비늘 */
+.cgp-back {
+  color: #fff;
+  font-size: 1.5rem;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(circle at 50% 100%, #1fa36a 0 34%, #0b5a3a 36% 44%, transparent 46%) 0 0 / 12px 10px,
+    radial-gradient(circle at 50% 100%, #1fa36a 0 34%, #0b5a3a 36% 44%, transparent 46%) 6px 5px / 12px 10px,
+    #08432b;
+  box-shadow: inset 0 0 0 2px #062a1b, inset 0 0 14px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.cgp-sm.cgp-back { border-width: 1.5px; background-size: 8px 7px, 8px 7px, auto; background-position: 0 0, 4px 3.5px, 0 0; }
+.cgp-card-back-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1d5c43, #041a11);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 10px rgba(246, 196, 83, 0.45);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.cgp-sm .cgp-card-back-icon { border-width: 1px; font-size: 0.72rem; }
 
-/* Joker special */
-.cgp-joker-top {
-  font-size: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #c678dd;
+/* 조커 — 홀로그램 */
+.cgp-joker {
+  color: #fff;
+  border: 2px solid #c084fc;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0) 60%) 0 0 / 250% 100%,
+    linear-gradient(160deg, #3b0764, #1e1b4b 60%, #064e3b);
+  box-shadow: 0 0 16px rgba(192, 132, 252, 0.6), 0 4px 10px rgba(0, 0, 0, 0.5);
+  animation: cgpHolo 3s linear infinite;
 }
-.cgp-joker-center {
-  font-size: 1.6rem;
-  color: white;
-}
+@keyframes cgpHolo { to { background-position: -250% 0, 0 0; } }
+.cgp-joker-top { left: 50%; transform: translateX(-50%); color: #e9d5ff; font-size: 1rem; }
+.cgp-joker-center { color: #fff; font-size: 1.7rem; }
 .cgp-card-score {
   position: absolute;
   bottom: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #c678dd;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #c084fc;
+  color: #1e0533;
+  font-size: 0.66rem;
+  font-weight: 900;
 }
+.cgp-sm .cgp-joker-top { font-size: 0.65rem; }
+.cgp-sm .cgp-joker-center { font-size: 1rem; }
+.cgp-sm .cgp-card-score { font-size: 0.5rem; bottom: 2px; padding: 0 3px; }
 
-/* Card states */
+/* 카드 상태 */
 .cgp-clickable { cursor: pointer; }
-.cgp-clickable:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.45); }
-
+.cgp-clickable:hover { transform: translateY(-7px) rotate(-1.5deg); }
 .cgp-highlight {
-  box-shadow: 0 0 0 2.5px #00b894, 0 4px 14px rgba(0,184,148,0.45) !important;
+  animation: cgpCardGlow 1.1s ease-in-out infinite alternate both;
+}
+/* 애니메이션 값은 일반 box-shadow보다 우선한다 (keyframes 안 !important는 무시되므로 쓰지 않음) */
+@keyframes cgpCardGlow {
+  from { box-shadow: 0 0 0 3px var(--emerald), 0 0 18px rgba(25, 209, 138, 0.7); }
+  to { box-shadow: 0 0 0 3px #7dffc6, 0 0 30px rgba(25, 209, 138, 1); }
 }
 .cgp-selected {
-  box-shadow: 0 0 0 2px #f5a623, 0 4px 12px rgba(245,166,35,0.35) !important;
+  box-shadow: 0 0 0 3px var(--gold), 0 0 16px rgba(246, 196, 83, 0.6) !important;
 }
 
-/* ========================
-   CARD REVEAL ANIMATION
-   ======================== */
+/* 종료 시 카드 뒤집기 */
 @keyframes cardSlide {
-  from {
-    transform: translateX(-28px) scale(0.85);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0) scale(1);
-    opacity: 1;
-  }
+  0% { transform: perspective(500px) rotateY(90deg) scale(1.15); opacity: 0.4; }
+  60% { transform: perspective(500px) rotateY(-12deg) scale(1.08); opacity: 1; }
+  100% { transform: none; }
 }
-
 .cgp-reveal-anim {
-  animation: cardSlide 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation: cardSlide 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  box-shadow: 0 0 22px rgba(246, 196, 83, 0.8), 0 4px 10px rgba(0, 0, 0, 0.45);
 }
 
-/* ========================
-   OPPONENTS
-   ======================== */
-.cgp-opponents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
+/* ═════════ 상대 플레이어 (좌석) ═════════ */
+.cgp-opponents { display: flex; flex-wrap: wrap; gap: 8px; }
 .cgp-opponent {
   flex: 1;
-  min-width: 90px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 10px;
+  min-width: 96px;
   padding: 10px;
-  transition: border-color 0.2s;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
-
 .cgp-active-player {
-  border-color: rgba(255,255,255,0.22);
-  background: rgba(255,255,255,0.08);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(246, 196, 83, 0.16), var(--panel));
+  box-shadow: 0 0 18px rgba(246, 196, 83, 0.35);
+  transform: translateY(-2px);
 }
-
 .cgp-opp-name {
-  font-size: 0.8rem;
-  font-weight: 700;
-  margin-bottom: 7px;
   display: flex;
   align-items: center;
   gap: 5px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-shadow: 0 0 8px currentColor;
 }
-
-.cgp-turn-badge { font-size: 0.6rem; color: #ffd700; }
-.cgp-cobra-tag { font-size: 0.75rem; }
-
-.cgp-opp-hand {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
+.cgp-turn-badge {
+  display: inline-flex;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #2b1600;
+  font-size: 0.6rem;
+  text-shadow: none;
+  animation: cgpBlink 0.9s steps(2) infinite;
 }
-
+@keyframes cgpBlink { 50% { opacity: 0.35; } }
+.cgp-cobra-tag { font-size: 0.9rem; animation: cgpBob 1.6s ease-in-out infinite; }
+.cgp-opp-hand { display: flex; flex-wrap: wrap; gap: 4px; }
+/* 상대 패는 부채꼴처럼 살짝 기울인다 */
+.cgp-opp-hand .cgp-card-wrap-inner:nth-child(odd) .cgp-card { transform: rotate(-3deg); }
+.cgp-opp-hand .cgp-card-wrap-inner:nth-child(even) .cgp-card { transform: rotate(3deg); }
+.cgp-opp-hand .cgp-card.cgp-clickable:hover { transform: translateY(-6px) scale(1.06); }
 .cgp-opp-count {
-  display: block;
-  margin-top: 5px;
+  display: inline-block;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(234, 255, 244, 0.65);
   font-size: 0.72rem;
-  color: rgba(255,255,255,0.35);
+  font-weight: 700;
 }
+.cgp-no-cards { color: rgba(255, 255, 255, 0.3); font-size: 0.8rem; }
 
-.cgp-no-cards { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
-
-/* ========================
-   GAME CENTER (Deck + Discard)
-   ======================== */
+/* ═════════ 테이블 중앙 (덱 + 버린 패) — 초록 펠트 ═════════ */
 .cgp-game-center {
+  position: relative;
   display: flex;
   justify-content: center;
-  gap: 36px;
-  padding: 10px 0;
+  gap: 40px;
+  padding: 16px 12px 18px;
+  border-radius: 999px / 70%;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.12), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px),
+    #0f6b45;
+  border: 6px solid #6b3f16;
+  box-shadow:
+    inset 0 0 0 2px var(--gold-deep),
+    inset 0 8px 24px rgba(0, 0, 0, 0.45),
+    0 0 0 2px #3d2108,
+    0 12px 30px rgba(0, 0, 0, 0.5);
 }
-
+/* 펠트 위 뱀 문양 */
+.cgp-game-center::before {
+  content: '🐍';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.6rem;
+  opacity: 0.12;
+  pointer-events: none;
+}
 .cgp-deck-area,
 .cgp-discard-area {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
 }
-
 .cgp-pile-label {
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  color: rgba(234, 255, 244, 0.75);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-align: center;
 }
 
+/* 덱 — 여러 장 쌓인 뒷면 */
 .cgp-deck-card {
-  width: 64px;
-  height: 90px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #1a0a2e, #2d1a4e);
-  border: 1px solid rgba(233, 69, 96, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.55rem;
-  color: rgba(255,255,255,0.5);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-  transition: transform 0.15s, box-shadow 0.15s;
+  width: 66px;
+  height: 94px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 1.5rem;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(circle, #1d5c43 0 26%, var(--gold) 27% 30%, transparent 31%),
+    radial-gradient(circle at 50% 100%, #1fa36a 0 34%, #0b5a3a 36% 44%, transparent 46%) 0 0 / 12px 10px,
+    radial-gradient(circle at 50% 100%, #1fa36a 0 34%, #0b5a3a 36% 44%, transparent 46%) 6px 5px / 12px 10px,
+    #08432b;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.5),
+    3px 3px 0 -1px #08432b, 3px 3px 0 0 var(--gold-deep),
+    6px 6px 0 -1px #08432b, 6px 6px 0 0 var(--gold-deep),
+    8px 10px 14px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.4, 1), box-shadow 0.18s;
 }
-
-.cgp-deck-count {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.35);
+.cgp-deck-card.cgp-highlight {
+  animation: cgpDeckCall 1s ease-in-out infinite alternate both;
 }
-
-.cgp-discard-card-wrap {
-  position: relative;
-  display: inline-flex;
+@keyframes cgpDeckCall {
+  from { box-shadow: 0 0 0 3px var(--emerald), 0 0 16px rgba(25, 209, 138, 0.6), 4px 4px 0 0 var(--gold-deep); }
+  to { box-shadow: 0 0 0 3px #7dffc6, 0 0 34px rgba(25, 209, 138, 1), 4px 4px 0 0 var(--gold-deep); }
 }
-
+.cgp-deck-count { color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; }
+.cgp-discard-card-wrap { position: relative; display: inline-flex; }
+/* 버린 패 밑에 깔린 카드 느낌 */
+.cgp-discard-card-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  background: #e9e0c7;
+  transform: rotate(-7deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.cgp-discard-card-wrap .cgp-card { transform: rotate(3deg); }
+.cgp-discard-card-wrap .cgp-card.cgp-clickable:hover { transform: rotate(0) translateY(-6px) scale(1.05); }
 .cgp-empty-pile {
-  width: 64px;
-  height: 90px;
-  border-radius: 8px;
-  border: 2px dashed rgba(255,255,255,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255,255,255,0.18);
+  width: 66px;
+  height: 94px;
+  border-radius: 9px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.35);
   font-size: 1.2rem;
 }
 
-/* ========================
-   DRAWN CARD
-   ======================== */
+/* ═════════ 뽑은 카드 — 스포트라이트 ═════════ */
 .cgp-drawn-area {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 14px;
-  background: rgba(233, 69, 96, 0.06);
-  border: 1px solid rgba(233, 69, 96, 0.2);
-  border-radius: 12px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 50% 80% at 50% 60%, rgba(246, 196, 83, 0.28), transparent 70%),
+    var(--panel);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 22px rgba(246, 196, 83, 0.3);
+  animation: cgpDrop 0.35s ease-out;
+}
+.cgp-drawn-area .cgp-pile-label { color: var(--gold); }
+.cgp-drawn-area .cgp-card {
+  width: 78px;
+  height: 110px;
+  animation: cgpDraw 0.55s cubic-bezier(0.2, 1.3, 0.4, 1);
+  box-shadow: inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(185, 129, 26, 0.35), 0 0 24px rgba(246, 196, 83, 0.7), 0 10px 18px rgba(0, 0, 0, 0.5);
+}
+.cgp-drawn-area .cgp-card-center { font-size: 2.1rem; }
+@keyframes cgpDraw {
+  0% { transform: perspective(500px) translateY(-40px) rotateY(180deg) scale(0.7); opacity: 0; }
+  60% { transform: perspective(500px) rotateY(-10deg) scale(1.08); opacity: 1; }
+  100% { transform: none; }
 }
 
-/* ========================
-   MY HAND
-   ======================== */
+/* ═════════ 내 패 ═════════ */
 .cgp-my-section {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.09);
-  border-radius: 12px;
-  padding: 12px;
+  padding: 12px 12px 14px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(25, 209, 138, 0.12), transparent 60%),
+    var(--panel);
+  border: 1.5px solid rgba(25, 209, 138, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35);
 }
-
+.cgp-my-section > .cgp-pile-label { color: var(--emerald); font-size: 0.8rem; }
 .cgp-my-hand-row {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-top: 10px;
 }
-
-/* cgp-card-wrap-inner: wrapper used inside GameCard for badge positioning */
 .cgp-card-wrap-inner {
   position: relative;
   display: inline-flex;
@@ -669,275 +773,289 @@
   align-items: center;
 }
 
-/* Card badges (match / swap / seonjeom) */
+/* 카드 배지 */
 .cgp-card-badge {
-  font-size: 0.6rem;
-  font-weight: 800;
-  border-radius: 4px;
-  padding: 2px 5px;
-  margin-top: 3px;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 900;
   white-space: nowrap;
+  animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
-
 .cgp-badge-match {
-  background: #00b894;
-  color: white;
+  background: linear-gradient(135deg, #2bf5a4, #0aa968);
+  color: #003b22;
+  box-shadow: 0 0 12px rgba(25, 209, 138, 0.8);
+  animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both, cgpWiggle 0.9s 0.3s ease-in-out infinite;
 }
+.cgp-badge-swap { background: linear-gradient(135deg, #ffd166, #e08e0b); color: #3a2200; }
+.cgp-badge-seonjeom { background: linear-gradient(135deg, #c4b5fd, #7c3aed); }
 
-.cgp-badge-swap {
-  background: rgba(245, 166, 35, 0.8);
-  color: white;
-}
-
-.cgp-badge-seonjeom {
-  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-  color: white;
-}
-
-/* 나만 아는 카드 표시 (J/교체) */
+/* 나만 아는 카드 */
 .cgp-known-dot {
-  font-size: 0.58rem;
-  font-weight: 800;
-  color: #4ecdc4;
-  letter-spacing: 0.04em;
-  text-align: center;
-  margin-top: 3px;
+  margin-top: 5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px dashed #5eead4;
+  color: #5eead4;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
 }
 
-/* ========================
-   ACTION BAR
-   ======================== */
-.cgp-action-bar {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
+/* ═════════ 액션 버튼 ═════════ */
+.cgp-action-bar { display: flex; flex-wrap: wrap; gap: 10px; }
 .cgp-btn {
   flex: 1;
   min-width: 90px;
-  padding: 13px 14px;
+  padding: 14px;
   border: none;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 700;
+  border-radius: 16px;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.12rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  transition: all 0.18s;
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
 }
-.cgp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cgp-btn:active:not(:disabled) { transform: translateY(3px); }
+.cgp-btn:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.5); }
 
 .cgp-btn-primary {
-  background: linear-gradient(135deg, #e94560, #c0392b);
-  color: white;
-  box-shadow: 0 4px 16px rgba(233,69,96,0.3);
+  background: linear-gradient(180deg, #ffe08a, var(--gold) 45%, var(--gold-deep));
+  color: #3b2300;
+  text-shadow: none;
+  box-shadow: 0 5px 0 #7a5208, 0 10px 24px rgba(246, 196, 83, 0.35);
 }
-.cgp-btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(233,69,96,0.45); }
-
+.cgp-btn-primary:active:not(:disabled) { box-shadow: 0 2px 0 #7a5208; }
 .cgp-btn-secondary {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
-  color: white;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  font-family: system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
 }
-.cgp-btn-secondary:hover:not(:disabled) { background: rgba(255,255,255,0.14); }
-
+.cgp-btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
 .cgp-btn-danger {
-  background: linear-gradient(135deg, #e94560, #8e0000);
-  color: white;
-  box-shadow: 0 4px 14px rgba(233,69,96,0.3);
+  background: linear-gradient(180deg, #ff6b8a, var(--venom) 50%, #a3102f);
+  box-shadow: 0 5px 0 #6b0a1f, 0 10px 20px rgba(255, 46, 91, 0.3);
 }
-.cgp-btn-danger:hover:not(:disabled) { transform: translateY(-2px); }
-
+.cgp-btn-danger:active:not(:disabled) { box-shadow: 0 2px 0 #6b0a1f; }
 .cgp-btn-draw {
-  background: linear-gradient(135deg, #4ecdc4, #2ecc71);
-  color: white;
-  box-shadow: 0 4px 14px rgba(78,205,196,0.3);
+  background: linear-gradient(180deg, #5ff5b8, var(--emerald) 45%, #0a8a57);
+  color: #003b22;
+  text-shadow: none;
+  box-shadow: 0 5px 0 #05502f, 0 10px 22px rgba(25, 209, 138, 0.35);
 }
-.cgp-btn-draw:hover:not(:disabled) { transform: translateY(-2px); }
-
+.cgp-btn-draw:active:not(:disabled) { box-shadow: 0 2px 0 #05502f; }
 .cgp-btn-cobra {
-  background: linear-gradient(135deg, #e94560, #8e24aa);
-  color: white;
-  box-shadow: 0 4px 14px rgba(142,36,170,0.3);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 38%, rgba(0, 0, 0, 0.16) 40% 46%, transparent 48%) 0 0 / 14px 10px,
+    linear-gradient(180deg, #ff6b8a, var(--venom) 45%, #8a0f2c);
+  box-shadow: 0 5px 0 #5c0718, 0 10px 22px rgba(255, 46, 91, 0.4);
 }
-.cgp-btn-cobra:hover:not(:disabled) { transform: translateY(-2px); }
-
+.cgp-btn-cobra:active:not(:disabled) { box-shadow: 0 2px 0 #5c0718; }
+.cgp-btn-cobra:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: cgpShine 2.6s ease-in-out infinite;
+}
+@keyframes cgpShine { 60%, 100% { transform: translateX(120%); } }
 .cgp-btn-discard {
-  background: linear-gradient(135deg, #f5a623, #e67e22);
-  color: white;
-  box-shadow: 0 4px 14px rgba(245,166,35,0.3);
+  background: linear-gradient(180deg, #ffd27a, #f59e0b 45%, #b45309);
+  color: #3a1d00;
+  text-shadow: none;
+  box-shadow: 0 5px 0 #6b3405, 0 10px 22px rgba(245, 158, 11, 0.35);
 }
-.cgp-btn-discard:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(245,166,35,0.45); }
-
+.cgp-btn-discard:active:not(:disabled) { box-shadow: 0 2px 0 #6b3405; }
 .cgp-btn-hint {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  font-family: system-ui, sans-serif;
   font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.85;
-  margin-left: 4px;
+  font-weight: 800;
 }
 
-/* ========================
-   HINTS / ERRORS
-   ======================== */
+/* ═════════ 안내 / 에러 ═════════ */
 .cgp-hint {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.38);
-  text-align: center;
   margin: 0;
+  color: rgba(234, 255, 244, 0.7);
+  font-size: 0.88rem;
   line-height: 1.5;
+  text-align: center;
 }
-
 .cgp-peek-count {
-  text-align: center;
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.6);
-  font-weight: 600;
+  align-self: center;
   margin: 0;
-}
-
-.cgp-error {
-  background: rgba(233,69,96,0.12);
-  border: 1px solid rgba(233,69,96,0.3);
-  border-radius: 8px;
-  color: #e94560;
-  font-size: 0.85rem;
-  padding: 10px 14px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1.5px solid var(--emerald);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 900;
   text-align: center;
 }
-
+.cgp-error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 46, 91, 0.16);
+  border: 1.5px solid var(--venom);
+  color: #ffc2cf;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  animation: cgpShake 0.4s ease-in-out;
+}
 .cgp-waiting-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.35);
-  padding: 8px;
-  background: rgba(255,255,255,0.03);
-  border-radius: 8px;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  color: rgba(234, 255, 244, 0.6);
+  font-size: 0.82rem;
 }
-
 .cgp-waiting-name {
-  background: rgba(255,255,255,0.07);
-  border-radius: 4px;
-  padding: 2px 8px;
-  color: rgba(255,255,255,0.55);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  animation: cgpBlink 1.4s ease-in-out infinite;
 }
 
-/* ========================
-   ENDED PHASE (REVEAL)
-   ======================== */
-.cgp-reveal-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
+/* ═════════ 종료 — 카드 오픈 ═════════ */
+.cgp-reveal-list { display: flex; flex-direction: column; gap: 10px; }
 .cgp-reveal-row {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
   padding: 12px;
-  transition: border-color 0.3s, background 0.3s;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1.5px solid var(--line);
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s, transform 0.4s;
 }
-
 .cgp-winner-row {
-  background: rgba(255, 215, 0, 0.07);
-  border-color: rgba(255, 215, 0, 0.35);
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(246, 196, 83, 0.25), var(--panel));
+  box-shadow: 0 0 26px rgba(246, 196, 83, 0.45);
+  transform: scale(1.02);
 }
-
 .cgp-reveal-player-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  flex-wrap: wrap;
 }
-
-.cgp-reveal-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
+.cgp-reveal-name { font-size: 1rem; font-weight: 900; text-shadow: 0 0 8px currentColor; }
 .cgp-reveal-score {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: white;
   margin-left: auto;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  animation: badgePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
-
-.cgp-reveal-hand {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-/* Tier badge */
+.cgp-winner-row .cgp-reveal-score { background: var(--gold); color: #2b1600; }
+.cgp-reveal-hand { display: flex; flex-wrap: wrap; gap: 6px; }
 .cgp-tier-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  opacity: 0.85;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 0.72rem;
+  font-weight: 800;
   white-space: nowrap;
 }
-
-/* Winner badge */
 .cgp-winner-badge {
-  font-size: 0.78rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #ffd700, #ff9f00);
-  color: #1a0a00;
-  border-radius: 6px;
-  padding: 2px 8px;
-  animation: badgePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe066, #ff9f00);
+  color: #2b1600;
+  font-size: 0.8rem;
+  font-weight: 900;
+  box-shadow: 0 0 12px rgba(255, 200, 0, 0.7);
+  animation: badgePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
-
 @keyframes badgePop {
   from { transform: scale(0); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
-
-/* Winner announcement */
 @keyframes winnerAppear {
-  0% { transform: scale(0.4) translateY(30px); opacity: 0; }
-  70% { transform: scale(1.08) translateY(-4px); opacity: 1; }
-  100% { transform: scale(1) translateY(0); opacity: 1; }
+  0% { transform: scale(0.3) translateY(30px) rotate(-6deg); opacity: 0; }
+  70% { transform: scale(1.1) translateY(-4px) rotate(2deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
 }
-
-.cgp-leave-btns {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 12px;
-}
-.cgp-offline-badge {
-  font-size: 0.65rem;
-  background: rgba(156, 163, 175, 0.2);
-  color: #9ca3af;
-  padding: 1px 6px;
-  border-radius: 20px;
-  margin-left: 4px;
-}
-
 .cgp-winner-announcement {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 16px;
+  border-radius: 22px;
   text-align: center;
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: #ffd700;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-  padding: 20px;
-  background: rgba(255, 215, 0, 0.08);
-  border: 1px solid rgba(255, 215, 0, 0.3);
-  border-radius: 14px;
-  animation: winnerAppear 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 400;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 170, 0, 0.7);
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255, 200, 0, 0.45), transparent 70%),
+    linear-gradient(180deg, #1d4a35, #0a2419);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 5px rgba(246, 196, 83, 0.15), 0 0 40px rgba(246, 196, 83, 0.5);
+  animation: winnerAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+/* 반짝이는 띠 */
+.cgp-winner-announcement::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: cgpShine 2.4s 0.8s ease-in-out infinite;
+}
+.cgp-leave-btns { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+.cgp-offline-badge {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 46, 91, 0.2);
+  border: 1px solid rgba(255, 46, 91, 0.5);
+  color: #ffb3c3;
+  font-size: 0.68rem;
+  font-weight: 800;
 }
 
-/* ========================
-   RESPONSIVE
-   ======================== */
+/* ═════════ 반응형 ═════════ */
 @media (max-width: 480px) {
-  .cgp-card { width: 54px; height: 76px; }
-  .cgp-deck-card { width: 54px; height: 76px; }
-  .cgp-empty-pile { width: 54px; height: 76px; }
-  .cgp-card-center { font-size: 1.1rem; }
-  .cgp-winner-announcement { font-size: 1.3rem; }
+  .cgp-card { width: 56px; height: 80px; }
+  .cgp-card.cgp-sm { width: 38px; height: 54px; }
+  .cgp-deck-card, .cgp-empty-pile { width: 56px; height: 80px; }
+  .cgp-card-center { font-size: 1.4rem; }
+  .cgp-drawn-area .cgp-card { width: 70px; height: 100px; }
+  .cgp-game-center { gap: 32px; }
+  .cgp-winner-announcement { font-size: 1.6rem; }
+  .cgp-btn { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cgp-wrap *, .cgp-wrap *::before, .cgp-wrap *::after, .cgp-wrap::before {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

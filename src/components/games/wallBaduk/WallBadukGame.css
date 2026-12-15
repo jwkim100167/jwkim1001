@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Black+Han+Sans&display=swap');
+
 /* ===========================
    WALL BADUK - Global Layout
    =========================== */
@@ -595,342 +597,583 @@
   justify-content: center;
 }
 
-/* ===========================
-   PLAY AREA
-   =========================== */
+
+/* ═══════════════════════════════════════════════════
+   PLAY AREA — "전통 바둑판" 테마
+   비자나무 판 · 먹선 · 바둑돌 · 벽돌 담 · 한지 · 옻칠 조작판
+   (CSS만 변경. 로비와 함께 쓰는 클래스는 .wb-play-wrap 아래로 한정)
+   ═══════════════════════════════════════════════════ */
+
 .wb-play-wrap {
+  --wb-wood-1: #e9bf7a;
+  --wb-wood-2: #d39b4f;
+  --wb-wood-dark: #6b3d17;
+  --wb-ink: #2a1709;
+  --wb-gold: #f5c451;
+  --wb-jade: #3ddc97;
+  --wb-vermilion: #e0452e;
+  --wb-hanji: #f4e8cc;
+  --wb-brush: 'Nanum Brush Script', 'Black Han Sans', cursive;
+  --wb-display: 'Black Han Sans', 'Pretendard', system-ui, sans-serif;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px;
   gap: 12px;
+  padding: 16px 12px 24px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 30% at 15% 8%, rgba(245, 196, 81, 0.14), transparent 70%),
+    radial-gradient(ellipse 70% 35% at 85% 95%, rgba(224, 69, 46, 0.14), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 50%, rgba(61, 220, 151, 0.06), transparent 70%),
+    linear-gradient(180deg, #121624 0%, #0c0f1a 55%, #120d14 100%);
 }
+.wb-play-wrap *, .wb-play-wrap *::before, .wb-play-wrap *::after { box-sizing: border-box; }
 
+/* 규칙 버튼 (플레이 화면) — 금테 원형 */
+.wb-play-wrap .wb-rules-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--wb-gold);
+  background: radial-gradient(circle at 35% 30%, #3a2a1a, #140c06);
+  box-shadow: 0 0 12px rgba(245, 196, 81, 0.35), 0 3px 0 #000;
+  font-size: 1.1rem;
+}
+.wb-play-wrap .wb-rules-btn:hover { transform: rotate(-10deg) scale(1.06); background: radial-gradient(circle at 35% 30%, #4a3622, #1c1209); }
+
+/* ── 헤더 ── */
 .wb-play-header {
   width: 100%;
   max-width: 500px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  padding-right: 52px; /* 규칙 버튼 자리 */
 }
-
 .wb-phase-banner {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #818cf8;
-  padding: 6px 14px;
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  border-radius: 20px;
+  padding: 2px 18px 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b1d10, #1a1109);
+  border: 1.5px solid var(--wb-gold);
+  color: var(--wb-gold);
+  font-family: var(--wb-brush);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.2;
+  box-shadow: 0 0 14px rgba(245, 196, 81, 0.25);
 }
-
 .wb-turn-info {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
 }
-
 .wb-turn-dot {
-  width: 10px;
-  height: 10px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.35), inset 2px 2px 3px rgba(255, 255, 255, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.15);
+  animation: wb-dot-ping 1.6s ease-out infinite;
+}
+@keyframes wb-dot-ping {
+  0% { box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.35), inset 2px 2px 3px rgba(255, 255, 255, 0.35), 0 0 0 0 rgba(255, 255, 255, 0.45); }
+  100% { box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.35), inset 2px 2px 3px rgba(255, 255, 255, 0.35), 0 0 0 8px rgba(255, 255, 255, 0); }
 }
 
+/* 타이머 — 모래시계 알약 */
+.wb-timer {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-family: var(--wb-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.wb-timer.urgent {
+  border-color: var(--wb-vermilion);
+  background: rgba(224, 69, 46, 0.3);
+  color: #ffd2c9;
+  box-shadow: 0 0 14px rgba(224, 69, 46, 0.6);
+  animation: wb-urgent 0.5s ease-in-out infinite alternate;
+}
+@keyframes wb-urgent { to { transform: scale(1.1); } }
+
+/* ── 안내 메시지 — 한지 두루마리 ── */
 .wb-action-msg {
+  position: relative;
   width: 100%;
   max-width: 500px;
-  text-align: center;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.75);
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  min-height: 40px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-align: center;
+  color: #5a4630;
+  font-size: 0.95rem;
+  font-weight: 800;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(160, 120, 70, 0.08) 0 2px, transparent 3px) 0 0 / 22px 18px,
+    linear-gradient(180deg, #efe2c3, #e4d3ad);
+  border: none;
+  box-shadow: inset 0 0 0 1px rgba(120, 85, 40, 0.25), 0 4px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0.78;
+  transition: opacity 0.3s, box-shadow 0.3s;
 }
-
+/* 두루마리 양 끝 막대 */
+.wb-action-msg::before,
+.wb-action-msg::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #4a2a12, #8a5a2b 50%, #4a2a12);
+}
+.wb-action-msg::before { left: -4px; }
+.wb-action-msg::after { right: -4px; }
 .wb-action-msg.my-turn {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  opacity: 1;
+  color: var(--wb-ink);
+  box-shadow: inset 0 0 0 1px rgba(120, 85, 40, 0.25), 0 0 0 2px var(--wb-jade), 0 0 22px rgba(61, 220, 151, 0.45);
+  animation: wb-unroll 0.4s ease-out;
+}
+@keyframes wb-unroll { from { transform: scaleX(0.85); opacity: 0.4; } }
+
+/* 벽 부수기 현황 */
+.wb-play-wrap .wb-break-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(224, 69, 46, 0.14);
+  border: 1px solid rgba(224, 69, 46, 0.45);
+  color: #ffc9bf;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
-/* ===========================
-   BOARD
-   =========================== */
+/* 3인 배치: 말 종류 고르기 — 나무 패 */
+.wb-play-wrap .wb-shape-btn {
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(180deg, #a8743b, #7a4e22);
+  color: #fff3dc;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #4a2a12;
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+.wb-play-wrap .wb-shape-btn.active {
+  background: linear-gradient(180deg, #ffe08a, #e0a81f);
+  color: var(--wb-ink);
+  box-shadow: 0 4px 0 #8a5a0b, 0 0 16px rgba(245, 196, 81, 0.6);
+  transform: translateY(-2px);
+}
+.wb-play-wrap .wb-shape-btn:disabled { opacity: 0.35; filter: grayscale(0.6); box-shadow: none; }
+
+/* ═════════ 바둑판 ═════════ */
 .wb-board-wrap {
   position: relative;
+  margin: 12px 0;
   user-select: none;
+}
+/* 판 그림자 (바닥에 놓인 느낌) */
+.wb-board-wrap::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -26px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), transparent 70%);
+  pointer-events: none;
 }
 
 .wb-board {
-  --cell-size: calc(min(90vw, 420px) / 7);
+  --cell-size: calc(min(86vw, 420px) / 7);
+  position: relative;
   display: grid;
   grid-template-columns: repeat(7, var(--cell-size));
   grid-template-rows: repeat(7, var(--cell-size));
   gap: 0;
-  border: 2px solid rgba(99, 102, 241, 0.4);
+  border: none;
   border-radius: 4px;
-  background: #1a1f2e;
-  position: relative;
+  /* 비자나무 결 */
+  background:
+    repeating-linear-gradient(92deg, rgba(120, 70, 20, 0.07) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(255, 240, 200, 0.08) 0 1px, transparent 1px 14px),
+    radial-gradient(ellipse 120% 60% at 30% 20%, rgba(255, 230, 170, 0.35), transparent 70%),
+    linear-gradient(135deg, var(--wb-wood-1), var(--wb-wood-2));
+  /* 판 테두리 (두꺼운 나무 프레임) */
+  box-shadow:
+    0 0 0 3px #a86a2e,
+    0 0 0 10px #8a5424,
+    0 0 0 12px #5a3314,
+    inset 0 0 18px rgba(90, 50, 10, 0.35),
+    0 18px 30px rgba(0, 0, 0, 0.55);
 }
 
 .wb-cell {
-  width: var(--cell-size);
-  height: var(--cell-size);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 1px solid rgba(60, 30, 8, 0.45);
   cursor: default;
 }
-
-.wb-cell.clickable {
-  cursor: pointer;
+/* 화점 */
+.wb-cell:nth-child(9)::before,
+.wb-cell:nth-child(13)::before,
+.wb-cell:nth-child(25)::before,
+.wb-cell:nth-child(37)::before,
+.wb-cell:nth-child(41)::before {
+  content: '';
+  position: absolute;
+  width: 14%;
+  height: 14%;
+  border-radius: 50%;
+  background: rgba(50, 25, 6, 0.55);
+  pointer-events: none;
+}
+/* 배치 단계: 놓을 수 있는 칸 */
+.wb-cell.clickable { cursor: pointer; }
+.wb-cell.clickable::after {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  border: 2px dashed rgba(42, 23, 9, 0.35);
+  pointer-events: none;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.wb-cell.clickable:hover { background: rgba(255, 255, 255, 0.18); }
+.wb-cell.clickable:hover::after {
+  transform: scale(1.25);
+  border-style: solid;
+  border-color: var(--wb-jade);
+  background: rgba(61, 220, 151, 0.3);
 }
 
-.wb-cell.clickable:hover {
-  background: rgba(99, 102, 241, 0.1);
-}
-
-/* 이동 가능 목적지 하이라이트 */
-.wb-cell.valid-move {
-  background: rgba(16, 185, 129, 0.15);
-  cursor: pointer;
-}
-
+/* 이동 가능 목적지 (현재 미사용 클래스 — 유지) */
+.wb-cell.valid-move { background: rgba(61, 220, 151, 0.2); cursor: pointer; }
 .wb-cell.valid-move::after {
   content: '';
   position: absolute;
-  inset: 20%;
+  inset: 24%;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.35);
+  background: rgba(61, 220, 151, 0.45);
   pointer-events: none;
 }
 
-/* 말 */
+/* ═════════ 바둑돌 ═════════ */
 .wb-piece {
-  width: 68%;
-  height: 68%;
-  border-radius: 50%;
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   z-index: 10;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
   font-size: calc(var(--cell-size, 60px) * 0.3);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.2, 1.5, 0.4, 1), box-shadow 0.18s, opacity 0.2s;
+  animation: wb-drop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+/* 돌을 "딱" 내려놓는 느낌 */
+@keyframes wb-drop {
+  0% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; filter: drop-shadow(0 12px 6px rgba(0, 0, 0, 0.4)); }
+  60% { transform: translate(-50%, -50%) scale(0.94); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+.wb-piece:hover { transform: translate(-50%, -50%) scale(1.08); }
 
+/* 흑돌 — 점판암 */
 .wb-piece.black {
-  background: radial-gradient(circle at 35% 30%, #4a5568, #1a202c);
-  border: 2px solid rgba(100, 116, 139, 0.6);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.0);
+  background: radial-gradient(circle at 34% 28%, #6b7280 0%, #2a2d35 28%, #0b0c10 70%);
+  border: none;
+  box-shadow: 2px 4px 5px rgba(40, 20, 5, 0.55), inset -2px -3px 5px rgba(0, 0, 0, 0.6);
+  color: transparent;
 }
-
+/* 백돌 — 조개 */
 .wb-piece.white {
-  background: radial-gradient(circle at 35% 30%, #f8fafc, #cbd5e1);
-  border: 2px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255,255,255,0.6);
-  color: rgba(0,0,0,0.0);
+  background:
+    repeating-radial-gradient(circle at 70% 120%, transparent 0 6px, rgba(180, 170, 150, 0.12) 6px 7px),
+    radial-gradient(circle at 34% 28%, #ffffff 0%, #f1eee6 40%, #c9c3b6 100%);
+  border: none;
+  box-shadow: 2px 4px 5px rgba(40, 20, 5, 0.5), inset -2px -3px 5px rgba(120, 110, 90, 0.35);
+  color: transparent;
 }
-
-.wb-piece:hover {
-  transform: translate(-50%, -50%) scale(1.1);
-}
-
-.wb-piece.selected {
-  box-shadow: 0 0 0 3px #34d399, 0 2px 8px rgba(0, 0, 0, 0.6);
-  transform: translate(-50%, -50%) scale(1.12);
-}
-
-/* 3인 모드 말 (빨 / 초 / 파) */
+/* 3인 모드 — 옻칠한 색돌 */
 .wb-piece.red {
-  background: radial-gradient(circle at 35% 30%, #f87171, #991b1b);
-  border: 2px solid rgba(248, 113, 113, 0.7);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+  background: radial-gradient(circle at 34% 28%, #ffb4a8 0%, #e0452e 35%, #7c1a0d 100%);
+  border: none;
+  box-shadow: 2px 4px 5px rgba(40, 20, 5, 0.5), inset -2px -3px 5px rgba(60, 0, 0, 0.45);
 }
-
 .wb-piece.green {
-  background: radial-gradient(circle at 35% 30%, #4ade80, #166534);
-  border: 2px solid rgba(74, 222, 128, 0.7);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+  background: radial-gradient(circle at 34% 28%, #b5f5d3 0%, #22a86b 38%, #0b4a2c 100%);
+  border: none;
+  box-shadow: 2px 4px 5px rgba(40, 20, 5, 0.5), inset -2px -3px 5px rgba(0, 40, 10, 0.45);
 }
-
 .wb-piece.blue {
-  background: radial-gradient(circle at 35% 30%, #60a5fa, #1e40af);
-  border: 2px solid rgba(96, 165, 250, 0.7);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+  background: radial-gradient(circle at 34% 28%, #c2dcff 0%, #3b82f6 38%, #13306e 100%);
+  border: none;
+  box-shadow: 2px 4px 5px rgba(40, 20, 5, 0.5), inset -2px -3px 5px rgba(0, 10, 50, 0.45);
 }
 
-/* 사각 말 */
+/* 사각 말 — 네모난 패 */
 .wb-piece.square {
-  border-radius: 18%;
-  width: 62%;
-  height: 62%;
+  width: 66%;
+  height: 66%;
+  border-radius: 22%;
 }
+.wb-piece.square.black { background: linear-gradient(145deg, #5b606b 0%, #24272e 35%, #0b0c10 100%); }
+.wb-piece.square.white { background: linear-gradient(145deg, #ffffff 0%, #ece8dd 45%, #c4bdae 100%); }
+.wb-piece.square.red { background: linear-gradient(145deg, #ff9a8a 0%, #d63a24 45%, #7c1a0d 100%); }
+.wb-piece.square.green { background: linear-gradient(145deg, #9ef0c4 0%, #1f9c62 45%, #0b4a2c 100%); }
+.wb-piece.square.blue { background: linear-gradient(145deg, #a9ccff 0%, #3478ea 45%, #13306e 100%); }
 
-/* 이번 턴에 이동한 말 (벽 설치 대상) */
+/* 선택한 말 — 옥빛 고리가 맥박 치듯 */
+.wb-piece.selected {
+  z-index: 12;
+  transform: translate(-50%, -50%) scale(1.12);
+  animation: wb-selected 1s ease-in-out infinite alternate;
+}
+@keyframes wb-selected {
+  from { box-shadow: 0 0 0 3px var(--wb-jade), 0 0 10px rgba(61, 220, 151, 0.6), 3px 6px 8px rgba(40, 20, 5, 0.5); }
+  to { box-shadow: 0 0 0 5px var(--wb-jade), 0 0 22px rgba(61, 220, 151, 0.9), 3px 6px 8px rgba(40, 20, 5, 0.5); }
+}
+/* 이번 턴에 움직인 말 (벽 세울 말) — 금빛 */
 .wb-piece.moved {
-  box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(0, 0, 0, 0.6);
+  z-index: 12;
+  animation: wb-moved 0.9s ease-in-out infinite alternate;
+}
+@keyframes wb-moved {
+  from { box-shadow: 0 0 0 3px var(--wb-gold), 0 0 10px rgba(245, 196, 81, 0.6), 2px 4px 5px rgba(40, 20, 5, 0.5); }
+  to { box-shadow: 0 0 0 5px var(--wb-gold), 0 0 22px rgba(245, 196, 81, 0.95), 2px 4px 5px rgba(40, 20, 5, 0.5); }
 }
 
-/* 벽 설치 후보 면 */
+/* ── 이동 미리보기 ── */
+.wb-piece.preview-origin {
+  opacity: 0.28;
+  animation: none;
+  filter: grayscale(0.4);
+}
+.wb-piece.preview-ghost {
+  opacity: 0.8;
+  pointer-events: none;
+  outline: 2.5px dashed var(--wb-jade);
+  outline-offset: 3px;
+  animation: wb-ghost 0.9s ease-in-out infinite alternate;
+}
+@keyframes wb-ghost {
+  from { transform: translate(-50%, -50%) scale(0.95); }
+  to { transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* ═════════ 벽 — 벽돌 담 ═════════ */
+.wb-wall-h,
+.wb-wall-v {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(var(--wb-brick-dir, 90deg), transparent 0 9px, rgba(40, 15, 5, 0.55) 9px 10px),
+    linear-gradient(var(--wb-shade-dir, 180deg), #c4512f, #8e2f17);
+  box-shadow: 0 0 0 1px #4a1708, 0 3px 4px rgba(30, 10, 0, 0.55), inset 0 1px 0 rgba(255, 190, 160, 0.45);
+}
+.wb-wall-h {
+  bottom: -4px;
+  left: -1px;
+  right: -1px;
+  height: 8px;
+  --wb-brick-dir: 90deg;
+  --wb-shade-dir: 180deg;
+  animation: wb-wall-rise-h 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.wb-wall-v {
+  top: -1px;
+  bottom: -1px;
+  right: -4px;
+  width: 8px;
+  --wb-brick-dir: 180deg;
+  --wb-shade-dir: 90deg;
+  animation: wb-wall-rise-v 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes wb-wall-rise-h { from { transform: scaleX(0); } }
+@keyframes wb-wall-rise-v { from { transform: scaleY(0); } }
+
+/* 부술 예정인 벽 */
+.wb-wall-h.breaking,
+.wb-wall-v.breaking {
+  background: repeating-linear-gradient(45deg, #ff5a3c 0 4px, #5a0f05 4px 8px);
+  box-shadow: 0 0 10px rgba(255, 70, 40, 0.9);
+  animation: wb-crack 0.35s ease-in-out infinite alternate;
+}
+@keyframes wb-crack { to { opacity: 0.45; } }
+
+/* 부수기 모드 (현재 미사용 클래스 — 유지) */
+.wb-wall-h.breakable-wall,
+.wb-wall-v.breakable-wall {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+}
+
+/* 벽 클릭 영역 */
+.wb-wall-trigger-h,
+.wb-wall-trigger-v {
+  position: absolute;
+  z-index: 20;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.wb-wall-trigger-h { bottom: -6px; left: 3px; right: 3px; height: 12px; }
+.wb-wall-trigger-v { right: -6px; top: 3px; bottom: 3px; width: 12px; }
+.wb-wall-trigger-h:hover,
+.wb-wall-trigger-v:hover { background: rgba(245, 196, 81, 0.5); }
+
+/* 벽 설치 후보 — 금빛 점선 자리 */
 .wb-wall-trigger-h.option,
 .wb-wall-trigger-v.option {
-  background: rgba(251, 191, 36, 0.45);
-  animation: wb-wall-option-pulse 1.2s ease-in-out infinite;
+  background: repeating-linear-gradient(90deg, rgba(245, 196, 81, 0.95) 0 6px, rgba(245, 196, 81, 0.25) 6px 10px);
+  box-shadow: 0 0 10px rgba(245, 196, 81, 0.65);
+  animation: wb-wall-option-pulse 0.9s ease-in-out infinite;
 }
-
+.wb-wall-trigger-v.option {
+  background: repeating-linear-gradient(180deg, rgba(245, 196, 81, 0.95) 0 6px, rgba(245, 196, 81, 0.25) 6px 10px);
+}
 .wb-wall-trigger-h.option:hover,
 .wb-wall-trigger-v.option:hover {
-  background: rgba(251, 191, 36, 0.9);
+  background: var(--wb-gold);
+  box-shadow: 0 0 16px rgba(245, 196, 81, 1);
+  animation: none;
+}
+@keyframes wb-wall-option-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+/* 고른 벽 (확정 대기) */
+.wb-wall-trigger-h.pending,
+.wb-wall-trigger-v.pending {
+  background: linear-gradient(180deg, #ffe08a, #e0a81f);
+  box-shadow: 0 0 0 2px #fff6d6, 0 0 18px rgba(245, 196, 81, 1);
   animation: none;
 }
 
-@keyframes wb-wall-option-pulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
+.wb-wall-trigger-h.breakable,
+.wb-wall-trigger-v.breakable { background: rgba(239, 68, 68, 0.5); }
+.wb-wall-trigger-h.breakable:hover,
+.wb-wall-trigger-v.breakable:hover { background: rgba(239, 68, 68, 0.75); }
 
-/* ===========================
-   이동 미리보기
-   =========================== */
-.wb-piece.preview-origin {
-  opacity: 0.3;
-}
-
-.wb-piece.preview-ghost {
-  opacity: 0.75;
-  outline: 2px dashed #34d399;
-  outline-offset: 2px;
-  pointer-events: none;
-}
-
-.wb-wall-h.breaking,
-.wb-wall-v.breaking {
-  background: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
-  animation: wb-wall-option-pulse 0.6s ease-in-out infinite;
-}
-
-/* ===========================
-   조이스틱 패널 (보드 위 반투명 오버레이)
-   =========================== */
+/* ═════════ 조작판 — 옻칠 상자 ═════════ */
 .wb-pad-overlay {
   position: absolute;
   inset: 0;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;   /* 패널 밖은 보드 클릭 통과 */
-  z-index: 40;
+  pointer-events: none; /* 패널 밖은 보드 클릭 통과 */
 }
+/* 벽 부수기 확인 중: 보드 클릭 차단 */
+.wb-pad-overlay.blocking { pointer-events: auto; }
 
 .wb-pad {
-  pointer-events: auto;
   position: relative;
-  width: min(78%, 260px);
-  padding: 12px 12px 10px;
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(129, 140, 248, 0.45);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  width: min(80%, 264px);
+  padding: 12px 12px 12px;
+  pointer-events: auto;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255, 220, 160, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(36, 18, 10, 0.5), rgba(16, 8, 4, 0.58));
+  border: 2px solid var(--wb-gold);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 230, 180, 0.2);
   transition: background 0.2s, border-color 0.2s;
+  animation: wb-pad-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+@keyframes wb-pad-in { from { opacity: 0; transform: scale(0.9); } }
 
-/* 흐리게: 판이 잘 보이도록 패널 내용과 배경을 투명하게 (눈 버튼만 유지) */
+/* 흐리게: 판이 잘 보이도록 (눈 버튼만 유지) */
 .wb-pad.faded {
-  background: rgba(15, 23, 42, 0.12);
-  border-color: rgba(129, 140, 248, 0.15);
+  background: rgba(16, 8, 4, 0.1);
+  border-color: rgba(245, 196, 81, 0.2);
   box-shadow: none;
+  backdrop-filter: none;
 }
-
 .wb-pad.faded > *:not(.wb-pad-eye) {
   opacity: 0.18;
-  pointer-events: none;   /* 흐린 상태에서 보이지 않는 버튼이 눌리지 않도록 */
-}
-
-/* 벽 부수기 확인 중: 보드 클릭(다른 말 선택 등) 차단 */
-.wb-pad-overlay.blocking {
-  pointer-events: auto;
-}
-
-/* 벽 단계: 고른 면 */
-.wb-pad-dir.wall.picked {
-  background: rgba(251, 191, 36, 0.85);
-  color: #1e293b;
-}
-
-/* 보드 위 확정 대기 중인 벽 */
-.wb-wall-trigger-h.pending,
-.wb-wall-trigger-v.pending {
-  background: #fbbf24;
-  animation: none;
-  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+  pointer-events: none; /* 흐린 상태에서 보이지 않는 버튼이 눌리지 않도록 */
 }
 
 .wb-pad-eye {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 28px;
-  height: 28px;
+  top: -10px;
+  right: -10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(30, 41, 59, 0.9);
-  font-size: 0.85rem;
-  cursor: pointer;
+  border: 2px solid var(--wb-gold);
+  background: #241209;
+  font-size: 0.9rem;
   line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .wb-pad-title {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
-  padding-right: 26px;
+  color: var(--wb-gold);
+  font-size: 0.85rem;
+  font-weight: 900;
   text-align: center;
 }
 
-.wb-pad-pieces {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
-
+.wb-pad-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .wb-pad-piece {
-  padding: 5px 9px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 196, 81, 0.35);
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: #f4e8cc;
+  font-size: 0.8rem;
+  font-weight: 800;
   cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
 }
-
+.wb-pad-piece:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
 .wb-pad-piece.active {
-  background: rgba(52, 211, 153, 0.25);
-  border-color: #34d399;
-  color: white;
+  background: linear-gradient(180deg, #5ef0b1, #1fa874);
+  border-color: #b8ffe0;
+  color: #04301d;
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(61, 220, 151, 0.7);
 }
 
 .wb-pad-stick {
@@ -943,43 +1186,43 @@
     ".    down  .";
   gap: 4px;
 }
-
 .wb-pad-up { grid-area: up; }
 .wb-pad-down { grid-area: down; }
 .wb-pad-left { grid-area: left; }
 .wb-pad-right { grid-area: right; }
 
+/* 방향 버튼 — 볼록한 나무 건반 */
 .wb-pad-dir {
-  border-radius: 10px;
-  border: 1px solid rgba(129, 140, 248, 0.5);
-  background: rgba(99, 102, 241, 0.35);
-  color: white;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(180deg, #c48a4a, #8e5a26);
+  box-shadow: 0 4px 0 #4a2a12, inset 0 1px 0 rgba(255, 230, 190, 0.45);
+  color: #fff8e8;
   font-size: 1.05rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
 }
-
-.wb-pad-dir:hover:not(:disabled) {
-  background: rgba(99, 102, 241, 0.6);
-}
-
-.wb-pad-dir:active:not(:disabled) {
-  transform: scale(0.94);
-}
-
-.wb-pad-dir:disabled {
-  opacity: 0.2;
-  cursor: not-allowed;
-}
-
+.wb-pad-dir:hover:not(:disabled) { filter: brightness(1.12); }
+.wb-pad-dir:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #4a2a12; }
+.wb-pad-dir:disabled { opacity: 0.2; cursor: not-allowed; box-shadow: none; }
 .wb-pad-dir.break {
-  background: rgba(239, 68, 68, 0.35);
-  border-color: rgba(248, 113, 113, 0.7);
+  background: linear-gradient(180deg, #ff7a5c, #b8321a);
+  box-shadow: 0 4px 0 #5a1407, 0 0 14px rgba(255, 90, 60, 0.6);
+  animation: wb-break-btn 0.7s ease-in-out infinite alternate;
 }
-
+@keyframes wb-break-btn { to { filter: brightness(1.25); } }
 .wb-pad-dir.wall {
-  background: rgba(251, 191, 36, 0.3);
-  border-color: rgba(251, 191, 36, 0.7);
+  background: linear-gradient(180deg, #ffd977, #d49a17);
+  box-shadow: 0 4px 0 #7a5208, inset 0 1px 0 rgba(255, 250, 220, 0.6);
+  color: var(--wb-ink);
+  text-shadow: none;
+}
+.wb-pad-dir.wall.picked {
+  background: linear-gradient(180deg, #fff3c4, #ffcf3f);
+  box-shadow: 0 1px 0 #7a5208, 0 0 0 3px #fff, 0 0 18px rgba(245, 196, 81, 1);
+  color: var(--wb-ink);
+  transform: translateY(3px);
 }
 
 .wb-pad-center {
@@ -989,184 +1232,74 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  color: white;
-  font-size: 1.1rem;
+  background: radial-gradient(circle at 35% 30%, #3a2416, #120804);
+  border: 2px solid rgba(245, 196, 81, 0.5);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.1;
 }
-
 .wb-pad-steps {
-  font-size: 0.6rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--wb-gold);
+  font-size: 0.62rem;
+  font-weight: 900;
 }
 
-.wb-pad-actions {
-  display: flex;
-  gap: 6px;
-  width: 100%;
-  justify-content: center;
-}
-
+.wb-pad-actions { display: flex; justify-content: center; gap: 6px; width: 100%; }
 .wb-pad-btn {
   flex: 1;
   max-width: 130px;
-  padding: 7px 8px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  font-size: 0.8rem;
-  font-weight: 700;
+  padding: 9px 8px;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 900;
   cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
 }
-
-.wb-pad-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
+.wb-pad-btn:active:not(:disabled) { transform: translateY(3px); }
+.wb-pad-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .wb-pad-btn.primary {
-  background: rgba(52, 211, 153, 0.3);
-  border-color: #34d399;
-  color: white;
+  background: linear-gradient(180deg, #5ef0b1, #1fa874);
+  color: #04301d;
+  box-shadow: 0 4px 0 #0c5a3a, 0 0 14px rgba(61, 220, 151, 0.45);
+  animation: wb-ready 1.1s ease-in-out infinite alternate;
 }
-
+@keyframes wb-ready { to { box-shadow: 0 4px 0 #0c5a3a, 0 0 24px rgba(61, 220, 151, 0.85); } }
+.wb-pad-btn.primary:active:not(:disabled) { box-shadow: 0 1px 0 #0c5a3a; }
 .wb-pad-btn.secondary {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4e8cc;
+  box-shadow: inset 0 0 0 1.5px rgba(245, 196, 81, 0.35);
 }
-
 .wb-pad-btn.danger {
-  background: rgba(239, 68, 68, 0.35);
-  border-color: #f87171;
-  color: white;
+  background: linear-gradient(180deg, #ff7a5c, #c0391f);
+  color: #fff;
+  box-shadow: 0 4px 0 #5a1407;
 }
+.wb-pad-btn.danger:active { box-shadow: 0 1px 0 #5a1407; }
 
 /* 벽 부수기 확인 */
 .wb-pad-confirm {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.95);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
   padding: 12px;
-  text-align: center;
-  color: white;
-  font-size: 0.9rem;
-}
-
-.wb-pad-confirm p {
-  margin: 0;
-  line-height: 1.5;
-}
-
-.wb-pad-confirm small {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* 턴 타이머 */
-.wb-timer {
-  font-variant-numeric: tabular-nums;
+  border-radius: 18px;
+  background: rgba(30, 8, 4, 0.96);
+  color: #fff;
+  font-size: 0.92rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.75);
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.07);
+  text-align: center;
+  animation: wb-pad-in 0.25s ease-out;
 }
+.wb-pad-confirm p { margin: 0; line-height: 1.5; }
+.wb-pad-confirm small { color: rgba(255, 220, 200, 0.6); }
 
-.wb-timer.urgent {
-  color: #f87171;
-  background: rgba(239, 68, 68, 0.15);
-}
-
-/* 벽 클릭 영역 (트리거) */
-.wb-wall-trigger-h {
-  position: absolute;
-  bottom: -4px;
-  left: 4px;
-  right: 4px;
-  height: 8px;
-  z-index: 20;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-
-.wb-wall-trigger-v {
-  position: absolute;
-  right: -4px;
-  top: 4px;
-  bottom: 4px;
-  width: 8px;
-  z-index: 20;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-
-.wb-wall-trigger-h:hover,
-.wb-wall-trigger-v:hover {
-  background: rgba(99, 102, 241, 0.4);
-}
-
-/* 벽 (실제 설치된 것) */
-.wb-wall-h {
-  position: absolute;
-  bottom: -3px;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: #6366f1;
-  z-index: 15;
-  border-radius: 3px;
-  box-shadow: 0 0 6px rgba(99, 102, 241, 0.6);
-  pointer-events: none;
-}
-
-.wb-wall-v {
-  position: absolute;
-  right: -3px;
-  top: 0;
-  bottom: 0;
-  width: 6px;
-  background: #6366f1;
-  z-index: 15;
-  border-radius: 3px;
-  box-shadow: 0 0 6px rgba(99, 102, 241, 0.6);
-  pointer-events: none;
-}
-
-/* 부수기 모드 - 존재하는 벽 빨간색 하이라이트 (트리거에 붙여 표현) */
-.wb-wall-trigger-h.breakable,
-.wb-wall-trigger-v.breakable {
-  background: rgba(239, 68, 68, 0.5);
-  cursor: pointer;
-}
-
-.wb-wall-trigger-h.breakable:hover,
-.wb-wall-trigger-v.breakable:hover {
-  background: rgba(239, 68, 68, 0.75);
-}
-
-/* 벽 부수기 모드 - 실제 벽도 빨간색 */
-.wb-wall-h.breakable-wall {
-  background: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
-  pointer-events: none;
-}
-
-.wb-wall-v.breakable-wall {
-  background: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
-  pointer-events: none;
-}
-
-/* ===========================
-   ACTION BAR (플레이)
-   =========================== */
+/* ═════════ 액션 바 ═════════ */
 .wb-action-bar {
   width: 100%;
   max-width: 500px;
@@ -1174,170 +1307,185 @@
   flex-direction: column;
   gap: 8px;
 }
+.wb-action-bar-row { display: flex; justify-content: center; gap: 8px; }
 
-.wb-action-bar-row {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-}
-
+/* (현재 미사용 버튼 — 유지) */
 .wb-action-btn {
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
   flex: 1;
   max-width: 160px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
 }
-
-.wb-action-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.wb-action-btn-stay {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.4);
-}
-
-.wb-action-btn-stay:hover:not(:disabled) {
-  background: rgba(99, 102, 241, 0.35);
-}
-
-.wb-action-btn-wall-place {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.4);
-}
-
+.wb-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.wb-action-btn-stay,
+.wb-action-btn-wall-place { background: rgba(245, 196, 81, 0.18); color: var(--wb-gold, #f5c451); border: 1px solid rgba(245, 196, 81, 0.4); }
 .wb-action-btn-wall-place.active,
-.wb-action-btn-wall-place:hover:not(:disabled) {
-  background: rgba(99, 102, 241, 0.45);
-  color: white;
-}
-
-.wb-action-btn-wall-break {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
+.wb-action-btn-wall-place:hover:not(:disabled),
+.wb-action-btn-stay:hover:not(:disabled) { background: rgba(245, 196, 81, 0.35); color: #fff; }
+.wb-action-btn-wall-break { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
 .wb-action-btn-wall-break.active,
-.wb-action-btn-wall-break:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.3);
-  color: white;
-}
+.wb-action-btn-wall-break:hover:not(:disabled) { background: rgba(239, 68, 68, 0.3); color: #fff; }
+.wb-action-btn-pass { background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); }
+.wb-action-btn-pass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.13); color: #fff; }
 
-.wb-action-btn-pass {
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+/* 나가기 (플레이 화면) */
+.wb-play-wrap .wb-btn-leave {
+  border-radius: 999px;
+  background: transparent;
+  border: 1.5px dashed rgba(255, 140, 120, 0.5);
+  color: #ffb4a6;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
-
-.wb-action-btn-pass:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.13);
-  color: white;
+.wb-play-wrap .wb-btn-leave:hover:not(:disabled) { background: rgba(224, 69, 46, 0.15); }
+.wb-play-wrap .wb-action-bar .wb-btn-leave {
+  border-style: solid;
+  background: linear-gradient(180deg, #ffe08a, #e0a81f);
+  border-color: transparent;
+  color: var(--wb-ink);
+  font-family: var(--wb-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  box-shadow: 0 5px 0 #8a5a0b, 0 10px 24px rgba(245, 196, 81, 0.3);
 }
+.wb-play-wrap .wb-action-bar .wb-btn-leave:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a5a0b; }
 
-/* ===========================
-   SCORE / FINISHED
-   =========================== */
+/* 로딩 */
+.wb-play-wrap .wb-waiting-msg {
+  margin-top: 30vh;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4e8cc;
+  font-weight: 700;
+}
+.wb-play-wrap .wb-spinner { border-top-color: var(--wb-gold); }
+
+/* ═════════ 점수 / 종료 ═════════ */
 .wb-score-row {
   width: 100%;
   max-width: 500px;
   display: flex;
-  gap: 10px;
   justify-content: center;
+  gap: 10px;
 }
-
 .wb-score-card {
+  position: relative;
   flex: 1;
   max-width: 160px;
-  padding: 12px 16px;
-  border-radius: 10px;
+  padding: 14px 12px 12px;
+  border-radius: 18px;
   text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  animation: wb-card-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
-
-.wb-score-card.black {
-  background: rgba(30, 30, 50, 0.6);
-  border: 1px solid rgba(100, 116, 139, 0.3);
+.wb-score-card:nth-child(2) { animation-delay: 0.15s; }
+.wb-score-card:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wb-card-in { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
+/* 카드 위에 그 색 돌 하나 */
+.wb-score-card::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  box-shadow: 2px 3px 4px rgba(0, 0, 0, 0.5);
 }
-
-.wb-score-card.white {
-  background: rgba(241, 245, 249, 0.07);
-  border: 1px solid rgba(226, 232, 240, 0.2);
-}
-
-.wb-score-card.red {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(248, 113, 113, 0.3);
-}
-
-.wb-score-card.green {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-}
-
-.wb-score-card.blue {
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(96, 165, 250, 0.3);
-}
-
+.wb-score-card.black::before { background: radial-gradient(circle at 34% 28%, #6b7280 0%, #2a2d35 28%, #0b0c10 70%); }
+.wb-score-card.white::before { background: radial-gradient(circle at 34% 28%, #ffffff 0%, #f1eee6 40%, #c9c3b6 100%); }
+.wb-score-card.red::before { background: radial-gradient(circle at 34% 28%, #ffb4a8 0%, #e0452e 35%, #7c1a0d 100%); }
+.wb-score-card.green::before { background: radial-gradient(circle at 34% 28%, #b5f5d3 0%, #22a86b 38%, #0b4a2c 100%); }
+.wb-score-card.blue::before { background: radial-gradient(circle at 34% 28%, #c2dcff 0%, #3b82f6 38%, #13306e 100%); }
+.wb-score-card.black { background: linear-gradient(180deg, rgba(60, 64, 76, 0.45), rgba(20, 22, 30, 0.6)); }
+.wb-score-card.white { background: linear-gradient(180deg, rgba(244, 232, 204, 0.18), rgba(244, 232, 204, 0.05)); }
+.wb-score-card.red { background: linear-gradient(180deg, rgba(224, 69, 46, 0.22), rgba(224, 69, 46, 0.06)); border-color: rgba(224, 69, 46, 0.4); }
+.wb-score-card.green { background: linear-gradient(180deg, rgba(34, 168, 107, 0.22), rgba(34, 168, 107, 0.06)); border-color: rgba(34, 168, 107, 0.4); }
+.wb-score-card.blue { background: linear-gradient(180deg, rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0.06)); border-color: rgba(59, 130, 246, 0.4); }
 .wb-score-rank {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #fbbf24;
-  margin-bottom: 2px;
-}
-
-.wb-score-label {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-  margin-bottom: 4px;
+  font-weight: 900;
+  white-space: nowrap;
 }
-
+/* 1위 카드 강조 — 순위 텍스트로는 구분이 안 되므로 첫 카드(1위 정렬)를 금빛으로 */
+.wb-score-card:first-child .wb-score-rank { background: linear-gradient(180deg, #ffe08a, #e0a81f); color: var(--wb-ink); }
+.wb-score-label { margin-bottom: 4px; color: rgba(255, 255, 255, 0.65); font-size: 0.78rem; font-weight: 700; }
 .wb-score-value {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: white;
+  color: #fff;
+  font-family: var(--wb-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
+/* 승리 배너 — 붓글씨 현판 (글자색·테두리색은 JSX 인라인) */
 .wb-winner-banner {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #fbbf24;
-  padding: 12px 20px;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  padding: 6px 30px 10px;
+  border-radius: 12px;
+  border: 2.5px solid;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(245, 196, 81, 0.25), transparent 70%),
+    linear-gradient(180deg, #2b1d10, #160d06);
+  color: var(--wb-gold);
+  font-family: var(--wb-brush);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.15;
   text-align: center;
-  animation: wbpulse 1.5s ease-in-out infinite;
+  text-shadow: 0 0 16px currentColor;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.3), 0 0 30px rgba(245, 196, 81, 0.35);
+  animation: wb-banner-in 0.7s cubic-bezier(0.2, 1.5, 0.4, 1), wbpulse 1.8s 0.7s ease-in-out infinite;
 }
-
+.wb-winner-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.25) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: wb-shine 2.6s 1s ease-in-out infinite;
+}
+@keyframes wb-banner-in { from { opacity: 0; transform: scale(0.4) rotate(-4deg); } }
+@keyframes wb-shine { 60%, 100% { transform: translateX(120%); } }
 @keyframes wbpulse {
-  0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
-  50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.6); }
+  0%, 100% { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.3), 0 0 16px rgba(245, 196, 81, 0.3); }
+  50% { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.3), 0 0 34px rgba(245, 196, 81, 0.6); }
 }
 
+/* 에러 — 붉은 도장 느낌 */
 .wb-err-msg {
-  color: #f87171;
-  font-size: 0.85rem;
-  padding: 8px 14px;
-  background: rgba(239, 68, 68, 0.1);
-  border-radius: 6px;
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  text-align: center;
-  max-width: 500px;
   width: 100%;
+  max-width: 500px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(224, 69, 46, 0.15);
+  border: 2px solid var(--wb-vermilion, #e0452e);
+  color: #ffc9bf;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  animation: wb-err 0.4s ease-in-out;
+}
+@keyframes wb-err {
+  25% { transform: translateX(-5px) rotate(-1deg); }
+  75% { transform: translateX(5px) rotate(1deg); }
 }
 
-/* ===========================
-   RULES MODAL
-   =========================== */
+/* ═════════ 규칙 모달 (로비 기본) ═════════ */
 .wb-rules-modal {
   background: #1e2030;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1347,7 +1495,6 @@
   max-height: 80vh;
   overflow-y: auto;
 }
-
 .wb-rules-header {
   display: flex;
   justify-content: space-between;
@@ -1361,7 +1508,6 @@
   top: 0;
   background: #1e2030;
 }
-
 .wb-close-btn {
   background: none;
   border: none;
@@ -1372,24 +1518,9 @@
   border-radius: 4px;
   transition: color 0.2s;
 }
-
-.wb-close-btn:hover {
-  color: white;
-}
-
-.wb-rules-body {
-  padding: 16px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.wb-rules-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+.wb-close-btn:hover { color: white; }
+.wb-rules-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.wb-rules-section { display: flex; flex-direction: column; gap: 8px; }
 .wb-rules-section-title {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1399,7 +1530,6 @@
   padding-bottom: 4px;
   border-bottom: 1px solid rgba(99, 102, 241, 0.2);
 }
-
 .wb-rule-item {
   display: flex;
   align-items: flex-start;
@@ -1408,16 +1538,37 @@
   color: rgba(255, 255, 255, 0.75);
   line-height: 1.5;
 }
+.wb-rule-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
 
-.wb-rule-icon {
-  font-size: 1rem;
-  flex-shrink: 0;
-  margin-top: 1px;
+/* 규칙 모달 (플레이 화면) — 나무 액자 */
+.wb-play-wrap .wb-modal-overlay { background: rgba(8, 5, 2, 0.82); backdrop-filter: blur(4px); }
+.wb-play-wrap .wb-rules-modal {
+  background: linear-gradient(180deg, #2b1d10, #160d06);
+  border: 2px solid var(--wb-gold);
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px rgba(245, 196, 81, 0.12), 0 20px 50px rgba(0, 0, 0, 0.6);
+  animation: wb-pad-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
+.wb-play-wrap .wb-rules-header {
+  background: linear-gradient(180deg, #3a2716, #2b1d10);
+  border-bottom-color: rgba(245, 196, 81, 0.2);
+  color: var(--wb-gold);
+  font-family: var(--wb-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+.wb-play-wrap .wb-rules-section-title {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(61, 220, 151, 0.15);
+  color: var(--wb-jade);
+}
+.wb-play-wrap .wb-rule-item { color: rgba(244, 232, 204, 0.88); }
+.wb-play-wrap .wb-rule-item b { color: var(--wb-gold); }
 
-/* ===========================
-   OPPONENT LEFT
-   =========================== */
+/* ═════════ 상대 이탈 ═════════ */
 .wb-opponent-left-banner {
   width: 100%;
   max-width: 500px;
@@ -1431,20 +1582,20 @@
   font-weight: 600;
 }
 
-/* ===========================
-   RESPONSIVE
-   =========================== */
+/* ═════════ 반응형 ═════════ */
 @media (max-width: 480px) {
-  .wb-title {
-    font-size: 2.2rem;
-  }
+  .wb-title { font-size: 2.2rem; }
+  .wb-board { --cell-size: calc(min(84vw, 360px) / 7); }
+  .wb-action-btn { font-size: 0.82rem; padding: 9px 10px; }
+  .wb-phase-banner { font-size: 1.3rem; padding: 1px 14px 3px; }
+  .wb-turn-info { font-size: 0.82rem; gap: 6px; }
+  .wb-winner-banner { font-size: 2.1rem; }
+  .wb-score-value { font-size: 1.7rem; }
+}
 
-  .wb-board {
-    --cell-size: calc(min(90vw, 360px) / 7);
-  }
-
-  .wb-action-btn {
-    font-size: 0.82rem;
-    padding: 9px 10px;
+@media (prefers-reduced-motion: reduce) {
+  .wb-play-wrap *, .wb-play-wrap *::before, .wb-play-wrap *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
