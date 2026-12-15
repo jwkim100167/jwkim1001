@@ -1,0 +1,118 @@
+/* 라스베가스 주사위 공용 스타일 (한 기기 · 온라인) */
+
+/* ── 주사위 (눈 표시) ── */
+.lvl-die {
+  --s: 26px;
+  display: inline-grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.13);
+  border-radius: calc(var(--s) * 0.22);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pc, #888) 80%, #fff) 0%, var(--pc, #888) 45%, color-mix(in srgb, var(--pc, #888) 70%, #000) 100%);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 2px 3px rgba(0, 0, 0, 0.4);
+  flex: 0 0 auto;
+}
+.lvl-die i {
+  width: calc(var(--s) * 0.19);
+  height: calc(var(--s) * 0.19);
+  border-radius: 50%;
+}
+.lvl-die i.on { background: #fff; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35); }
+.lvl-die-light { background: linear-gradient(145deg, #fff, #dfe3ea); }
+.lvl-die-light i.on { background: #1e1b2e; }
+.lvl-die-xs { --s: 18px; }
+.lvl-die-sm { --s: 24px; }
+.lvl-die-lg { --s: 34px; }
+
+/* ── 굴리는 판 ── */
+.lvd-tray {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 104px;
+  padding: 14px 10px 8px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.08), transparent 70%),
+    rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  overflow: hidden;
+}
+.lvd-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 300px; }
+.lvd-die { --s: 34px; }
+
+/* 구르는 중: 흔들리며 튀어 다님 */
+.lvd-rolling .lvd-die {
+  animation: lvd-shake 0.34s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0ms);
+}
+.lvd-rolling .lvd-die:nth-child(odd) { animation-name: lvd-shake-b; }
+@keyframes lvd-shake {
+  0% { transform: translate(-6px, -10px) rotate(-35deg); }
+  50% { transform: translate(5px, 4px) rotate(20deg); }
+  100% { transform: translate(-2px, 6px) rotate(55deg); }
+}
+@keyframes lvd-shake-b {
+  0% { transform: translate(6px, 8px) rotate(40deg); }
+  50% { transform: translate(-5px, -6px) rotate(-25deg); }
+  100% { transform: translate(3px, -8px) rotate(-60deg); }
+}
+
+/* 멈춤: 쿵 하고 내려앉음 */
+.lvd-landed .lvd-die {
+  animation: lvd-land 0.38s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes lvd-land {
+  0% { transform: scale(1.35) rotate(-20deg); }
+  100% { transform: none; }
+}
+
+.lvd-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 800;
+}
+.lvd-caption small { color: rgba(255, 255, 255, 0.4); font-size: 10px; font-weight: 600; }
+
+/* ── 눈별 묶음 ── */
+.lvd-group-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 108px; }
+.lvd-settle { animation: lvd-gather 0.42s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes lvd-gather {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.7) rotate(-30deg); }
+  100% { opacity: 1; transform: none; }
+}
+.lvd-group-count {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lvd-group-count b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1e1b2e;
+  font-size: 11px;
+  font-weight: 900;
+}
+.lvd-group-count em { color: rgba(255, 255, 255, 0.6); font-style: normal; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lvd-tray *, .lvd-settle { animation: none !important; }
+}

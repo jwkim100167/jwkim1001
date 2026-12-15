@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import './LasVegasPlay.css';
 import { NEUTRAL, rankPlayers } from '../../../utils/games/lasVegasLogic';
+import { Die, RollReveal, DiceGroup } from './LasVegasDice';
+
+// 플레이어 순서별 주사위 색 (한 기기 모드와 같은 팔레트)
+const DICE_COLORS = ['#ff3b5c', '#3b9dff', '#2ee68a', '#ffb020', '#b76bff'];
 
 function formatMoney(amount) {
   return `${(amount / 10000).toFixed(0)}만원`;
@@ -20,6 +24,14 @@ export default function LasVegasPlay({
   const myPlayerId = String(currentPlayer?.id);
   const isMyTurn = gameState?.current_player === myPlayerId;
   const isHost = currentPlayer?.is_host;
+
+  // 굴린 결과마다 고유한 표시 (같은 결과가 다시 와도 새로 굴린 것과 구분)
+  const roll = gameState?.current_roll;
+  const rollSig = roll
+    ? `${gameState.round}-${gameState.current_player}-${(gameState.dice?.[gameState.current_player] ?? 0)}-${JSON.stringify(roll)}`
+    : null;
+  // 화면에 처음 들어왔을 때 이미 있던 결과는 연출 없이 보여 준다
+  const initialRollSig = useRef(rollSig);
 
   if (!gameState) return <div className="lv-wrap"><p>게임 데이터를 불러오는 중...</p></div>;
 
@@ -52,6 +64,7 @@ export default function LasVegasPlay({
   // ── playing 화면 ──
   if (phase === 'playing') {
     const currentTurnName = getPlayerName(current_player);
+    const turnColor = DICE_COLORS[Math.max(0, player_order.indexOf(current_player)) % DICE_COLORS.length];
 
     const handleRollDice = () => {
       actions.rollDice?.(roomId, myPlayerId);
@@ -127,28 +140,44 @@ export default function LasVegasPlay({
 
         {/* 하단 액션 패널 */}
         <div className="lv-action-panel">
-          {!isMyTurn && (
-            <p className="lv-wait-msg">상대방의 턴입니다</p>
+          {!isMyTurn && !current_roll && (
+            <p className="lv-wait-msg">{currentTurnName}님이 주사위를 굴릴 차례예요</p>
           )}
           {isMyTurn && current_roll === null && (
             <button className="lv-roll-btn" onClick={handleRollDice}>
+              <span className="lv-roll-btn-dice">
+                <Die face="5" color={turnColor} size="sm" />
+                <Die face="2" color={turnColor} size="sm" />
+              </span>
               주사위 굴리기 (남은 주사위 {(dice?.[myPlayerId] ?? 0) + (neutral_hand?.[myPlayerId] ?? 0)}개)
             </button>
           )}
-          {isMyTurn && current_roll !== null && (
+          {current_roll && (
             <div className="lv-dice-result">
-              <p className="lv-dice-result-title">주사위 결과 — 카지노를 선택하세요</p>
-              <div className="lv-dice-entries">
-                {rollEntries.map(([val, own, white]) => (
-                  <button
-                    key={val}
-                    className="lv-select-btn"
-                    onClick={() => handlePlaceDice(Number(val))}
-                  >
-                    {val}번 카지노에 {own}개 배치{white > 0 ? ` (+흰색 ${white})` : ''}
-                  </button>
-                ))}
-              </div>
+              <RollReveal
+                rollKey={rollSig}
+                animateOnMount={rollSig !== initialRollSig.current}
+                results={current_roll.results}
+                neutral={current_roll.neutral}
+                color={turnColor}
+              >
+                <p className="lv-dice-result-title">
+                  {isMyTurn ? '주사위 결과 — 놓을 숫자(카지노)를 고르세요' : `${currentTurnName}님의 주사위 결과 — 고르는 중…`}
+                </p>
+                <div className="lv-dice-entries">
+                  {rollEntries.map(([val, own, white], gi) => (
+                    <button
+                      key={val}
+                      className="lv-select-btn lv-face-btn"
+                      onClick={() => handlePlaceDice(Number(val))}
+                      disabled={!isMyTurn}
+                    >
+                      <DiceGroup face={val} own={own} white={white} color={turnColor} baseDelay={gi * 60} />
+                      {isMyTurn && <span className="lv-face-go">{val}번 카지노에 놓기</span>}
+                    </button>
+                  ))}
+                </div>
+              </RollReveal>
             </div>
           )}
         </div>

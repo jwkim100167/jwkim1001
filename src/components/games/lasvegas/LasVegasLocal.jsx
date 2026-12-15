@@ -11,6 +11,7 @@ import {
   nextRound,
   rankPlayers,
 } from '../../../utils/games/lasVegasLogic';
+import { Die, RollReveal, DiceGroup } from './LasVegasDice';
 import './LasVegasLocal.css';
 
 // 한 기기 2~5인 라스베가스 (온라인 없음, localStorage 저장)
@@ -34,10 +35,6 @@ const CASINOS = {
   5: { name: '크라운', icon: '👑', neon: '#ff9f2e' },
   6: { name: '럭키7', icon: '7️⃣', neon: '#c76bff' },
 };
-// 주사위 눈 위치 (3×3 격자 칸 번호)
-const PIPS = {
-  1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
-};
 
 const man = (n) => `${n / 10000}만`;
 
@@ -50,21 +47,6 @@ function loadSaved() {
   } catch {
     return null;
   }
-}
-
-function Die({ face, color, light, size = 'md', delay }) {
-  return (
-    <span
-      className={`lvl-die lvl-die-${size}${light ? ' lvl-die-light' : ''}`}
-      style={{ '--pc': color, '--d': delay }}
-      role="img"
-      aria-label={`주사위 ${face}`}
-    >
-      {Array.from({ length: 9 }, (_, i) => (
-        <i key={i} className={PIPS[face].includes(i) ? 'on' : ''} />
-      ))}
-    </span>
-  );
 }
 
 function Note({ amount, owner }) {
@@ -524,6 +506,7 @@ export default function LasVegasLocal() {
           </button>
         ) : (
           <>
+            <RollReveal rollKey={rollId} animateOnMount={rollId > 0} results={roll.results} neutral={roll.neutral} color={curStyle.color}>
             <div className="lvl-roll" key={rollId}>
               {FACES.filter((f) => roll.results?.[f] || roll.neutral?.[f]).map((f, gi) => (
                 <button
@@ -532,15 +515,13 @@ export default function LasVegasLocal() {
                   style={{ '--cc': CASINOS[f].neon }}
                   onClick={() => (selectedFace === f ? handlePlace() : setSelectedFace(f))}
                 >
-                  <span className="lvl-face-dice">
-                    {Array.from({ length: roll.results?.[f] ?? 0 }, (_, i) => (
-                      <Die key={`o${i}`} face={f} color={curStyle.color} size="sm" delay={`${(gi * 2 + i) * 40}ms`} />
-                    ))}
-                    {Array.from({ length: roll.neutral?.[f] ?? 0 }, (_, i) => (
-                      <Die key={`n${i}`} face={f} light size="sm" delay={`${(gi * 2 + i + 3) * 40}ms`} />
-                    ))}
-                  </span>
-                  <span className="lvl-face-count">×{(roll.results?.[f] ?? 0) + (roll.neutral?.[f] ?? 0)}</span>
+                  <DiceGroup
+                    face={f}
+                    own={roll.results?.[f] ?? 0}
+                    white={roll.neutral?.[f] ?? 0}
+                    color={curStyle.color}
+                    baseDelay={gi * 60}
+                  />
                 </button>
               ))}
             </div>
@@ -559,6 +540,7 @@ export default function LasVegasLocal() {
                 </>
               )}
             </div>
+            </RollReveal>
           </>
         )}
       </div>

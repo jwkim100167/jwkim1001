@@ -75,6 +75,8 @@ test.describe('라스베가스', () => {
       await page.locator('.lvl-btn-big', { hasText: '게임 시작' }).click();
       await expect(page.locator('.lvl-notice')).toContainText('흰 주사위 2개');
 
+      // 주사위 굴리는 연출을 끄고 빠르게 진행 (동작 줄이기 설정이면 바로 결과)
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       for (let round = 1; round <= 4; round++) {
         while (await page.locator('.lvl-board').isVisible()) {
           await page.locator('.lvl-action button', { hasText: '주사위 굴리기' }).click();

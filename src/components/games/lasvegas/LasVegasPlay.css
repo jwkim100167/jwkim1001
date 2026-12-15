@@ -420,3 +420,29 @@
     padding: 8px 12px;
   }
 }
+
+/* ── 주사위 그림 (굴리기 버튼 · 결과 묶음) ── */
+.lv-roll-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.lv-roll-btn-dice { display: flex; gap: 4px; }
+.lv-roll-btn-dice .lvl-die:first-child { transform: rotate(-14deg); }
+.lv-roll-btn-dice .lvl-die:last-child { transform: rotate(10deg) translateY(2px); }
+.lv-roll-btn:hover .lv-roll-btn-dice .lvl-die { animation: lv-wiggle 0.3s ease-in-out infinite alternate; }
+@keyframes lv-wiggle { to { transform: rotate(18deg) translateY(-2px); } }
+
+.lv-face-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 6px;
+  color: #e2e8f0;
+}
+.lv-face-btn:disabled { cursor: default; border-color: #334155; background: #1e293b; }
+.lv-face-btn:disabled:hover { background: #1e293b; color: #e2e8f0; }
+.lv-face-go { font-size: 11px; font-weight: 700; color: #93c5fd; }
+.lv-face-btn:hover:not(:disabled) .lv-face-go { color: #fff; }

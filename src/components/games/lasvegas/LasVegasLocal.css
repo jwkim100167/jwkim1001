@@ -274,30 +274,7 @@
 .lvl-pchip-lg { width: 64px; height: 64px; }
 .lvl-pchip-lg > span { font-size: 22px; border-width: 3px; }
 
-/* ── 주사위 (눈 표시) ── */
-.lvl-die {
-  --s: 26px;
-  display: inline-grid;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-  place-items: center;
-  width: var(--s);
-  height: var(--s);
-  padding: calc(var(--s) * 0.13);
-  border-radius: calc(var(--s) * 0.22);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--pc, #888) 80%, #fff) 0%, var(--pc, #888) 45%, color-mix(in srgb, var(--pc, #888) 70%, #000) 100%);
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 2px 3px rgba(0, 0, 0, 0.4);
-  flex: 0 0 auto;
-}
-.lvl-die i {
-  width: calc(var(--s) * 0.19);
-  height: calc(var(--s) * 0.19);
-  border-radius: 50%;
-}
-.lvl-die i.on { background: #fff; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35); }
-.lvl-die-light { background: linear-gradient(145deg, #fff, #dfe3ea); }
-.lvl-die-light i.on { background: #1e1b2e; }
-.lvl-die-xs { --s: 18px; }
-.lvl-die-sm { --s: 24px; }
+/* 주사위 기본 모양은 LasVegasDice.css */
 
 /* ── 헤더 ── */
 .lvl-header {
@@ -605,14 +582,6 @@
   background: rgba(0, 0, 0, 0.45);
   transform: translateY(-6px);
   box-shadow: 0 0 16px var(--cc);
-}
-.lvl-face-dice { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 108px; }
-.lvl-face-dice .lvl-die { animation: lvl-tumble 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; animation-delay: var(--d, 0ms); }
-.lvl-face-count { color: #e8fff2; font-size: 11px; font-weight: 900; }
-@keyframes lvl-tumble {
-  0% { opacity: 0; transform: translate(-30px, -40px) rotate(-260deg) scale(0.6); }
-  70% { opacity: 1; transform: translate(2px, 2px) rotate(12deg) scale(1.05); }
-  100% { transform: none; }
 }
 .lvl-preview {
   display: flex;
