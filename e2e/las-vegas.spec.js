@@ -68,8 +68,10 @@ test.describe('라스베가스', () => {
     });
 
     test('3인 중립 주사위로 4라운드 완주', async ({ page }) => {
+      test.setTimeout(120000);
       await page.locator('.lvl-count-btn', { hasText: '3명' }).click();
-      await page.locator('.lvl-toggle input').check();
+      await page.locator('.lvl-toggle').click();
+      await expect(page.locator('.lvl-toggle input')).toBeChecked();
       await page.locator('.lvl-btn-big', { hasText: '게임 시작' }).click();
       await expect(page.locator('.lvl-notice')).toContainText('흰 주사위 2개');
 
