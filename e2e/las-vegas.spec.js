@@ -14,6 +14,79 @@ test.describe('라스베가스', () => {
     await expect(lasVegasCard.first()).toBeVisible();
   });
 
+  // ── 한 기기 모드 ──
+  test.describe('한 기기 모드', () => {
+    test.use({ viewport: { width: 375, height: 740 } });
+
+    test.beforeEach(async ({ page }) => {
+      await page.goto('/mini-arcade/lasvegas');
+      await page.evaluate(() => localStorage.removeItem('lasvegas-local'));
+      await page.reload();
+    });
+
+    test('로비 카드 클릭 시 한 기기 모드로 이동', async ({ page }) => {
+      await page.goto('/mini-arcade');
+      await page.locator('.tg-direct-card', { hasText: '라스베가스' }).click();
+      await expect(page).toHaveURL(/\/mini-arcade\/lasvegas$/);
+      await expect(page.locator('.lvl-setup')).toBeVisible();
+    });
+
+    test('굴리기 → 미리보기 → 배치 → 새로고침 후 복원', async ({ page }) => {
+      await page.locator('.lvl-count-btn', { hasText: '2명' }).click();
+      await page.locator('.lvl-btn-big', { hasText: '게임 시작' }).click();
+
+      // 카지노 6개가 모바일 한 화면 안에 보임
+      const casinos = page.locator('.lvl-casino');
+      await expect(casinos).toHaveCount(6);
+      const last = await casinos.nth(5).boundingBox();
+      expect(last.y + last.height).toBeLessThanOrEqual(740);
+
+      // 금액은 숨김
+      await expect(page.locator('.lvl-chip-money').first()).toHaveText('💰 ••••');
+
+      await page.locator('.lvl-action button', { hasText: '주사위 굴리기' }).click();
+      await page.locator('.lvl-face').first().click();
+      await expect(page.locator('.lvl-casino-target')).toHaveCount(1);
+      await expect(page.locator('.lvl-preview')).toContainText('카지노에');
+
+      const deckBefore = await page.locator('.lvl-deck').textContent();
+      await page.locator('.lvl-preview button', { hasText: '놓기' }).click();
+      await expect(page.locator('.lvl-place')).toHaveCount(1);
+
+      // 다음 사람이 굴린 상태에서 새로고침 → 같은 결과가 복원되어야 함
+      await page.locator('.lvl-action button', { hasText: '주사위 굴리기' }).click();
+      const rollBefore = await page.locator('.lvl-roll').textContent();
+      const savedBefore = await page.evaluate(() => localStorage.getItem('lasvegas-local'));
+
+      await page.reload();
+      await page.locator('.lvl-resume button', { hasText: '이어하기' }).click();
+      await expect(page.locator('.lvl-roll')).toHaveText(rollBefore);
+      await expect(page.locator('.lvl-deck')).toHaveText(deckBefore);
+      const savedAfter = await page.evaluate(() => localStorage.getItem('lasvegas-local'));
+      expect(JSON.parse(savedAfter).game.deck).toEqual(JSON.parse(savedBefore).game.deck);
+      expect(JSON.parse(savedAfter).game.current_roll).toEqual(JSON.parse(savedBefore).game.current_roll);
+    });
+
+    test('3인 중립 주사위로 4라운드 완주', async ({ page }) => {
+      await page.locator('.lvl-count-btn', { hasText: '3명' }).click();
+      await page.locator('.lvl-toggle input').check();
+      await page.locator('.lvl-btn-big', { hasText: '게임 시작' }).click();
+      await expect(page.locator('.lvl-notice')).toContainText('흰 주사위 2개');
+
+      for (let round = 1; round <= 4; round++) {
+        while (await page.locator('.lvl-board').isVisible()) {
+          await page.locator('.lvl-action button', { hasText: '주사위 굴리기' }).click();
+          await page.locator('.lvl-face').first().click();
+          await page.locator('.lvl-preview button', { hasText: '놓기' }).click();
+        }
+        await expect(page.locator('.lvl-title')).toHaveText(`${round}라운드 정산`);
+        await page.locator('.lvl-actions .lvl-btn-big').click();
+      }
+      await expect(page.locator('.lvl-title')).toHaveText('게임 종료');
+      await expect(page.locator('.lvl-rank-row')).toHaveCount(3);
+    });
+  });
+
   // 방 입장 화면으로 이동 (로그인 불필요)
   test('방 입장하기 화면으로 이동', async ({ page }) => {
     await page.goto('/mini-arcade');

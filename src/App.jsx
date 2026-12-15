@@ -34,6 +34,7 @@ import PrivacyPolicy from './components/common/PrivacyPolicy';
 import TurneyKiaGame from './components/games/turneyKia/TurneyKiaGame';
 import TypingGame from './components/games/brain/BrainHub';
 import AkinatorGame from './components/games/akinator/AkinatorGame';
+import LasVegasLocal from './components/games/lasvegas/LasVegasLocal';
 import BlokusGame from './components/games/blokus/BlokusGame';
 import MovieRecommend from './components/lifestyle/movieRecommend/MovieRecommend';
 import MusicRecommend from './components/lifestyle/musicRecommend/MusicRecommend';
@@ -84,6 +85,7 @@ function App() {
           <Route path="/turneyia" element={<TurneyKiaGame />} />
           <Route path="/mini-arcade" element={<TypingGame />} />
           <Route path="/mini-arcade/akinator" element={<AkinatorGame />} />
+          <Route path="/mini-arcade/lasvegas" element={<LasVegasLocal />} />
           <Route path="/blokus" element={<BlokusGame />} />
           <Route path="/movie-recommend" element={<MovieRecommend />} />
           <Route path="/music-recommend" element={<MusicRecommend />} />

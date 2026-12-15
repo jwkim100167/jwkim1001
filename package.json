@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "deploy": "vite build && gh-pages -d dist",
     "devlog": "node scripts/generate-devlog.js",
-    "seed:songs": "node scripts/seedSongs.js"
+    "seed:songs": "node scripts/seedSongs.js",
+    "test:unit": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",

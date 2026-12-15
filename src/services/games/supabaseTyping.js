@@ -42,13 +42,10 @@ import {
   advanceTurn as halliAdvanceTurn,
 } from '../../utils/games/halliGalliGameLogic';
 import {
-  dealCasinoBills,
-  rollDice,
-  settleAllCasinos,
-  isRoundOver,
-  advanceTurnLV,
   initLasVegasState,
-  determineWinners,
+  rollForCurrent,
+  placeDice as lasVegasPlace,
+  nextRound as lasVegasNextRound,
 } from '../../utils/games/lasVegasLogic';
 import {
   initYachtState,
@@ -760,12 +757,9 @@ export async function lasVegasRollDice(roomId, playerId) {
     if (state.phase !== 'playing') return { error: '게임 진행 중이 아닙니다.' };
     if (state.current_player !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
     if (state.current_roll !== null) return { error: '이미 주사위를 굴렸습니다.' };
-    const count = state.dice[String(playerId)];
-    if (count <= 0) return { error: '주사위가 없습니다.' };
-    const results = rollDice(count);
-    state.current_roll = { player_id: String(playerId), results };
-    await updateGameState(roomId, state);
-    return state;
+    const next = rollForCurrent(state);
+    await updateGameState(roomId, next);
+    return next;
   } catch (e) {
     return { error: e.message };
   }
@@ -773,26 +767,13 @@ export async function lasVegasRollDice(roomId, playerId) {
 
 export async function lasVegasPlaceDice(roomId, playerId, diceValue) {
   try {
-    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
-    if (state.phase !== 'playing') return { error: '게임 진행 중이 아닙니다.' };
+    const state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
     if (state.current_player !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
-    if (state.current_roll === null) return { error: '주사위를 먼저 굴려주세요.' };
-    if (state.current_roll.player_id !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
-    const key = String(diceValue);
-    if (!state.current_roll.results[key] || state.current_roll.results[key] <= 0) return { error: '유효하지 않은 선택입니다.' };
-    const count = state.current_roll.results[key];
-    const pid = String(playerId);
-    state.casinos[key].placements[pid] = (state.casinos[key].placements[pid] || 0) + count;
-    state.dice[pid] -= count;
-    state.current_roll = null;
-    if (state.dice[pid] === 0) state.finished_players.push(pid);
-    if (isRoundOver(state)) {
-      state = settleAllCasinos(state);
-    } else {
-      state = advanceTurnLV(state);
-    }
-    await updateGameState(roomId, state);
-    return state;
+    if (state.current_roll && state.current_roll.player_id !== String(playerId)) return { error: '현재 차례가 아닙니다.' };
+    const next = lasVegasPlace(state, diceValue);
+    if (next.error) return next;
+    await updateGameState(roomId, next);
+    return next;
   } catch (e) {
     return { error: e.message };
   }
@@ -812,26 +793,11 @@ export async function lasVegasShowRoundResult(roomId) {
 
 export async function lasVegasInitNextRound(roomId) {
   try {
-    let state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
+    const state = JSON.parse(JSON.stringify(await fetchLatestState(roomId)));
     if (state.phase !== 'round_result_shown') return { error: '라운드 결과 확인 단계가 아닙니다.' };
-    if (state.round >= 4) {
-      state.phase = 'finished';
-      state.winners = determineWinners(state.scores, state.player_order);
-    } else {
-      state.round += 1;
-      state.phase = 'playing';
-      state.finished_players = [];
-      state.current_roll = null;
-      state.round_results = null;
-      for (const pid of state.player_order) {
-        state.dice[pid] = 8;
-      }
-      const newCasinos = dealCasinoBills();
-      state.casinos = newCasinos;
-      state.current_player = state.player_order[0];
-    }
-    await updateGameState(roomId, state);
-    return state;
+    const next = lasVegasNextRound(state);
+    await updateGameState(roomId, next);
+    return next;
   } catch (e) {
     return { error: e.message };
   }

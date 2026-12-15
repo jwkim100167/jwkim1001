@@ -1,0 +1,326 @@
+/* 라스베가스 한 기기 모드 — 모바일 한 화면 기준 */
+.lvl-wrap {
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #14142b;
+  color: #e2e8f0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.lvl-sym { color: var(--pc); margin-right: 2px; }
+.lvl-sym-lg { font-size: 20px; width: 24px; text-align: center; }
+.lvl-muted { color: #94a3b8; font-size: 12px; }
+.lvl-warn { color: #f87171; }
+
+.lvl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pc);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 버튼 */
+.lvl-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #f59e0b;
+  color: #1a1a2e;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lvl-btn-big { width: 100%; padding: 14px; font-size: 16px; }
+.lvl-btn-ghost { background: transparent; color: #e2e8f0; border: 1.5px solid #475569; }
+.lvl-btn-player { background: var(--pc); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.lvl-back {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* 설정 */
+.lvl-setup, .lvl-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.lvl-setup .lvl-back { align-self: flex-start; }
+.lvl-title { margin: 0; font-size: 22px; color: #f59e0b; text-align: center; }
+.lvl-sub { margin: 0; text-align: center; color: #cbd5e1; }
+.lvl-label { font-weight: 700; margin-top: 6px; }
+.lvl-resume {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  border: 1.5px solid #f59e0b;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.lvl-count { display: flex; gap: 8px; }
+.lvl-count-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 1.5px solid #475569;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lvl-count-btn-on { border-color: #f59e0b; background: #f59e0b; color: #1a1a2e; font-weight: 700; }
+.lvl-name-row { display: flex; align-items: center; gap: 8px; }
+.lvl-name-row .lvl-sym { color: var(--pc); }
+.lvl-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--pc);
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+.lvl-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 6px 0;
+}
+.lvl-toggle small { width: 100%; color: #94a3b8; }
+.lvl-toggle-off { opacity: 0.5; }
+
+/* 헤더 */
+.lvl-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e1e3f;
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+.lvl-round { font-weight: 700; color: #f59e0b; }
+.lvl-turn { flex: 1; font-weight: 700; text-align: center; color: var(--pc); }
+.lvl-deck { color: #94a3b8; font-size: 11px; }
+
+/* 플레이어 칩 */
+.lvl-players { display: flex; gap: 6px; overflow-x: auto; }
+.lvl-chip {
+  flex: 1 0 auto;
+  min-width: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 2px solid #334155;
+  background: #1e1e3f;
+  color: #e2e8f0;
+  font-size: 12px;
+  cursor: pointer;
+}
+.lvl-chip-on { border-color: var(--pc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 35%, transparent); }
+.lvl-chip-done { opacity: 0.55; }
+.lvl-chip-name { font-weight: 700; white-space: nowrap; }
+.lvl-chip-money { color: #64748b; font-size: 11px; }
+.lvl-white { color: #f8fafc; }
+.lvl-start {
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #f59e0b;
+  color: #1a1a2e;
+  font-size: 10px;
+}
+
+.lvl-notice {
+  background: #1e293b;
+  border-left: 3px solid #f8fafc;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+/* 보드: 3×2 */
+.lvl-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.lvl-casino {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 118px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #1e1e3f;
+  border: 2px solid #2d2d55;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.lvl-casino-target { border-color: #f59e0b; transform: scale(1.03); background: #2a2445; }
+.lvl-casino-head { display: flex; justify-content: space-between; align-items: center; }
+.lvl-casino-total { color: #94a3b8; font-size: 11px; }
+.lvl-bills { display: flex; flex-wrap: wrap; gap: 3px; }
+.lvl-bill {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #14532d;
+  color: #bbf7d0;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lvl-bill-taken { outline: 2px solid var(--pc); }
+.lvl-placements { display: flex; flex-wrap: wrap; gap: 3px; margin-top: auto; }
+.lvl-place {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 6px;
+  border: 1.5px solid var(--pc);
+  font-weight: 700;
+  font-size: 12px;
+}
+.lvl-place sup { font-size: 9px; color: #fbbf24; margin-left: 2px; }
+.lvl-place-neutral { border-style: dashed; }
+.lvl-place-new { background: color-mix(in srgb, var(--pc) 30%, transparent); }
+/* 동점 제외: 줄무늬 + 취소선 */
+.lvl-place-tied {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.75;
+  background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(248, 113, 113, 0.35) 4px 7px);
+  border-color: #f87171;
+}
+.lvl-tied-badge {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #7f1d1d;
+  color: #fecaca;
+  font-size: 10px;
+}
+
+/* 주사위 */
+.lvl-die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--pc, #64748b);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+.lvl-die-light { background: #f8fafc; color: #1e293b; border: 1px solid #94a3b8; }
+
+/* 액션 영역 */
+.lvl-action {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #1e1e3f;
+  border-top: 3px solid var(--pc);
+}
+.lvl-roll { display: flex; flex-wrap: wrap; gap: 6px; }
+.lvl-face {
+  padding: 5px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #14142b;
+  cursor: pointer;
+}
+.lvl-face-on { border-color: #f59e0b; background: #2a2445; }
+.lvl-face-dice { display: flex; flex-wrap: wrap; gap: 2px; max-width: 120px; }
+.lvl-rolling .lvl-die { animation: lvl-shake 0.45s ease-out; }
+@keyframes lvl-shake {
+  0% { transform: rotate(0) translateY(-6px); }
+  30% { transform: rotate(-25deg) translateY(2px); }
+  60% { transform: rotate(18deg) translateY(-2px); }
+  100% { transform: rotate(0) translateY(0); }
+}
+.lvl-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+}
+
+/* 가림막 */
+.lvl-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 20, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.lvl-modal {
+  min-width: 240px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: #1e1e3f;
+  border: 2px solid var(--pc);
+  text-align: center;
+}
+.lvl-peek-who { font-size: 18px; margin: 0 0 8px; }
+.lvl-peek-amount { font-size: 36px; font-weight: 800; color: #fbbf24; margin: 0 0 6px; }
+
+/* 정산 / 결과 */
+.lvl-settle-list, .lvl-rank-list { display: flex; flex-direction: column; gap: 6px; }
+.lvl-settle-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: #1e1e3f;
+  border-radius: 10px;
+  padding: 8px;
+}
+.lvl-settle-body { display: flex; flex-direction: column; gap: 3px; }
+.lvl-award { animation: lvl-pop 0.35s ease-out both; }
+.lvl-tied-line { color: #fca5a5; }
+@keyframes lvl-pop {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.lvl-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e1e3f;
+  border-radius: 10px;
+  padding: 10px;
+}
+.lvl-rank-win { border: 2px solid #fbbf24; }
+.lvl-rank-no { font-weight: 800; color: #f59e0b; width: 16px; }
+.lvl-rank-bills { flex: 1; color: #94a3b8; font-size: 11px; }
+.lvl-rank-amt { font-weight: 800; font-size: 16px; }
+.lvl-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }

@@ -1,5 +1,6 @@
 import React from 'react';
 import './LasVegasPlay.css';
+import { NEUTRAL, rankPlayers } from '../../../utils/games/lasVegasLogic';
 
 function formatMoney(amount) {
   return `${(amount / 10000).toFixed(0)}만원`;
@@ -31,11 +32,14 @@ export default function LasVegasPlay({
     current_roll,
     casinos,
     scores,
+    won,
+    neutral_hand,
     round_results,
     winners,
   } = gameState;
 
   const getPlayerName = (pid) => {
+    if (pid === NEUTRAL) return '중립(흰색)';
     const p = players.find((pl) => String(pl.id) === String(pid));
     return p?.player_name ?? pid;
   };
@@ -58,9 +62,11 @@ export default function LasVegasPlay({
     };
 
     // current_roll.results 는 { "1": 2, "3": 1, ... } 형태
-    const rollResults = current_roll?.results ?? null;
-    const rollEntries = rollResults
-      ? Object.entries(rollResults).filter(([, cnt]) => cnt > 0)
+    // current_roll.neutral 은 흰 주사위 결과 (중립 옵션)
+    const rollEntries = current_roll
+      ? ['1', '2', '3', '4', '5', '6']
+        .map((val) => [val, current_roll.results?.[val] ?? 0, current_roll.neutral?.[val] ?? 0])
+        .filter(([, own, white]) => own + white > 0)
       : [];
 
     return (
@@ -78,7 +84,7 @@ export default function LasVegasPlay({
           {player_order.map((pid) => {
             const name = getPlayerName(pid);
             const score = scores?.[pid] ?? 0;
-            const diceLeft = dice?.[pid] ?? 0;
+            const diceLeft = (dice?.[pid] ?? 0) + (neutral_hand?.[pid] ?? 0);
             const isMe = pid === myPlayerId;
             const online = isOnline(pid);
             const isCurrent = pid === current_player;
@@ -126,20 +132,20 @@ export default function LasVegasPlay({
           )}
           {isMyTurn && current_roll === null && (
             <button className="lv-roll-btn" onClick={handleRollDice}>
-              주사위 굴리기 (남은 주사위 {dice?.[myPlayerId] ?? 0}개)
+              주사위 굴리기 (남은 주사위 {(dice?.[myPlayerId] ?? 0) + (neutral_hand?.[myPlayerId] ?? 0)}개)
             </button>
           )}
           {isMyTurn && current_roll !== null && (
             <div className="lv-dice-result">
               <p className="lv-dice-result-title">주사위 결과 — 카지노를 선택하세요</p>
               <div className="lv-dice-entries">
-                {rollEntries.map(([val, cnt]) => (
+                {rollEntries.map(([val, own, white]) => (
                   <button
                     key={val}
                     className="lv-select-btn"
                     onClick={() => handlePlaceDice(Number(val))}
                   >
-                    {val}번 카지노에 {cnt}개 배치
+                    {val}번 카지노에 {own}개 배치{white > 0 ? ` (+흰색 ${white})` : ''}
                   </button>
                 ))}
               </div>
@@ -169,6 +175,11 @@ export default function LasVegasPlay({
                   {(!result.awards || result.awards.length === 0) && (
                     <span className="lv-result-no-payout">지급 없음</span>
                   )}
+                  {result.tiedOut?.length > 0 && (
+                    <span className="lv-result-no-payout">
+                      동점 제외: {result.tiedOut.map(getPlayerName).join(', ')}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
@@ -189,7 +200,7 @@ export default function LasVegasPlay({
 
   // ── round_result_shown 화면 ──
   if (phase === 'round_result_shown') {
-    const sorted = [...player_order].sort((a, b) => (scores?.[b] ?? 0) - (scores?.[a] ?? 0));
+    const sorted = rankPlayers(scores ?? {}, player_order, won);
     return (
       <div className="lv-wrap">
         <div className="lv-modal">
@@ -220,7 +231,7 @@ export default function LasVegasPlay({
 
   // ── finished 화면 ──
   if (phase === 'finished') {
-    const sorted = [...(player_order ?? [])].sort((a, b) => (scores?.[b] ?? 0) - (scores?.[a] ?? 0));
+    const sorted = rankPlayers(scores ?? {}, player_order ?? [], won);
     const winnerSet = new Set((winners ?? []).map(String));
     return (
       <div className="lv-wrap">
