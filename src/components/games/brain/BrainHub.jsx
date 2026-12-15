@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import { supabase } from '../../../supabaseClient';
 import {
@@ -34,6 +34,7 @@ import TurneyKiaPlay from '../turneyKia/TurneyKiaPlay';
 import CobraGamePlay from '../cobra/CobraGamePlay';
 import HalliGalliPlay from '../halligalli/HalliGalliPlay';
 import LasVegasPlay from '../lasvegas/LasVegasPlay';
+import GameManual from './GameManual';
 import menuData from '../../../data/games/menuDatabase.json';
 import songData from '../../../data/games/songDatabase.json';
 import './BrainHub.css';
@@ -47,7 +48,7 @@ const GAMES = [
   { id: 'turneyia',  icon: '🏆', title: '터이네키아',      desc: '아키네이터를 거꾸로!',  active: true,  color: '#f7971e' },
   { id: 'cobra',     icon: '🐍', title: '코브라 게임',     desc: '카드 게임 대결',        active: true,  color: '#43e97b' },
   { id: 'blokus',    icon: '🟦', title: '블로커스',        desc: '전략 타일 배치 대결',   active: true,  color: '#3b82f6' },
-  { id: 'halligalli', icon: '🔔', title: '할리갈리',       desc: '과일 5개면 벨!',        active: true,  color: '#d97706' },
+  { id: 'halligalli', icon: '🔔', title: '할리갈리',       desc: '과일 5개면 벨!',        active: false, color: '#d97706' },
   { id: 'wallbaduk',  icon: '🧱', title: '벽바둑(2인)',    desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1', exactPlayers: 2 },
   { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
   { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b', localPath: '/mini-arcade/lasvegas' },
@@ -111,10 +112,13 @@ function generateWords(count = 10, wordCategory = '음식') {
 export default function TypingGame() {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [view, setView] = useState('lobby');
+  // 초대 링크(?code=XXXXXX)로 들어오면 코드가 채워진 입장 화면으로 시작
+  const inviteCode = (searchParams.get('code') || '').trim().toUpperCase().slice(0, 6);
+  const [view, setView] = useState(inviteCode ? 'join' : 'lobby');
   const [playerName, setPlayerName] = useState('');
-  const [joinCode, setJoinCode] = useState('');
+  const [joinCode, setJoinCode] = useState(inviteCode);
   const [currentRoom, setCurrentRoom] = useState(null);
   const [roomData, setRoomData] = useState(null);
   const [currentPlayer, setCurrentPlayer] = useState(null);
@@ -122,12 +126,19 @@ export default function TypingGame() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  // 초대 코드는 한 번만 사용 — 주소창에서 지워 방을 나간 뒤 다시 입장 화면이 뜨지 않게 함
+  useEffect(() => {
+    if (searchParams.has('code')) setSearchParams({}, { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
   const [showSoloConfirm, setShowSoloConfirm] = useState(false);
   const [options, setOptions] = useState({ mode: 'oneByOne', count: 10, wordCategory: '음식' }); // typing options
   const [gameOptions, setGameOptions] = useState({}); // per-game options (blokus/turneyia/cobra)
   const [onlinePlayerIds, setOnlinePlayerIds] = useState(null);
+  const [manualGameId, setManualGameId] = useState(null); // 설명서 팝업 (null = 닫힘)
 
   const channelRef = useRef(null);
   const presenceChannelRef = useRef(null);
@@ -361,6 +372,15 @@ export default function TypingGame() {
     navigator.clipboard.writeText(currentRoom.code).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
+  const handleCopyLink = () => {
+    // BASE_URL: 개발 '/' · 배포 '/jwkim1001/'
+    const link = `${window.location.origin}${import.meta.env.BASE_URL}mini-arcade?code=${currentRoom.code}`;
+    navigator.clipboard.writeText(link).then(() => {
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 2000);
     });
   };
 
@@ -605,7 +625,7 @@ export default function TypingGame() {
             </div>
             <div className="tg-info-divider" />
             <div className="tg-info-item">
-              <span className="tg-info-num">9종</span>
+              <span className="tg-info-num">{GAMES.filter((g) => g.active).length}종</span>
               <span className="tg-info-label">미니게임</span>
             </div>
           </div>
@@ -686,7 +706,7 @@ export default function TypingGame() {
               value={joinCode}
               onChange={(e) => { setJoinCode(e.target.value.toUpperCase()); setError(''); }}
               maxLength={6}
-              autoFocus
+              autoFocus={!joinCode}
             />
             <label className="tg-label">닉네임</label>
             <input
@@ -697,6 +717,7 @@ export default function TypingGame() {
               onChange={(e) => { setPlayerName(e.target.value); setError(''); }}
               onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && handleJoinRoom()}
               maxLength={8}
+              autoFocus={!!joinCode}
             />
             {error && <div className="tg-error">{error}</div>}
             <button className="tg-btn tg-btn-secondary tg-btn-full" onClick={handleJoinRoom} disabled={loading}>
@@ -722,6 +743,13 @@ export default function TypingGame() {
     return (
       <div className="tg-wrap tg-wrap-waiting">
         {soloConfirmDialog}
+        {manualGameId && (
+          <GameManual
+            games={GAMES.filter((g) => g.active)}
+            initialGameId={manualGameId}
+            onClose={() => setManualGameId(null)}
+          />
+        )}
         <div className="tg-waiting-layout">
 
           {/* 왼쪽: 방 코드 + 플레이어 목록 */}
@@ -734,7 +762,10 @@ export default function TypingGame() {
                   {copied ? '복사됨!' : '복사'}
                 </button>
               </div>
-              <p className="tg-room-hint">이 코드를 친구에게 공유하세요</p>
+              <button className="tg-copy-btn tg-link-btn" onClick={handleCopyLink}>
+                {linkCopied ? '✅ 링크 복사됨!' : '🔗 초대 링크 복사'}
+              </button>
+              <p className="tg-room-hint">코드나 링크를 친구에게 공유하세요</p>
             </div>
 
             <div className="tg-players-section">
@@ -995,8 +1026,16 @@ export default function TypingGame() {
 
           {/* 오른쪽: 게임 선택 */}
           <div className="tg-waiting-right">
-            <div className="tg-game-select-header">
-              {isHost ? '게임 선택' : '게임 목록'}
+            <div className="tg-game-select-header-row">
+              <div className="tg-game-select-header">
+                {isHost ? '게임 선택' : '게임 목록'}
+              </div>
+              <button
+                className="tg-manual-btn"
+                onClick={() => setManualGameId(selectedGame?.id ?? GAMES.find((g) => g.active).id)}
+              >
+                📖 게임 설명서
+              </button>
             </div>
             <div className="tg-game-grid">
               {GAMES.map((game) => (
@@ -1009,14 +1048,24 @@ export default function TypingGame() {
                   `}
                   style={{ '--gc': game.color }}
                   onClick={() => {
-                    if (!isHost || !game.active) return;
+                    if (!game.active) return;
+                    // 방장이 아니면 카드 클릭 = 설명서 보기
+                    if (!isHost) { setManualGameId(game.id); return; }
                     if (game.path) { navigate(game.path); return; }
                     setSelectedGame(game);
                   }}
                 >
+                  {game.active && (
+                    <button
+                      className="tg-card-help"
+                      title="설명서 보기"
+                      aria-label={`${game.title} 설명서`}
+                      onClick={(e) => { e.stopPropagation(); setManualGameId(game.id); }}
+                    >?</button>
+                  )}
                   <div className="tg-game-card-icon">{game.icon}</div>
                   <div className="tg-game-card-title">{game.title}</div>
-                  {!game.active && <div className="tg-game-badge">준비 중</div>}
+                  {!game.active && <div className="tg-game-badge">수정중</div>}
                   {selectedGame?.id === game.id && <div className="tg-game-badge tg-badge-selected">선택됨</div>}
                 </div>
               ))}

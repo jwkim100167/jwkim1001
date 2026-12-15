@@ -798,3 +798,9 @@
 .tg-modal-btns .tg-btn {
   flex: 1;
 }
+
+/* 초대 링크 복사 버튼 */
+.tg-link-btn {
+  display: block;
+  margin: 0 auto 8px;
+}
