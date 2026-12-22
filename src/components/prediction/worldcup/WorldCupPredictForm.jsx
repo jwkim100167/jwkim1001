@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { addPrediction } from '../services/supabaseWorldCup';
-import { WC_TEAMS, WC_GROUPS, WC_TEAMS_BY_GROUP } from '../data/worldCupTeamData';
+import { addPrediction } from '../../../services/prediction/supabaseWorldCup';
+import { WC_TEAMS, WC_GROUPS, WC_TEAMS_BY_GROUP } from '../../../data/prediction/worldCupTeamData';
 import './WorldCupPredictForm.css';
 
 const RANK_LABELS = ['🥇 1위', '🥈 2위', '🥉 3위'];
 const RANK_SHORT  = ['1위', '2위', '3위'];
-
-function formatPhone(raw) {
-  let f = raw.slice(0, 3);
-  if (raw.length > 3) f += '-' + raw.slice(3, 7);
-  if (raw.length > 7) f += '-' + raw.slice(7, 11);
-  return f;
-}
 
 export default function WorldCupPredictForm() {
   const navigate = useNavigate();

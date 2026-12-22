@@ -154,7 +154,6 @@ export default function MovieRecommend() {
   const [typeResult, setTypeResult] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [prevGroup, setPrevGroup] = useState(null);
   const [showGroupIntro, setShowGroupIntro] = useState(false);
   const [retryMode, setRetryMode] = useState(false);
   const [moviePool, setMoviePool] = useState([]);
@@ -183,7 +182,7 @@ export default function MovieRecommend() {
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle()
-      .then(({ data, error }) => {
+      .then(({ data }) => {
         setSavedResult(data || null);
       });
   }, [user?.id]);
@@ -216,7 +215,7 @@ export default function MovieRecommend() {
     try {
       const { finalAnswers } = JSON.parse(raw);
       if (finalAnswers) finishQuiz(finalAnswers);
-    } catch (e) { /* ignore */ }
+    } catch { /* ignore */ }
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 그룹 전환 감지
@@ -230,7 +229,6 @@ export default function MovieRecommend() {
       const nextQ = QUESTIONS[currentQ + 1];
       const nextGroup = nextQ.group;
       if (nextGroup !== currentGroup) {
-        setPrevGroup(currentGroup);
         setShowGroupIntro(true);
         setTimeout(() => {
           setShowGroupIntro(false);
@@ -436,7 +434,6 @@ export default function MovieRecommend() {
     setAnswers({});
     setSelected(null);
     setTypeResult(null);
-    setPrevGroup(null);
     setShowGroupIntro(false);
     setRetryMode(false);
     setMoviePool([]);
@@ -525,15 +522,6 @@ export default function MovieRecommend() {
     const [movieA, movieB] = pair;
     const realMatches = wcCurrentPairs.filter(([a, b]) => a && b).length;
     const playedInRound = wcCurrentPairs.slice(0, wcMatchIdx).filter(([a, b]) => a && b).length;
-    const totalPlayed = [1,2,3,4,5].slice(0, wcRound - 1).reduce((acc, r) => {
-      const size = 32 / Math.pow(2, r - 1);
-      return acc + Math.floor(size / 2);
-    }, 0);
-    const totalRealMatches = [32, 16, 8, 4, 2].reduce((acc, sz, i) => {
-      if (i >= 5) return acc;
-      // 27편 + 5bye → 각 라운드 실제 경기 수는 첫 라운드만 22, 이후는 가변
-      return acc;
-    }, 0);
 
     return (
       <div className="mr-wrap">
@@ -558,7 +546,7 @@ export default function MovieRecommend() {
             <>
               <p className="mr-wc-prompt">이 중 더 좋아하는 영화는?</p>
               <div className="mr-wc-versus">
-                {[movieA, movieB].map((movie, idx) => movie ? (
+                {[movieA, movieB].map((movie) => movie ? (
                   <button key={movie.id} className="mr-wc-card" onClick={() => pickWcMovie(movie)}>
                     <div className="mr-wc-card-title">{movie.title}</div>
                     <div className="mr-wc-card-meta">{movie.year} · {movie.genre}</div>

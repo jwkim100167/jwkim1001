@@ -338,7 +338,7 @@ export default function CobraGamePlay({ gameState, currentPlayer, players, roomI
   useEffect(() => {
     startBGM();
     return () => stopBGM();
-  }, []); // eslint-disable-line
+  }, []);
 
   // ── gameStateRef 최신 유지 ──
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);

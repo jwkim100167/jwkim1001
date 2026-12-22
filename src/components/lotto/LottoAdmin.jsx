@@ -7,7 +7,6 @@ import './LottoAdmin.css';
 
 // 사용자별 당첨 정보 컴포넌트
 function UserWinningInfo({ userId, loginId, latestRounds, currentRound, onForceParticipate }) {
-  const [userGames, setUserGames] = useState([]);
   const [winningInfo, setWinningInfo] = useState({});
   const [loading, setLoading] = useState(true);
   const [forcing, setForcing] = useState(false);
@@ -23,8 +22,6 @@ function UserWinningInfo({ userId, loginId, latestRounds, currentRound, onForceP
         const filteredGames = games.filter(game =>
           latestRounds.includes(game.l_number)
         );
-
-        setUserGames(filteredGames);
 
         // 각 회차의 당첨번호 가져오고 등수 계산
         const winningResults = {};
@@ -122,7 +119,6 @@ function UserWinningInfo({ userId, loginId, latestRounds, currentRound, onForceP
                       // 해당 유저 데이터 새로고침
                       const games = await getSavedGames(userId);
                       const filteredGames = games.filter(game => latestRounds.includes(game.l_number));
-                      setUserGames(filteredGames);
                       const roundGames = filteredGames.filter(g => g.l_number === currentRound);
                       if (roundGames.length > 0) {
                         setWinningInfo(prev => ({
@@ -229,8 +225,6 @@ export default function LottoAdmin() {
     try {
       const lottoData = await getAllLottoDataFromSupabase();
       if (!lottoData?.data?.length) { alert('로또 데이터 로드 실패'); return; }
-
-      const sortedData = [...lottoData.data].sort((a, b) => b.round - a.round);
 
       // Fisher-Yates shuffle
       const shuffle = (arr) => {

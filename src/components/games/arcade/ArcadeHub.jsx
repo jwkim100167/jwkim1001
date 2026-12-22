@@ -37,7 +37,7 @@ import LasVegasPlay from '../lasvegas/LasVegasPlay';
 import GameManual from './GameManual';
 import menuData from '../../../data/games/menuDatabase.json';
 import songData from '../../../data/games/songDatabase.json';
-import './BrainHub.css';
+import './ArcadeHub.css';
 
 const SESSION_KEY = 'mini_arcade_session';
 
@@ -51,7 +51,7 @@ const GAMES = [
   { id: 'halligalli', icon: '🔔', title: '할리갈리',       desc: '과일 5개면 벨!',        active: false, color: '#d97706' },
   { id: 'wallbaduk',  icon: '🧱', title: '벽바둑(2인)',    desc: '벽을 세워 영역을 차지하라', active: true,  color: '#6366f1', exactPlayers: 2 },
   { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
-  { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b', localPath: '/mini-arcade/lasvegas' },
+  { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
   { id: 'yacht',     icon: '🎲', title: '요트다이스',      desc: '주사위 5개로 족보를 완성하라!', active: true, color: '#0ea5e9' },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
@@ -637,8 +637,8 @@ export default function TypingGame() {
                 <div
                   key={game.id}
                   className="tg-direct-card"
-                  style={{ '--gc': game.color, cursor: (game.path || game.localPath) ? 'pointer' : 'default' }}
-                  onClick={() => (game.path || game.localPath) && navigate(game.path || game.localPath)}
+                  style={{ '--gc': game.color, cursor: game.path ? 'pointer' : 'default' }}
+                  onClick={() => game.path && navigate(game.path)}
                 >
                   <span className="tg-direct-icon">{game.icon}</span>
                   <span className="tg-direct-title">{game.title}</span>
@@ -646,6 +646,11 @@ export default function TypingGame() {
                 </div>
               ))}
             </div>
+            {/* 라스베가스 한 기기 모드 (방 없이 폰 하나로 돌려 하기) */}
+            <button className="tg-local-btn" onClick={() => navigate('/mini-arcade/lasvegas')}>
+              🎰 폰 하나로 라스베가스 하기
+              <small>로그인 없이 2~5명</small>
+            </button>
           </div>
         </div>
       </div>

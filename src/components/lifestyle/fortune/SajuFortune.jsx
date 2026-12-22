@@ -8,7 +8,7 @@ import {
   getTodayMsgIndex,
   GAN_ELEMENT,
   ELEMENT_KOR,
-} from '../../../utils/sajuCalc';
+} from '../../../utils/lifestyle/sajuCalc';
 import {
   RELATION_META,
   FORTUNE_MESSAGES,

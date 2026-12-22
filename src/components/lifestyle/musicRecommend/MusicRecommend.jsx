@@ -97,7 +97,6 @@ export default function MusicRecommend() {
   const [typeResult, setTypeResult] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [prevGroup, setPrevGroup] = useState(null);
   const [showGroupIntro, setShowGroupIntro] = useState(false);
   const [retryMode, setRetryMode] = useState(false);
   const [songPool, setSongPool] = useState([]);
@@ -136,7 +135,7 @@ export default function MusicRecommend() {
     try {
       const { finalAnswers } = JSON.parse(raw);
       if (finalAnswers) finishQuiz(finalAnswers);
-    } catch (e) { /* ignore */ }
+    } catch { /* ignore */ }
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const currentQuestion = QUESTIONS[currentQ];
@@ -148,7 +147,6 @@ export default function MusicRecommend() {
       const nextQ = QUESTIONS[currentQ + 1];
       const nextGroup = nextQ.group;
       if (nextGroup !== currentGroup) {
-        setPrevGroup(currentGroup);
         setShowGroupIntro(true);
         setTimeout(() => {
           setShowGroupIntro(false);
@@ -269,7 +267,6 @@ export default function MusicRecommend() {
     setAnswers({});
     setSelected(null);
     setTypeResult(null);
-    setPrevGroup(null);
     setShowGroupIntro(false);
     setRetryMode(false);
     setSongPool([]);

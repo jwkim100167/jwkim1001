@@ -24,20 +24,6 @@ export const getOpenRestaurantIds = async () => {
   return new Set(data.map(r => r.r_id ?? r.id));
 };
 
-// 레스토랑 상세 데이터 조회
-export const getRestaurantData = async () => {
-  const { data, error } = await supabase
-    .from('restaurantDataTable')
-    .select('*');
-
-  if (error) {
-    console.error('Error fetching restaurant data:', error);
-    throw error;
-  }
-
-  return data || [];
-};
-
 // 특정 r_id의 레스토랑 상세 정보 조회
 export const getRestaurantById = async (rId) => {
   console.log('🔎 레스토랑 ID로 조회 시도:', rId);

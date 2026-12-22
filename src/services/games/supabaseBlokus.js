@@ -412,7 +412,6 @@ function calcScores(state) {
     const remaining = state.remaining[color];
     let penalty = 0;
     let usedAll = true;
-    let lastWasMono = false;
     for (let i = 0; i < remaining.length; i++) {
       if (remaining[i]) {
         // piece still unused

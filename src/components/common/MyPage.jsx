@@ -3,7 +3,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useEffect, useState } from 'react';
 import { getSavedGames, getLottoNumberByRoundFromSupabase, getLatestLottoNumberFromSupabase } from '../../services/lotto/supabaseLotto';
 import { supabase } from '../../supabaseClient';
-import { restaurantDataTable, restaurantCategoryTable } from '../../data/lifestyle/restaurantData';
 import './MyPage.css';
 
 // 요약 회차 아이템 컴포넌트
@@ -190,30 +189,6 @@ export default function MyPage() {
       console.error('당첨번호 로드 실패:', error);
       setWinningNumbers(null);
     }
-  };
-
-  // 당첨 등수 계산 (보너스 번호 제외한 6개 번호만 비교)
-  const calculateRank = (gameNumbers, winningData) => {
-    if (!winningData) return null;
-
-    const winningNums = [
-      winningData.num1,
-      winningData.num2,
-      winningData.num3,
-      winningData.num4,
-      winningData.num5,
-      winningData.num6,
-    ];
-
-    const matchCount = gameNumbers.filter(num => winningNums.includes(num)).length;
-    const hasBonus = gameNumbers.includes(winningData.bonus);
-
-    if (matchCount === 6) return 1;
-    if (matchCount === 5 && hasBonus) return 2;
-    if (matchCount === 5) return 3;
-    if (matchCount === 4) return 4;
-    if (matchCount === 3) return 5;
-    return '낙첨';
   };
 
   const loadSavedGames = async () => {

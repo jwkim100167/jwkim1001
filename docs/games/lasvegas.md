@@ -6,7 +6,7 @@
 
 - 플레이어: 2~5인, 4라운드, 카지노 6개(1~6번), 1인당 주사위 8개
 - 모드
-  - **한 기기 모드**: `/mini-arcade/lasvegas`. 로그인 불필요, `localStorage['lasvegas-local']`에 저장 (지폐 더미 순서와 굴린 결과까지 복원)
+  - **한 기기 모드**: `/mini-arcade/lasvegas` (로비의 '🎰 폰 하나로 라스베가스 하기' 버튼으로 진입). 로그인 불필요, `localStorage['lasvegas-local']`에 저장 (지폐 더미 순서와 굴린 결과까지 복원)
   - **온라인 모드**: 기존 방 기반(Supabase Realtime). 같은 룰 로직을 사용하며 UI 개편은 2차 범위
 - 이름은 '라스베가스'를 유지하되 원작 이미지와 실제 카지노 상호는 쓰지 않는다
 
@@ -109,9 +109,9 @@ phase: `playing` → `round_end`(정산 완료) → (온라인만) `round_result
 ## 아키텍처 결정
 
 - **기존 테이블 재사용**: `typing_rooms` / `typing_players` 테이블을 그대로 활용한다. 신규 테이블 없음.
-- **라우트**: 별도 라우트 없음. `/mini-arcade`(BrainHub) 내부에서 `selected_game === 'lasvegas'` 분기로 처리한다.
+- **라우트**: 별도 라우트 없음. `/mini-arcade`(ArcadeHub) 내부에서 `selected_game === 'lasvegas'` 분기로 처리한다.
 - **서비스 확장**: `src/services/games/supabaseTyping.js`에 라스베가스 전용 함수를 추가한다. 기존 `startUnifiedGame`에 `'lasvegas'` 분기를 추가하는 방식으로 초기화 로직을 통합한다.
-- **BrainHub 렌더링**: `BrainHub.jsx`에서 `isActive` 조건 및 `selected_game === 'lasvegas'` 분기를 추가하여 `LasVegasPlay` 컴포넌트를 렌더링한다.
+- **ArcadeHub 렌더링**: `ArcadeHub.jsx`에서 `isActive` 조건 및 `selected_game === 'lasvegas'` 분기를 추가하여 `LasVegasPlay` 컴포넌트를 렌더링한다.
 
 ---
 
@@ -151,9 +151,9 @@ tests/
 
 ---
 
-## BrainHub 항목
+## ArcadeHub 항목
 
-`src/components/lifestyle/BrainHub.jsx`의 서비스 목록에 아래 항목을 추가한다.
+`src/components/games/arcade/ArcadeHub.jsx`의 서비스 목록에 아래 항목을 추가한다.
 
 ```js
 { id: 'lasvegas', icon: '🎰', title: '라스베가스', desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' }
@@ -163,13 +163,13 @@ tests/
 
 ## 라우트
 
-별도 라우트 없음. `/mini-arcade` 경로 내에서 `BrainHub.jsx`가 `selected_game === 'lasvegas'` 조건으로 `LasVegasPlay` 컴포넌트를 렌더링한다. `src/App.jsx`에 추가 라우트를 등록할 필요 없다.
+별도 라우트 없음. `/mini-arcade` 경로 내에서 `ArcadeHub.jsx`가 `selected_game === 'lasvegas'` 조건으로 `LasVegasPlay` 컴포넌트를 렌더링한다. `src/App.jsx`에 추가 라우트를 등록할 필요 없다.
 
 ---
 
-## BrainHub 수정 필수 사항
+## ArcadeHub 수정 필수 사항
 
-`BrainHub.jsx`의 `isActive` 조건에 라스베가스 관련 phase를 추가해야 한다. 현재 `playing` 외의 phase에서 게임 화면이 렌더링되지 않는 문제가 발생할 수 있다.
+`ArcadeHub.jsx`의 `isActive` 조건에 라스베가스 관련 phase를 추가해야 한다. 현재 `playing` 외의 phase에서 게임 화면이 렌더링되지 않는 문제가 발생할 수 있다.
 
 ```js
 // 수정 전 (예시)
@@ -185,7 +185,7 @@ const isActive = ['playing', 'round_end', 'round_result_shown', 'finished'].incl
 
 ## 주의 사항
 
-1. **BrainHub isActive 조건 수정 필수** — `round_end`, `round_result_shown`, `finished`를 조건에 포함하지 않으면 게임 정산 및 종료 화면 렌더링 불가.
+1. **ArcadeHub isActive 조건 수정 필수** — `round_end`, `round_result_shown`, `finished`를 조건에 포함하지 않으면 게임 정산 및 종료 화면 렌더링 불가.
 2. `lasVegasPlaceDice`에서 `current_roll.results`에 없는 `diceValue`를 선택할 경우 `{ error: '유효하지 않은 선택' }`을 반환하고 state를 변경하지 않는다.
 3. 정산 후 남은 지폐(아무도 못 가져간 지폐, 중립이 딴 지폐)는 더미 맨 아래로 간다.
 4. 턴 진행과 라운드 종료 판정은 `placeDice` 안에서 처리된다. 서비스나 화면에서 따로 호출하지 않는다.

@@ -4,7 +4,7 @@
 
 - 플레이어: 1~6인. 미니게임천국 방 인원이 그대로 참여하고, 1명이면 혼자 연습한다.
 - 목표: 주사위 5개를 최대 3번 굴려 12칸의 점수판을 채운다. 총점이 가장 높은 사람이 이긴다.
-- 방식: 미니게임천국(BrainHub) 방 안에서 바로 시작한다. 상태는 `typing_rooms.game_state`에 저장하고 Supabase Realtime으로 동기화한다(라스베가스와 같은 구조). 별도 테이블은 없다.
+- 방식: 미니게임천국(ArcadeHub) 방 안에서 바로 시작한다. 상태는 `typing_rooms.game_state`에 저장하고 Supabase Realtime으로 동기화한다(라스베가스와 같은 구조). 별도 테이블은 없다.
 - 기록 저장: 하지 않는다(결과 화면만).
 - 명칭은 "요트다이스"를 쓴다. 다른 상용 게임의 명칭, 이미지, 사운드는 쓰지 않는다. 주사위는 CSS로 직접 그린다.
 
@@ -92,10 +92,10 @@
 - `src/components/games/yacht/YachtPlay.jsx` + `YachtPlay.css`
 - `src/components/games/yacht/RulesModal.jsx`
 - `src/services/games/supabaseTyping.js` (액션 추가)
-- `src/components/games/brain/BrainHub.jsx` (목록 항목, 렌더 분기, 새로고침 복원)
+- `src/components/games/arcade/ArcadeHub.jsx` (목록 항목, 렌더 분기, 새로고침 복원)
 - 테이블 SQL 없음 (`typing_rooms` 재사용)
 
-## BrainHub 항목
+## ArcadeHub 항목
 ```js
 { id: 'yacht', icon: '🎲', title: '요트다이스', desc: '주사위 5개로 족보를 완성하라!', active: true, color: '#0ea5e9' }
 ```

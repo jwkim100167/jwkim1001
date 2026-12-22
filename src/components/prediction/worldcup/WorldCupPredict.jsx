@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getPredictions } from '../services/supabaseWorldCup';
-import { WC_TEAMS } from '../data/worldCupTeamData';
+import { getPredictions } from '../../../services/prediction/supabaseWorldCup';
+import { WC_TEAMS } from '../../../data/prediction/worldCupTeamData';
 import './WorldCupPredict.css';
 
 const RANK_LABELS = ['🥇 1위', '🥈 2위', '🥉 3위'];

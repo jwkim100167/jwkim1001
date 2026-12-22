@@ -1,18 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
-import { getAllLottoNumbers, getLatestLottoNumbers, saveLottoDataToStorage, loadLottoDataFromStorage, getLottoNumberByRound, clearLottoDataFromStorage, downloadAllLottoData } from '../../utils/common/lottoAPI';
-import { 
-  initDatabase, 
-  saveLottoResults, 
-  getLottoResults, 
-  getLottoResultByRound,
-  saveGeneratedGame,
-  getGeneratedGames,
-  getDatabaseStats,
-  isDatabaseInitialized
-} from '../../services/core/database';
-import { getAllLottoDataFromSupabase, getLottoNumberByRoundFromSupabase, getLatestLottoNumberFromSupabase, saveGeneratedGames, getSavedGames } from '../../services/lotto/supabaseLotto';
+import { getLatestLottoNumbers, saveLottoDataToStorage, loadLottoDataFromStorage, getLottoNumberByRound, clearLottoDataFromStorage, downloadAllLottoData } from '../../utils/lotto/lottoAPI';
+import { getAllLottoDataFromSupabase, saveGeneratedGames, getSavedGames } from '../../services/lotto/supabaseLotto';
 import './Lotto.css';
 
 const Lotto = () => {
@@ -31,17 +21,13 @@ const Lotto = () => {
   const [winningNumbers, setWinningNumbers] = useState(null);
   const [excludeNumbers, setExcludeNumbers] = useState([]);
   const [excludeNumbersWithType, setExcludeNumbersWithType] = useState([]); // {number, types: []} 형태
-  const [autoExcludeEnabled, setAutoExcludeEnabled] = useState(false);
+  const [autoExcludeEnabled] = useState(false);
   const [mustIncludeNumbers, setMustIncludeNumbers] = useState([]);
-  const [mustIncludeCount, setMustIncludeCount] = useState(5);
   const [numberGameCounts, setNumberGameCounts] = useState({}); // 각 번호별 게임 수
   const [showAllResults, setShowAllResults] = useState(false);
   const [allLottoResults, setAllLottoResults] = useState([]);
   const [preventExactDuplicates, setPreventExactDuplicates] = useState(true); // 완전 겹침 제외 (기본값 true)
   const [preventPartialDuplicates, setPreventPartialDuplicates] = useState(false); // 부분(5개) 겹침 제외
-  const [databaseInitialized, setDatabaseInitialized] = useState(false); // 데이터베이스 초기화 상태
-  const [databaseStats, setDatabaseStats] = useState(null); // 데이터베이스 통계
-  const [excludeLastDigitTens, setExcludeLastDigitTens] = useState(false); // 저번주 1의 자리 수 10번대 제외
   const [excludeLastDigitRanges, setExcludeLastDigitRanges] = useState(false); // 저번주 1의 자리 수 대역 전체 제외
   const [excludeTensDigitRanges, setExcludeTensDigitRanges] = useState(false); // 저번주 10의 자리 수 대역 전체 제외
   const [preventConsecutiveFour, setPreventConsecutiveFour] = useState(false); // 연속된 번호 4개 제외
@@ -84,7 +70,7 @@ const Lotto = () => {
       console.log('🔑 현재 로그인한 사용자 전체 정보:', user);
       // Supabase 세션에서 auth.uid() 값 확인
       import('../../supabaseClient').then(({ supabase }) => {
-        supabase.auth.getUser().then(({ data, error }) => {
+        supabase.auth.getUser().then(({ data }) => {
           if (data?.user) {
             console.log('🔐 Supabase Auth UUID (auth.uid()):', data.user.id);
             console.log('📋 이 UUID를 복사해서 userTable의 uuid 컬럼에 넣으세요!');
@@ -314,8 +300,8 @@ const Lotto = () => {
         // 첫 번째 회차: 가장 많이 나온 숫자들 찾기
         const maxCount = Math.max(...Object.values(finalDigitCount));
         currentTiedDigits = Object.entries(finalDigitCount)
-          .filter(([digit, count]) => count === maxCount)
-          .map(([digit, count]) => parseInt(digit));
+          .filter(([, count]) => count === maxCount)
+          .map(([digit]) => parseInt(digit));
 
         console.log(`📊 ${roundData.round}회차 후 최고빈도:`, {
           maxCount,
@@ -401,26 +387,6 @@ const Lotto = () => {
     };
   };
 
-  // 가장 많이 나온 1의 자리 수의 10, 20, 30, 40번대 번호들 생성
-  const getExcludeNumbersByLastDigit = () => {
-    const analysis = analyzeLastDigits();
-    if (!analysis || analysis.mostFrequentDigit === null) return [];
-
-    const digit = analysis.mostFrequentDigit;
-    const excludeNumbers = [];
-
-    // 10, 20, 30, 40번대에서 해당 1의 자리 수를 가진 번호들
-    for (let tens = 10; tens <= 40; tens += 10) {
-      const number = tens + digit;
-      if (number >= 1 && number <= 45) {
-        excludeNumbers.push(number);
-      }
-    }
-
-    console.log(`🚫 1의 자리 ${digit} 기반 제외 번호:`, excludeNumbers);
-    return excludeNumbers;
-  };
-
   // 가장 많이 나온 1의 자리 수가 포함된 모든 번호 제외
   const getExcludeRangesByLastDigit = () => {
     const analysis = analyzeLastDigits();
@@ -489,8 +455,8 @@ const Lotto = () => {
         // 가장 많이 나온 10의 자리 숫자들 찾기
         const maxCount = Math.max(...Object.values(finalTensDigitCount));
         currentTiedTensDigits = Object.entries(finalTensDigitCount)
-          .filter(([digit, count]) => count === maxCount)
-          .map(([digit, count]) => parseInt(digit));
+          .filter(([, count]) => count === maxCount)
+          .map(([digit]) => parseInt(digit));
 
         console.log(`🔍 ${roundData.round}회차 10의 자리 분석:`, {
           numbers,
@@ -667,17 +633,11 @@ const Lotto = () => {
     setDownloadProgress(0);
     
     try {
-      const newData = await getLatestLottoNumbers((progress, current, status) => {
+      const newData = await getLatestLottoNumbers((progress) => {
         setDownloadProgress(progress);
       });
       
-      // 데이터베이스가 초기화되었다면 DB에서 데이터 로드, 아니면 localStorage 사용
-      let updatedData;
-      if (databaseInitialized && isDatabaseInitialized()) {
-        updatedData = await getLottoResults();
-      } else {
-        updatedData = loadLottoDataFromStorage();
-      }
+      const updatedData = loadLottoDataFromStorage();
       
       // 성공적으로 데이터를 확인했으면 lastUpdated 시간 갱신
       if (updatedData) {
@@ -686,12 +646,7 @@ const Lotto = () => {
           lastUpdated: new Date().toISOString()
         };
         
-        // 데이터베이스가 초기화되었다면 DB에 저장, 아니면 localStorage 사용
-        if (databaseInitialized && isDatabaseInitialized()) {
-          await saveLottoResults(updatedDataWithNewTimestamp);
-        } else {
-          saveLottoDataToStorage(updatedDataWithNewTimestamp.data);
-        }
+        saveLottoDataToStorage(updatedDataWithNewTimestamp.data);
         
         setLottoData(updatedDataWithNewTimestamp);
       }
@@ -707,12 +662,7 @@ const Lotto = () => {
       console.error('최신 데이터 다운로드 에러:', error);
       
       // 기존 데이터만 다시 로드 (lastUpdated 시간은 유지)
-      let existingData;
-      if (databaseInitialized && isDatabaseInitialized()) {
-        existingData = await getLottoResults();
-      } else {
-        existingData = loadLottoDataFromStorage();
-      }
+      const existingData = loadLottoDataFromStorage();
       
       if (existingData) {
         setLottoData(existingData);
@@ -721,7 +671,7 @@ const Lotto = () => {
       setIsLoading(false);
       setDownloadProgress(0);
     }
-  }, [databaseInitialized]); // databaseInitialized 의존성 추가
+  }, []);
 
   // 저장된 데이터에서 회차 조회 함수
   const searchLottoByRound = useCallback(async (round) => {
@@ -735,11 +685,7 @@ const Lotto = () => {
       
       let foundData = null;
       
-      // 데이터베이스가 초기화되어 있으면 DB에서 직접 조회
-      if (databaseInitialized && isDatabaseInitialized()) {
-        foundData = await getLottoResultByRound(parseInt(round));
-        console.log(`🗄️ 데이터베이스에서 ${round}회차 조회:`, foundData);
-      } else if (lottoData && lottoData.data) {
+      if (lottoData && lottoData.data) {
         // localStorage 데이터에서 조회
         foundData = lottoData.data.find(item => item.round === parseInt(round));
         console.log(`💾 localStorage에서 ${round}회차 조회:`, foundData);
@@ -783,104 +729,7 @@ const Lotto = () => {
       console.error(`❌ ${round}회차 조회 에러:`, error);
       return null;
     }
-  }, [lottoData, databaseInitialized]);
-
-  // 누락된 특정 회차들만 다운로드
-  const downloadMissingRounds = useCallback(async (missingRounds, onProgress = null) => {
-    if (!missingRounds || missingRounds.length === 0) {
-      console.log('누락된 회차가 없습니다.');
-      return [];
-    }
-
-    const newNumbers = [];
-    
-    try {
-      console.log(`🎯 누락된 ${missingRounds.length}개 회차 다운로드 시작:`, missingRounds.slice(0, 10).join(', '), missingRounds.length > 10 ? '...' : '');
-      
-      let completed = 0;
-      
-      for (const round of missingRounds) {
-        try {
-          if (onProgress) {
-            const progress = Math.round((completed / missingRounds.length) * 100);
-            onProgress(progress, round, `${round}회차 다운로드 중... (${completed + 1}/${missingRounds.length})`);
-          }
-          
-          const result = await getLottoNumberByRound(round);
-          
-          if (result) {
-            newNumbers.push(result);
-            console.log(`✅ ${round}회차 다운로드 성공`);
-          } else {
-            console.log(`❌ ${round}회차 데이터 없음`);
-          }
-          
-          completed++;
-          
-          // API 부하 방지를 위한 딜레이
-          await new Promise(resolve => setTimeout(resolve, 300));
-          
-        } catch (error) {
-          console.error(`❌ ${round}회차 다운로드 에러:`, error);
-          await new Promise(resolve => setTimeout(resolve, 500));
-        }
-      }
-      
-      console.log(`📊 누락 회차 다운로드 완료: ${newNumbers.length}/${missingRounds.length}개 성공`);
-      
-      // 기존 데이터와 병합하여 저장
-      if (newNumbers.length > 0) {
-        const existingData = loadLottoDataFromStorage();
-        let allData = [];
-        
-        if (existingData && existingData.data) {
-          allData = [...existingData.data];
-        }
-        
-        // 새로운 데이터를 8컬럼 형태로 변환하여 추가
-        const newFormatData = newNumbers.map(item => ({
-          round: item.round,
-          num1: item.numbers[0],
-          num2: item.numbers[1],
-          num3: item.numbers[2],
-          num4: item.numbers[3],
-          num5: item.numbers[4],
-          num6: item.numbers[5],
-          bonus: item.bonusNumber,
-          date: item.date,
-          firstWinAmount: item.firstWinAmount,
-          firstWinnerCount: item.firstWinnerCount
-        }));
-        
-        // 기존 데이터와 합치고 중복 제거
-        const combinedData = [...allData, ...newFormatData];
-        const uniqueData = combinedData.filter((item, index, array) => 
-          array.findIndex(t => t.round === item.round) === index
-        );
-        
-        // 회차순으로 정렬
-        uniqueData.sort((a, b) => a.round - b.round);
-        
-        const dataToSave = {
-          lastUpdated: new Date().toISOString(),
-          totalRounds: uniqueData.length,
-          format: 'new_8_column',
-          data: uniqueData
-        };
-        
-        localStorage.setItem('lotto_winning_numbers', JSON.stringify(dataToSave));
-        setLottoData(dataToSave);
-        
-        console.log(`💾 총 ${uniqueData.length}개 회차 데이터 저장 완료 (기존 데이터 + 새로운 ${newNumbers.length}개 회차)`);
-      }
-      
-      return newNumbers;
-      
-    } catch (error) {
-      console.error('누락 회차 다운로드 에러:', error);
-      return newNumbers;
-    }
-  }, []);
+  }, [lottoData]);
 
   // 기존 데이터 완전 삭제 후 1회부터 전체 다운로드
   const downloadCompleteData = useCallback(async () => {
@@ -912,21 +761,16 @@ const Lotto = () => {
       
       // 2. 1회차부터 전체 데이터 다운로드
       console.log('1회차부터 전체 데이터 다운로드 시작...');
-      const newData = await downloadAllLottoData((progress, current, status) => {
+      await downloadAllLottoData((progress) => {
         setDownloadProgress(progress);
       });
       
       // 3. 업데이트된 데이터 로드
-      let updatedData;
-      if (databaseInitialized && isDatabaseInitialized()) {
-        updatedData = await getLottoResults();
-      } else {
-        updatedData = loadLottoDataFromStorage();
-      }
+      const updatedData = loadLottoDataFromStorage();
       
       if (updatedData) {
         setLottoData(updatedData);
-        alert(`✅ 전체 데이터 다운로드 완료!\n\n📊 총 ${updatedData.totalRounds || updatedData.data?.length}개 회차 데이터가 ${databaseInitialized ? 'SQLite 데이터베이스' : '새로운 8컬럼 형태'}로 저장되었습니다.\n🔢 컬럼 구조: 회차 + 당첨번호 6개 + 보너스번호 1개`);
+        alert(`✅ 전체 데이터 다운로드 완료!\n\n📊 총 ${updatedData.totalRounds || updatedData.data?.length}개 회차 데이터가 새로운 8컬럼 형태로 저장되었습니다.\n🔢 컬럼 구조: 회차 + 당첨번호 6개 + 보너스번호 1개`);
       } else {
         alert('⚠️ 데이터는 다운로드되었지만 로드에 실패했습니다. 페이지를 새로고침해주세요.');
       }
@@ -938,7 +782,7 @@ const Lotto = () => {
       setIsLoading(false);
       setDownloadProgress(0);
     }
-  }, [databaseInitialized]);
+  }, []);
 
   // downloadLatestLottoData 함수를 ref에 할당
   useEffect(() => {
@@ -1023,35 +867,12 @@ const Lotto = () => {
     
     // 최고 빈도수와 같은 번호들만 반환
     const result = sortedFrequency
-      .filter(([num, freq]) => freq === maxFrequency)
+      .filter(([, freq]) => freq === maxFrequency)
       .map(([num]) => parseInt(num))
       .sort((a, b) => a - b);
     
     console.log('✅ 최종 반환값:', result);
     return result;
-  };
-
-  const getConsecutiveNumbers = () => {
-    // 연속된 번호들 (1-2, 2-3, 3-4, ... , 44-45)
-    const consecutive = [];
-    for (let i = 1; i <= 44; i++) {
-      consecutive.push(i, i + 1);
-    }
-    return [...new Set(consecutive)].sort((a, b) => a - b);
-  };
-
-  const getMultipleNumbers = (base) => {
-    // 특정 수의 배수들
-    const multiples = [];
-    for (let i = base; i <= 45; i += base) {
-      multiples.push(i);
-    }
-    return multiples;
-  };
-
-  const getAnniversaryNumbers = () => {
-    // 기념일 번호들 (생일 10,1 + 숑숑생일 9,24 + 결혼기념일 7,11 + 6)
-    return [1, 6, 7, 9, 10, 11, 24];
   };
 
   const getAllTimeMostDrawnNumbers = () => {
@@ -1084,7 +905,7 @@ const Lotto = () => {
     
     // 최고 빈도수와 같은 번호들만 반환
     return sortedFrequency
-      .filter(([num, freq]) => freq === maxFrequency)
+      .filter(([, freq]) => freq === maxFrequency)
       .map(([num]) => parseInt(num))
       .sort((a, b) => a - b);
   };
@@ -1123,115 +944,9 @@ const Lotto = () => {
     
     // 최저 빈도수와 같은 번호들만 반환
     return sortedFrequency
-      .filter(([num, freq]) => freq === minFrequency)
+      .filter(([, freq]) => freq === minFrequency)
       .map(([num]) => parseInt(num))
       .sort((a, b) => a - b);
-  };
-
-  const getEdgeNumbers = () => {
-    // 가장자리 번호들 (1-5, 41-45)
-    return [1, 2, 3, 4, 5, 41, 42, 43, 44, 45];
-  };
-
-  // 통계 데이터 계산 함수들
-  const calculateStatistics = () => {
-    if (!lottoData || !lottoData.data || lottoData.data.length === 0) {
-      return null;
-    }
-
-    // 전체 번호별 빈도수 계산
-    const frequency = {};
-    for (let i = 1; i <= 45; i++) {
-      frequency[i] = 0;
-    }
-
-    lottoData.data.forEach(item => {
-      let numbers = [];
-      if (item.numbers) {
-        numbers = [...item.numbers, item.bonusNumber];
-      } else {
-        numbers = [item.num1, item.num2, item.num3, item.num4, item.num5, item.num6, item.bonus];
-      }
-
-      numbers.filter(num => num >= 1 && num <= 45).forEach(num => {
-        frequency[num]++;
-      });
-    });
-
-    // 빈도수 정렬
-    const sortedByFrequency = Object.entries(frequency)
-      .map(([num, count]) => ({ number: parseInt(num), count }))
-      .sort((a, b) => b.count - a.count);
-
-    // 홀수/짝수 통계
-    const oddCount = lottoData.data.reduce((sum, item) => {
-      let numbers = [];
-      if (item.numbers) {
-        numbers = item.numbers;
-      } else {
-        numbers = [item.num1, item.num2, item.num3, item.num4, item.num5, item.num6];
-      }
-      return sum + numbers.filter(num => num % 2 === 1).length;
-    }, 0);
-
-    const evenCount = lottoData.data.length * 6 - oddCount;
-
-    // 연속 번호 통계
-    let consecutiveCount = 0;
-    lottoData.data.forEach(item => {
-      let numbers = [];
-      if (item.numbers) {
-        numbers = [...item.numbers].sort((a, b) => a - b);
-      } else {
-        numbers = [item.num1, item.num2, item.num3, item.num4, item.num5, item.num6].sort((a, b) => a - b);
-      }
-
-      for (let i = 0; i < numbers.length - 1; i++) {
-        if (numbers[i + 1] === numbers[i] + 1) {
-          consecutiveCount++;
-        }
-      }
-    });
-
-    // 구간별 통계 (1-10, 11-20, 21-30, 31-40, 41-45)
-    const rangeStats = {
-      '1-10': 0,
-      '11-20': 0,
-      '21-30': 0,
-      '31-40': 0,
-      '41-45': 0
-    };
-
-    lottoData.data.forEach(item => {
-      let numbers = [];
-      if (item.numbers) {
-        numbers = item.numbers;
-      } else {
-        numbers = [item.num1, item.num2, item.num3, item.num4, item.num5, item.num6];
-      }
-
-      numbers.forEach(num => {
-        if (num >= 1 && num <= 10) rangeStats['1-10']++;
-        else if (num >= 11 && num <= 20) rangeStats['11-20']++;
-        else if (num >= 21 && num <= 30) rangeStats['21-30']++;
-        else if (num >= 31 && num <= 40) rangeStats['31-40']++;
-        else if (num >= 41 && num <= 45) rangeStats['41-45']++;
-      });
-    });
-
-    return {
-      totalRounds: lottoData.data.length,
-      frequency: sortedByFrequency,
-      mostFrequent: sortedByFrequency.slice(0, 10),
-      leastFrequent: sortedByFrequency.slice(-10).reverse(),
-      oddCount,
-      evenCount,
-      oddRatio: (oddCount / (oddCount + evenCount) * 100).toFixed(1),
-      evenRatio: (evenCount / (oddCount + evenCount) * 100).toFixed(1),
-      consecutiveCount,
-      consecutiveRatio: (consecutiveCount / (lottoData.data.length * 5) * 100).toFixed(1),
-      rangeStats
-    };
   };
 
 
@@ -1667,14 +1382,6 @@ const Lotto = () => {
     setNumberGameCounts({});
   };
 
-  // 특정 번호의 게임 수 변경
-  const updateNumberGameCount = (number, count) => {
-    setNumberGameCounts(prev => ({
-      ...prev,
-      [number]: Math.max(0, Math.min(5, count))
-    }));
-  };
-
   // 제외 번호의 타입에 따른 CSS 클래스와 스타일 반환
   const getExcludeNumberClass = (number) => {
     const item = excludeNumbersWithType.find(item => item.number === number);
@@ -1862,14 +1569,6 @@ const Lotto = () => {
       }
       return numbers.filter(num => num >= 1 && num <= 45).sort((a, b) => a - b);
     });
-  };
-
-  // 두 번호 조합이 완전히 같은지 확인
-  const isIdenticalCombination = (numbers1, numbers2) => {
-    if (numbers1.length !== numbers2.length) return false;
-    const sorted1 = [...numbers1].sort((a, b) => a - b);
-    const sorted2 = [...numbers2].sort((a, b) => a - b);
-    return sorted1.every((num, index) => num === sorted2[index]);
   };
 
   // 두 번호 조합의 겹치는 개수 확인
@@ -2569,102 +2268,6 @@ const Lotto = () => {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  // 5개 이상 겹치는 조합 분석 함수
-  const analyzeOverlapCombinations = () => {
-    if (!lottoData || !lottoData.data || lottoData.data.length === 0) {
-      alert('저장된 로또 데이터가 없습니다.');
-      return;
-    }
-    
-    console.log(`📊 겹침 분석 시작: 총 ${lottoData.data.length}개 회차`);
-    
-    // 모든 회차의 당첨번호 6개씩 추출
-    const allCombinations = lottoData.data.map(item => {
-      let numbers = [];
-      if (item.numbers) {
-        numbers = [...item.numbers];
-      } else {
-        numbers = [item.num1, item.num2, item.num3, item.num4, item.num5, item.num6];
-      }
-      return {
-        round: item.round,
-        numbers: numbers.filter(num => num >= 1 && num <= 45).sort((a, b) => a - b)
-      };
-    }).filter(item => item.numbers.length === 6);
-    
-    console.log(`✅ 유효한 조합: ${allCombinations.length}개`);
-    
-    // 5개 이상 겹치는 경우 찾기
-    const overlaps = [];
-    
-    for (let i = 0; i < allCombinations.length; i++) {
-      for (let j = i + 1; j < allCombinations.length; j++) {
-        const combo1 = allCombinations[i];
-        const combo2 = allCombinations[j];
-        
-        // 겹치는 번호 개수 세기
-        const intersection = combo1.numbers.filter(num => combo2.numbers.includes(num));
-        
-        if (intersection.length >= 5) {
-          overlaps.push({
-            round1: combo1.round,
-            round2: combo2.round,
-            numbers1: combo1.numbers,
-            numbers2: combo2.numbers,
-            overlap: intersection,
-            overlapCount: intersection.length
-          });
-        }
-      }
-    }
-    
-    console.log(`🔍 분석 완료: ${overlaps.length}개의 5개 이상 겹치는 경우 발견`);
-    
-    if (overlaps.length > 0) {
-      console.log('\n📋 겹치는 경우들:');
-      overlaps.forEach((overlap, index) => {
-        console.log(`\n${index + 1}. ${overlap.round1}회차 vs ${overlap.round2}회차`);
-        console.log(`   ${overlap.round1}회차: [${overlap.numbers1.join(', ')}]`);
-        console.log(`   ${overlap.round2}회차: [${overlap.numbers2.join(', ')}]`);
-        console.log(`   겹치는 번호 (${overlap.overlapCount}개): [${overlap.overlap.join(', ')}]`);
-        
-        if (overlap.overlapCount === 6) {
-          console.log('   ⚠️ 완전히 동일한 조합!');
-        } else if (overlap.overlapCount === 5) {
-          const diff1 = overlap.numbers1.filter(num => !overlap.overlap.includes(num));
-          const diff2 = overlap.numbers2.filter(num => !overlap.overlap.includes(num));
-          console.log(`   다른 번호: ${overlap.round1}회차(${diff1.join(', ')}) vs ${overlap.round2}회차(${diff2.join(', ')})`);
-        }
-      });
-    } else {
-      console.log('✅ 5개 이상 겹치는 경우가 없습니다.');
-    }
-    
-    // 통계 정보
-    const exactMatches = overlaps.filter(o => o.overlapCount === 6).length;
-    const fiveMatches = overlaps.filter(o => o.overlapCount === 5).length;
-    
-    console.log('\n🔍 분석:');
-    console.log(`   완전히 동일한 조합 (6개 일치): ${exactMatches}건`);
-    console.log(`   5개 일치: ${fiveMatches}건`);
-    console.log(`   총 겹치는 경우: ${overlaps.length}건`);
-    
-    // 사용자에게 결과 알림
-    const message = `
-분석 완료!
-
-📊 총 ${allCombinations.length}개 회차 분석
-🔍 5개 이상 겹치는 경우: ${overlaps.length}건
-
-   완전히 동일한 조합 (6개 일치): ${exactMatches}건
-   5개 일치: ${fiveMatches}건
-
-자세한 결과는 개발자 콘솔(F12)을 확인하세요.`;
-    
-    alert(message);
-    return overlaps;
   };
 
   return (
@@ -3565,8 +3168,6 @@ const Lotto = () => {
                     const latestNumbersSet = new Set(latestNumbers);
                     const excludedSet = new Set(excludeNumbers);
 
-                    const latestInExcluded = [...latestNumbers, latestRound.bonus]
-                                              .filter(num => excludedSet.has(num));
                     const lastWeekOverlap = [...lastWeekNumbers, lastWeekRound.bonus]
                                            .filter(num => excludedSet.has(num));
                     const twoWeeksAgoOverlap = [...twoWeeksAgoNumbers, twoWeeksAgoRound.bonus]

@@ -14,7 +14,7 @@
   - 서비스: `src/services/games/supabaseCobra.js`
   - 로비 컴포넌트: `src/components/games/cobra/CobraGame.jsx`
   - 플레이 컴포넌트: `src/components/games/cobra/CobraGamePlay.jsx`
-  - 허브: `src/components/games/brain/BrainHub.jsx`
+  - 허브: `src/components/games/arcade/ArcadeHub.jsx`
   - 라우트: `src/App.jsx`
 - 테이블명 규칙: `{game}_rooms`, `{game}_players`
 - 채널명 규칙: `{game}_room_{roomId}`
@@ -82,7 +82,7 @@
 3. `src/components/games/{game}/{GameName}Board.jsx` — 보드 순수 컴포넌트 (필요 시)
 4. `src/components/games/{game}/{GameName}Game.css` — 스타일
 5. `src/App.jsx` — 라우트 추가
-6. `src/components/games/brain/BrainHub.jsx` — GAMES 배열에 항목 추가 (docs의 BrainHub 항목 참조)
+6. `src/components/games/arcade/ArcadeHub.jsx` — GAMES 배열에 항목 추가 (docs의 ArcadeHub 항목 참조)
 
 기존 파일들을 반드시 먼저 읽고 패턴을 확인한 후 수정한다.
 

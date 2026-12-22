@@ -71,7 +71,7 @@ function clampAnchor(anchor, cells) {
   ];
 }
 
-function isValidPlacement(board, cells, color, isFirstMove, cornerCell, remaining) {
+function isValidPlacement(board, cells, color, isFirstMove, cornerCell) {
   for (const [r, c] of cells) {
     if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
     if (board[r][c] !== null) return false;

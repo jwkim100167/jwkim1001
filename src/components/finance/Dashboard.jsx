@@ -3,19 +3,14 @@ import { Link } from 'react-router-dom';
 import ExchangeRate from './ExchangeRate';
 import FearGreedIndex from './FearGreedIndex';
 import VixIndex from './VixIndex';
-import TrafficLight from './common/TrafficLight';
-import NotificationPopup from './common/NotificationPopup';
-import { checkAllRangeChanges } from '../utils/common/notificationUtils';
+import TrafficLight from '../common/TrafficLight';
+import NotificationPopup from '../common/NotificationPopup';
+import { checkAllRangeChanges } from '../../utils/common/notificationUtils';
 import './Dashboard.css';
 
 const Dashboard = () => {
   const [showNotification, setShowNotification] = useState(false);
   const [notificationChanges, setNotificationChanges] = useState([]);
-  const [values, setValues] = useState({
-    exchangeRate: null,
-    fearGreedIndex: null,
-    vixIndex: null
-  });
   const [lastUpdateTime, setLastUpdateTime] = useState(null);
 
   // 컴포넌트 참조
@@ -38,8 +33,6 @@ const Dashboard = () => {
         fearGreedIndex: fearGreedValue,
         vixIndex: vixValue
       };
-
-      setValues(newValues);
 
       // API 실패 확인
       const failedAPIs = [];
@@ -93,7 +86,6 @@ const Dashboard = () => {
           vixIndex: vixValue
         };
 
-        setValues(newValues);
         setLastUpdateTime(new Date());
         
         console.log('초기 데이터 로드 완료:', newValues);

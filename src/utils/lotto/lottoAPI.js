@@ -1,42 +1,5 @@
 // 로또 당첨번호 API 유틸리티
 
-// DB에서 로또 데이터 가져오기 (로컬 서버 API 사용)
-export const loadLottoDataFromDB = async () => {
-  try {
-    console.log('DB에서 로또 데이터 로드 시도...');
-    
-    // 로컬 서버의 API 엔드포인트 (예시)
-    // 실제 DB API 엔드포인트로 변경 필요
-    const response = await fetch('/api/lotto/all');
-    
-    if (response.ok) {
-      const data = await response.json();
-      console.log(`DB에서 ${data.length}개 회차 데이터 로드 성공`);
-      
-      // 데이터 형식 정규화
-      const normalizedData = data.map(item => ({
-        round: item.round || item.drwNo,
-        date: item.date || item.drwNoDate,
-        numbers: item.numbers || [
-          item.drwtNo1, item.drwtNo2, item.drwtNo3, 
-          item.drwtNo4, item.drwtNo5, item.drwtNo6
-        ],
-        bonusNumber: item.bonusNumber || item.bnusNo,
-        firstWinAmount: item.firstWinAmount || item.firstWinamnt,
-        firstWinnerCount: item.firstWinnerCount || item.firstPrzwnerCo
-      }));
-      
-      return normalizedData;
-    } else {
-      console.error('DB 로드 실패:', response.status);
-      return null;
-    }
-  } catch (error) {
-    console.error('DB에서 로또 데이터 로드 실패:', error);
-    return null;
-  }
-};
-
 // 여러 프록시 서버 옵션
 const PROXY_SERVERS = [
   'https://api.allorigins.win/get?url=',
@@ -116,33 +79,6 @@ export const getLottoNumberByRound = async (round) => {
   } catch (error) {
     console.error(`로또 ${round}회차 API 에러:`, error);
     return null;
-  }
-};
-
-// 최신 회차 번호 가져오기
-export const getLatestLottoRound = async () => {
-  try {
-    // 현재 날짜 기준으로 대략적인 최신 회차 계산
-    // 로또 1회차: 2002년 12월 7일
-    const firstLottoDate = new Date('2002-12-07');
-    const today = new Date();
-    const diffTime = Math.abs(today - firstLottoDate);
-    const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
-    
-    // 최신 회차 추정값에서 역방향으로 찾기
-    const estimatedRound = diffWeeks + 1;
-    
-    for (let round = estimatedRound; round > estimatedRound - 10; round--) {
-      const result = await getLottoNumberByRound(round);
-      if (result) {
-        return round;
-      }
-    }
-    
-    return estimatedRound - 5; // 안전한 값 반환
-  } catch (error) {
-    console.error('최신 회차 조회 에러:', error);
-    return 1100; // 기본값
   }
 };
 
@@ -227,66 +163,6 @@ export const getLatestLottoNumbers = async (onProgress = null) => {
   } catch (error) {
     console.error('최신 로또 번호 수집 에러:', error);
     return newNumbers;
-  }
-};
-
-// 전체 로또 당첨번호 가져오기 (1회차부터 모든 데이터)
-export const getAllLottoNumbers = async (onProgress = null) => {
-  const allNumbers = [];
-  
-  try {
-    console.log('1회차부터 전체 데이터 수집 시작...');
-    
-    const batchSize = 10;
-    let currentRound = 1;
-    let consecutiveFailures = 0;
-    const maxFailures = 10;
-    
-    while (consecutiveFailures < maxFailures) {
-      const batchEnd = currentRound + batchSize - 1;
-      const promises = [];
-      
-      // 배치 단위로 병렬 요청
-      for (let round = currentRound; round <= batchEnd; round++) {
-        promises.push(getLottoNumberByRound(round));
-      }
-      
-      const results = await Promise.all(promises);
-      let successCount = 0;
-      
-      // 성공한 결과만 추가
-      results.forEach((result, index) => {
-        if (result) {
-          allNumbers.push(result);
-          successCount++;
-        }
-      });
-      
-      if (successCount === 0) {
-        consecutiveFailures++;
-      } else {
-        consecutiveFailures = 0;
-      }
-      
-      // 진행률 콜백 호출
-      if (onProgress) {
-        onProgress(allNumbers.length, batchEnd, '수집 중...');
-      }
-      
-      console.log(`${batchEnd}회차까지 확인 완료 (수집된 데이터: ${allNumbers.length}개)`);
-      
-      currentRound = batchEnd + 1;
-      
-      // API 부하 방지를 위한 딜레이
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
-    
-    console.log(`총 ${allNumbers.length}개 회차 데이터 수집 완료`);
-    return allNumbers;
-    
-  } catch (error) {
-    console.error('전체 로또 번호 수집 에러:', error);
-    return allNumbers;
   }
 };
 

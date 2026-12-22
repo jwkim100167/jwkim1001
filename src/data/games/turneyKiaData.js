@@ -885,6 +885,3 @@ export function getRandomPerson(category, usedNames = []) {
   return source[Math.floor(Math.random() * source.length)];
 }
 
-export function getCategoryLabel(category) {
-  return { celebrity: '연예인', athlete: '운동선수', character: '만화캐릭터' }[category] || category;
-}

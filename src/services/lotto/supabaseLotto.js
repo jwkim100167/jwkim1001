@@ -151,49 +151,6 @@ export async function getLatestLottoNumberFromSupabase() {
 }
 
 /**
- * 로또 데이터 통계 가져오기
- * @returns {Promise<Object>} { totalRounds, minRound, maxRound }
- */
-export async function getLottoStatsFromSupabase() {
-  try {
-    const { count, error: countError } = await supabase
-      .from('lottoTable')
-      .select('*', { count: 'exact', head: true })
-
-    if (countError) {
-      console.error('❌ 통계 조회 실패:', countError)
-      return null
-    }
-
-    const { data: minMax, error: minMaxError } = await supabase
-      .from('lottoTable')
-      .select('number')
-      .order('number', { ascending: true })
-      .limit(1)
-
-    const { data: maxData, error: maxError } = await supabase
-      .from('lottoTable')
-      .select('number')
-      .order('number', { ascending: false })
-      .limit(1)
-
-    if (minMaxError || maxError) {
-      console.error('❌ min/max 조회 실패')
-      return { totalRounds: count }
-    }
-
-    return {
-      totalRounds: count,
-      minRound: minMax?.[0]?.number || 1,
-      maxRound: maxData?.[0]?.number || count
-    }
-  } catch (err) {
-    console.error('❌ 통계 조회 중 예외 발생:', err)
-    return null
-  }
-}
-
-/**
  * 생성된 로또 게임을 generateTable에 저장
  * @param {string} userId - 사용자 ID (userTable의 id)
  * @param {number} lottoNumber - 로또 회차 (l_number)
@@ -311,33 +268,3 @@ export async function getSavedGames(userId, lottoNumber = null) {
   }
 }
 
-/**
- * 저장된 게임 삭제
- * @param {string} userId - 사용자 ID
- * @param {number} lottoNumber - 로또 회차
- * @returns {Promise<Object>} { success: boolean, deletedCount: number }
- */
-export async function deleteSavedGames(userId, lottoNumber) {
-  try {
-    console.log('🗑️ 게임 삭제 시작:', { userId, lottoNumber })
-
-    const { data, error } = await supabase
-      .from('generateTable')
-      .delete()
-      .eq('u_id', userId)
-      .eq('l_number', lottoNumber)
-      .select()
-
-    if (error) {
-      console.error('❌ 게임 삭제 실패:', error)
-      return { success: false, deletedCount: 0 }
-    }
-
-    console.log('✅ 게임 삭제 성공:', data.length, '개')
-    return { success: true, deletedCount: data.length }
-
-  } catch (err) {
-    console.error('❌ 게임 삭제 중 예외 발생:', err)
-    return { success: false, deletedCount: 0 }
-  }
-}

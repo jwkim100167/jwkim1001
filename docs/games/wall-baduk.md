@@ -193,9 +193,9 @@ scripts/
 
 ---
 
-## BrainHub 항목
+## ArcadeHub 항목
 
-`src/components/games/brain/BrainHub.jsx`의 서비스 목록에 아래 항목을 추가한다.
+`src/components/games/arcade/ArcadeHub.jsx`의 서비스 목록에 아래 항목을 추가한다.
 
 ```js
 { id: 'wallbaduk', icon: '🧱', title: '벽바둑2', desc: '벽을 세워 영역을 차지하라', color: '#6366f1' }
@@ -209,7 +209,7 @@ scripts/
 /wall-baduk
 ```
 
-`src/App.jsx`에 라우트를 추가하고, BrainHub에서 해당 경로로 링크를 연결한다.
+`src/App.jsx`에 라우트를 추가하고, ArcadeHub에서 해당 경로로 링크를 연결한다.
 
 ---
 

@@ -153,7 +153,7 @@ export default function CobraGame() {
       } catch { /* ignore */ }
     }, 3000);
     return () => clearInterval(timer);
-  }, [view, currentRoom, roomData?.game_state?.phase]); // eslint-disable-line
+  }, [view, currentRoom, roomData?.game_state?.phase]);
 
   const handleCreateRoom = async () => {
     if (!isAuthenticated) { setShowLoginPrompt(true); return; }

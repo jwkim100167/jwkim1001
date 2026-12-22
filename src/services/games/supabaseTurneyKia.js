@@ -299,15 +299,6 @@ export async function revealNextHint(roomId, gameState) {
   }
 }
 
-async function fetchLatestState(roomId) {
-  const { data } = await supabase
-    .from('turneyia_rooms')
-    .select('game_state')
-    .eq('id', roomId)
-    .single();
-  return data?.game_state ?? null;
-}
-
 /**
  * 답변 제출 — DB RPC로 atomic 처리 (동시 제출 race condition 방지)
  * 반환값: 'correct' | 'wrong' | 'already'

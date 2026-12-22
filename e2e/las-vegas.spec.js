@@ -24,9 +24,12 @@ test.describe('라스베가스', () => {
       await page.reload();
     });
 
-    test('로비 카드 클릭 시 한 기기 모드로 이동', async ({ page }) => {
+    test('로비의 한 기기 버튼으로 이동', async ({ page }) => {
       await page.goto('/mini-arcade');
+      // 라스베가스 카드는 다른 게임 카드처럼 눌러도 이동하지 않음
       await page.locator('.tg-direct-card', { hasText: '라스베가스' }).click();
+      await expect(page).toHaveURL(/\/mini-arcade$/);
+      await page.locator('.tg-local-btn').click();
       await expect(page).toHaveURL(/\/mini-arcade\/lasvegas$/);
       await expect(page.locator('.lvl-setup')).toBeVisible();
     });

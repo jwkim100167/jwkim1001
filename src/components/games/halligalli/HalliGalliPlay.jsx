@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FRUIT_EMOJI, FRUIT_LABEL, FRUITS, getFruitCounts, checkBellCondition } from '../../../utils/games/halliGalliGameLogic';
+import { FRUIT_EMOJI, FRUIT_LABEL, FRUITS, getFruitCounts } from '../../../utils/games/halliGalliGameLogic';
 import { halligalliFlipCard, halligalliRingBell, halligalliResolveBell, halligalliDiscardTopCards, halligalliKickPlayer } from '../../../services/games/supabaseTyping';
 import './HalliGalliPlay.css';
 
@@ -53,7 +53,7 @@ export default function HalliGalliPlay({
   const {
     phase, turn_order, turn_index, top_cards, card_counts,
     eliminated, bell_winner, second_bell_winner, bell_window_closes_at,
-    bell_correct, options, winner_id, last_flip_at, turn_started_at,
+    bell_correct, options, last_flip_at, turn_started_at,
     last_bell_winner_id, last_bell_second_winner_id,
   } = gameState;
 
@@ -63,7 +63,6 @@ export default function HalliGalliPlay({
   const isMyTurn = currentTurnId === myId;
   const isBellResolving = phase === 'bell_resolving';
   const fruitCounts = getFruitCounts(top_cards || {});
-  const bellValid = checkBellCondition(top_cards || {});
 
   // 재접속 시 오프라인 스킵 카운트 초기화
   useEffect(() => {

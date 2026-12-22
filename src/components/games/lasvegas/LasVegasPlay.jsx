@@ -17,7 +17,6 @@ export default function LasVegasPlay({
   roomId,
   onResetGame,
   onLeaveToRoom,
-  onLeaveToHome,
   onlinePlayerIds = null,
   actions = {},
 }) {

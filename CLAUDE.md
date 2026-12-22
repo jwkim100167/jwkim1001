@@ -26,7 +26,7 @@ npx playwright test e2e/smoke.spec.js --project=chromium
 npx playwright test -g "첫 화면이 열린다"              # single test by title
 ```
 
-There is no unit test runner.
+Unit tests for pure game logic run with Node's built-in runner: `npm run test:unit` (`tests/**/*.test.js`, no extra dependencies).
 
 `telegram-scheduler/` is a separate TypeScript Node project with its own `package.json`. Run `npm install`, then `npm run dev`, `npm run build`, or `npm run typecheck` inside that directory.
 
@@ -38,7 +38,7 @@ There is no unit test runner.
 - `public/404.html` handles SPA deep links on GitHub Pages.
 
 ### Home hub and service toggles
-[Home.jsx](src/components/common/Home.jsx) renders a hardcoded `SERVICE_LIST`. Each entry is a hub such as `/bonus`, `/gatsaeng`, `/mini-arcade`, or `/taste-lab`, and the hub components (`BonusHub`, `GatsaengHub`, `TasteHub`, `BrainHub`) link out to the individual features. Enabled state, ordering, and parent/child grouping come from the Supabase `serviceConfigTable` via `getServiceConfig()` in [supabaseAdmin.js](src/services/core/supabaseAdmin.js), and the Admin page edits them. A new feature therefore needs all three of these:
+[Home.jsx](src/components/common/Home.jsx) renders a hardcoded `SERVICE_LIST`. Each entry is a hub such as `/bonus`, `/gatsaeng`, `/mini-arcade`, or `/taste-lab`, and the hub components (`BonusHub`, `GatsaengHub`, `TasteHub`, `ArcadeHub`) link out to the individual features. Enabled state, ordering, and parent/child grouping come from the Supabase `serviceConfigTable` via `getServiceConfig()` in [supabaseAdmin.js](src/services/core/supabaseAdmin.js), and the Admin page edits them. A new feature therefore needs all three of these:
 1. a route in App.jsx
 2. a link from a hub or Home
 3. if it should be togglable, a `serviceConfigTable` row
@@ -47,7 +47,9 @@ There is no unit test runner.
 `components/`, `services/`, `data/`, and `utils/` share the same domain subfolders (`games`, `lifestyle`, `lotto`, `prediction`, `core`/`common`). Each component has a sibling `.css` file; there is no CSS framework.
 - `services/**`: Supabase reads and writes, one file per feature (`supabaseXxx.js`, `xxxService.js`). Some components also import `supabaseClient` directly.
 - `data/**`: static seed and content data (quiz questions, type definitions, song/movie seeds, fortune texts).
-- `utils/**`: pure logic (game rules, matching such as `musicMatch.js`/`movieMatch.js`, `sajuCalc.js`, lotto filters in `lottoAPI.js`).
+- `utils/**`: pure logic (game rules in `utils/games`, `sajuCalc.js` and mandalart helpers in `utils/lifestyle`, lotto API and filters in `utils/lotto/lottoAPI.js`, job API in `utils/job`).
+
+Top-level component domains: `auth`, `common` (Home, Admin, MyPage), `finance` (Dashboard widgets: exchange rate, fear & greed, VIX), `job` (JobBoard), `games` (`games/arcade` is the `/mini-arcade` hub `ArcadeHub.jsx` plus the typing game, other folders are one game each), `lifestyle`, `lotto`, `prediction` (`kbo`, `worldcup`).
 
 ### Auth is custom, not Supabase Auth
 - [authService.js](src/services/core/authService.js) checks credentials directly against the `userTable` table, where passwords are stored in plaintext.
@@ -68,9 +70,6 @@ All `VITE_*` env vars are bundled into the client:
 
 `SUPABASE_SERVICE_ROLE_KEY` and the other non-`VITE_` keys belong only in Node scripts under `scripts/` and in `telegram-scheduler`.
 
-### Local SQLite
-[database.js](src/services/core/database.js) runs an in-memory SQLite WASM DB that is used for lotto analysis.
-
 ## Data pipelines (GitHub Actions)
 
 - `deploy.yml`: on push to `main`, builds and deploys to GitHub Pages. Supabase env vars are inlined in the workflow; Telegram values come from repo secrets.
@@ -88,5 +87,4 @@ This is a node-cron bot. Jobs live in `telegram-scheduler/src/scheduler/jobs/`: 
 ## Gotchas
 
 - `.gitignore` excludes temp-script name patterns (`test-*.js`, `fix-*.js`, `check-*.js`, `analyze-*.js`, etc.). Files with those names will not be committed, so give a script a different name if it needs to be tracked.
-- `cUsers김시민Desktopquant/` is an unrelated stray Vite/TS project created by a mistyped path. Ignore it.
 - `README.md`'s file tree is outdated. The folder layout described above is current.

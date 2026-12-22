@@ -22,7 +22,6 @@ const Momok = () => {
   const [candidateRestaurants, setCandidateRestaurants] = useState([]); // 3개 이하일 때 선택지
   const [restaurantData, setRestaurantData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filteredCount, setFilteredCount] = useState(0); // 현재 필터링된 레스토랑 개수
   const [previousStep, setPreviousStep] = useState(0); // 선택 화면으로 가기 전 단계
 
   // Supabase에서 레스토랑 데이터 가져오기
@@ -236,7 +235,7 @@ const Momok = () => {
               };
             }
             return null;
-          } catch (error) {
+          } catch {
             return null;
           }
         })
@@ -244,7 +243,6 @@ const Momok = () => {
       const validRestaurants = restaurantsWithDetails.filter(r => r !== null);
       if (validRestaurants.length > 0) {
         setCandidateRestaurants(validRestaurants);
-        setFilteredCount(validRestaurants.length);
         setPreviousStep(step); // 현재 단계 저장
         setStep(questions.length); // 선택 화면으로 (랜덤 or 다음질문)
         return;
@@ -336,7 +334,7 @@ const Momok = () => {
               };
             }
             return null;
-          } catch (error) {
+          } catch {
             return null;
           }
         })
@@ -552,7 +550,7 @@ const Momok = () => {
               <h3>선택한 조건</h3>
               <div className="answer-summary">
                 {Object.entries(answers)
-                  .filter(([_, value]) => value && value !== '상관없음')
+                  .filter(([, value]) => value && value !== '상관없음')
                   .map(([key, value]) => {
                     const question = questions.find(q => q.id === key);
                     return `${question?.icon} ${value}`;

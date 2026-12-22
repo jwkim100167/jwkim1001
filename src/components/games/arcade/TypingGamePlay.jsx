@@ -74,7 +74,7 @@ export default function TypingGamePlay({
       await captureWord(roomId, matched.id, currentPlayer.id, currentPlayer.player_name);
       setFlashWord({ id: matched.id });
       setTimeout(() => setFlashWord(null), 600);
-    } catch (err) {
+    } catch {
       // already_captured: 조용히 무시
     } finally {
       setCapturing(false);
