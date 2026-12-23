@@ -8,6 +8,7 @@
 import { useState } from 'react';
 import { SECTIONS as WALLBADUK_SECTIONS } from '../wallBaduk/rulesData';
 import { SECTIONS as YACHT_SECTIONS } from '../yacht/rulesData';
+import { SECTIONS as CONCONCON_SECTIONS } from '../conconcon/rulesData';
 import './GameManual.css';
 
 const MANUALS = {
@@ -351,6 +352,18 @@ const MANUALS = {
     ],
     rules: YACHT_SECTIONS,
   },
+
+  conconcon: {
+    players: '3~5명',
+    time: '약 1분',
+    goal: '중앙이나 다른 사람 구역에서 콘을 집어 와, 내 구역에 콘 3개를 먼저 모으세요.',
+    howTo: [
+      '3초 카운트다운 후 모두 동시에 출발! 화면 맨 위 내 카운트가 0일 때만 갈 곳을 고를 수 있습니다.',
+      '고른 곳에 도착하는 순간 콘을 1개 집고, 내 구역으로 돌아와야 개수에 들어갑니다.',
+      '다른 사람이 모은 콘도 뺏어 올 수 있어요. 2분 안에 안 끝나면 콘이 가장 많은 사람이 승리.',
+    ],
+    rules: CONCONCON_SECTIONS,
+  },
 };
 
 const COMMON_RULES = [
@@ -359,7 +372,7 @@ const COMMON_RULES = [
     items: [
       ['👑', '방장', '방을 만든 사람. 게임 선택·옵션 설정·시작은 방장만 가능'],
       ['🔑', '입장', '6자리 방 코드를 공유하면 최대 6명까지 입장'],
-      ['🎮', '혼자 시작', '혼자 있을 때도 확인 후 시작 가능 (벽바둑은 인원이 정확히 맞아야 함)'],
+      ['🎮', '혼자 시작', '혼자 있을 때도 확인 후 시작 가능 (벽바둑은 인원이 정확히 맞아야 하고, 콘콘콘은 3~5명)'],
       ['🔁', '방장 승계', '방장이 나가면 남은 첫 번째 사람이 방장이 됨'],
       ['🚪', '나가기', '게임 중 나가거나 접속이 끊기면 게임에 따라 차례가 건너뛰어지거나 제외될 수 있음'],
     ],

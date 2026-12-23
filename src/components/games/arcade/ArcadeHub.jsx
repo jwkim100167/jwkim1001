@@ -25,8 +25,10 @@ import {
   lasVegasRollDice, lasVegasPlaceDice, lasVegasShowRoundResult, lasVegasInitNextRound,
   wallBadukBackToRoom,
   yachtRoll, yachtScore, yachtRemovePlayer,
+  conconconChoose, conconconTick, conconconRemovePlayer, syncServerClock, serverNow,
 } from '../../../services/games/supabaseTyping';
 import YachtPlay from '../yacht/YachtPlay';
+import ConconconPlay from '../conconcon/ConconconPlay';
 import WallBadukPlay from '../wallBaduk/WallBadukPlay';
 import TypingGamePlay from './TypingGamePlay';
 import BlokusPlay from '../blokus/BlokusPlay';
@@ -53,6 +55,7 @@ const GAMES = [
   { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
   { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
   { id: 'yacht',     icon: '🎲', title: '요트다이스',      desc: '주사위 5개로 족보를 완성하라!', active: true, color: '#0ea5e9' },
+  { id: 'conconcon', icon: '🔺', title: '콘콘콘',          desc: '콘 3개를 먼저 모아라!',  active: true,  color: '#f97316', minPlayers: 3, maxPlayers: 5 },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
   { id: 'counting',  icon: '🔢', title: '순서대로',        desc: '숫자 순서 클릭',       active: false, color: '#43e97b' },
@@ -62,6 +65,10 @@ const GAMES = [
   { id: 'balloon',   icon: '🎈', title: '풍선터뜨리기',    desc: '색깔 함정 주의',       active: false, color: '#ff6b6b' },
   { id: 'leftright', icon: '↔️', title: '좌로우로',        desc: '빠른 방향 반응',       active: false, color: '#43e97b' },
 ];
+
+/** 인원 범위가 정해진 게임(minPlayers~maxPlayers)인데 현재 인원이 벗어나면 true */
+const playerCountBlocked = (game, count) =>
+  Boolean(game?.minPlayers) && (count < game.minPlayers || count > game.maxPlayers);
 
 const SONG_CATEGORIES = ['노래 전체', '발라드', '아이돌', '인디', '힙합', 'R&B', '밴드', '트로트'];
 
@@ -344,6 +351,9 @@ export default function TypingGame() {
     if (selectedGame.exactPlayers && players.length !== selectedGame.exactPlayers) {
       return setError(`${selectedGame.title}은 ${selectedGame.exactPlayers}명이 있어야 시작할 수 있습니다. (현재 ${players.length}명)`);
     }
+    if (playerCountBlocked(selectedGame, players.length)) {
+      return setError(`${selectedGame.title}은 ${selectedGame.minPlayers}~${selectedGame.maxPlayers}명이 있어야 시작할 수 있습니다. (현재 ${players.length}명)`);
+    }
     if (players.length < 2) {
       setShowSoloConfirm(true);
     } else {
@@ -523,6 +533,28 @@ export default function TypingGame() {
               roll: yachtRoll,
               score: yachtScore,
               removePlayer: yachtRemovePlayer,
+            }}
+          />
+        );
+      }
+
+      if (sel === 'conconcon') {
+        return (
+          <ConconconPlay
+            key={gameState.start_at}
+            gameState={gameState}
+            currentPlayer={currentPlayer}
+            players={players}
+            roomId={currentRoom.id}
+            onRematch={currentPlayer?.is_host ? () => startUnifiedGame(currentRoom.id, 'conconcon', players) : null}
+            onResetGame={currentPlayer?.is_host ? handleResetToWaiting : null}
+            onLeaveToRoom={handleLeave}
+            actions={{
+              choose: conconconChoose,
+              tick: conconconTick,
+              removePlayer: conconconRemovePlayer,
+              syncClock: syncServerClock,
+              now: serverNow,
             }}
           />
         );
@@ -738,9 +770,11 @@ export default function TypingGame() {
   if (view === 'waiting' && currentRoom && currentPlayer) {
     const isHost = currentPlayer.is_host;
 
+    const countBlocked = playerCountBlocked(selectedGame, players.length);
     const startBtnLabel = () => {
       if (loading) return '시작 중...';
       if (!selectedGame) return '게임을 선택하세요';
+      if (countBlocked) return `${selectedGame.minPlayers}~${selectedGame.maxPlayers}명이 필요해요 (현재 ${players.length}명)`;
       if (players.length < 2) return `${selectedGame.icon} 혼자서 시작하기`;
       return `${selectedGame.icon} ${selectedGame.title} 시작!`;
     };
@@ -1010,7 +1044,7 @@ export default function TypingGame() {
                 <button
                   className="tg-btn tg-btn-start"
                   onClick={handleStartClick}
-                  disabled={!selectedGame || loading}
+                  disabled={!selectedGame || loading || countBlocked}
                 >
                   {startBtnLabel()}
                 </button>

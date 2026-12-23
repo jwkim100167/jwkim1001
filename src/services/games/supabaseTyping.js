@@ -57,6 +57,13 @@ import {
   CATEGORY_KEYS as YACHT_CATEGORY_KEYS,
   MAX_ROLLS as YACHT_MAX_ROLLS,
 } from '../../utils/games/yachtLogic';
+import {
+  initConconconState,
+  advanceTo as conconconAdvanceTo,
+  applyChoose as conconconApplyChoose,
+  removePlayer as conconconRemove,
+  hasDueEvent as conconconHasDueEvent,
+} from '../../utils/games/conconconLogic';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_PLAYERS = 6;
@@ -425,6 +432,9 @@ export async function startUnifiedGame(roomId, selectedGame, players, options = 
     gameState = initLasVegasState(playerList, options ?? {});
   } else if (selectedGame === 'yacht') {
     gameState = initYachtState(players);
+  } else if (selectedGame === 'conconcon') {
+    await syncServerClock();
+    gameState = initConconconState(players, serverNow());
   } else if (selectedGame === 'wallbaduk' || selectedGame === 'wallbaduk3') {
     // 실제 게임 진행은 wall_baduk_rooms 에서, typing_rooms 에는 연결 정보만 저장
     const mode = selectedGame === 'wallbaduk3' ? 3 : 2;
@@ -885,6 +895,104 @@ export async function yachtRemovePlayer(roomId, targetId) {
     await updateGameState(roomId, state);
     await leaveRoom(tid);
     return state;
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+// ─────────────────────────────────────────
+// 콘콘콘 액션 (typing_rooms)
+// 판정 로직: utils/games/conconconLogic.js · 서버 시계 RPC: scripts/create_conconcon_rpc.sql
+// ─────────────────────────────────────────
+
+let clockOffset = 0;   // 서버 시각 - 내 시각 (ms)
+let clockSynced = false;
+
+/** 서버 기준 현재 시각 (epoch ms) */
+export function serverNow() {
+  return Date.now() + clockOffset;
+}
+
+/**
+ * server_now_ms() RPC로 내 시계와 서버 시계의 차이를 잰다.
+ * 3번 재서 왕복 지연이 가장 짧은 값의 중간 시점 기준으로 보정한다. RPC가 없으면 내 시계를 그대로 쓴다.
+ */
+export async function syncServerClock(force = false) {
+  if (clockSynced && !force) return clockOffset;
+  let best = null;
+  for (let i = 0; i < 3; i++) {
+    const t0 = Date.now();
+    const { data, error } = await supabase.rpc('server_now_ms');
+    const t1 = Date.now();
+    if (error || data == null) {
+      console.warn('server_now_ms RPC 실패 — 내 시계를 기준으로 진행합니다:', error?.message);
+      break;
+    }
+    const rtt = t1 - t0;
+    if (!best || rtt < best.rtt) best = { rtt, offset: Number(data) - (t0 + rtt / 2) };
+  }
+  if (best) clockOffset = Math.round(best.offset);
+  clockSynced = true;
+  return clockOffset;
+}
+
+/**
+ * 최신 상태를 읽어 mutate(state, t)를 적용하고, version 이 그대로일 때만 저장한다.
+ * 다른 사람이 먼저 저장했으면 다시 읽어 최대 5번 재시도. mutate 가 null 을 돌려주면 저장하지 않는다.
+ */
+async function conconconWrite(roomId, mutate, atMs = null) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const state = await fetchLatestState(roomId);
+    if (!state || state.selected_game !== 'conconcon') return { error: '콘콘콘 진행 중이 아닙니다.' };
+    // atMs: 사용자가 누른 시각(서버 기준). 이미 처리된 시각보다 앞설 수는 없다
+    const t = Math.max(atMs ?? serverNow(), state.resolved_at ?? 0);
+    const next = mutate(state, t);
+    if (!next) return { ok: true, skipped: true };
+    if (next.error) return next;
+    next.version = (state.version ?? 0) + 1;
+    const { data, error } = await supabase
+      .from('typing_rooms')
+      .update({ game_state: next })
+      .eq('id', roomId)
+      .eq('game_state->>version', String(state.version ?? 0))
+      .select('id');
+    if (error) return { error: error.message };
+    if (data?.length) return { ok: true, state: next };
+  }
+  return { error: '동시에 너무 많은 요청이 몰렸습니다. 다시 시도해주세요.' };
+}
+
+/**
+ * 목적지 선택 — 카운트가 0일 때만 반영된다
+ * @param {number} [atMs] - 누른 시각(서버 기준). 네트워크 지연만큼 늦게 출발하지 않도록 사용
+ */
+export async function conconconChoose(roomId, playerId, target, atMs = null) {
+  try {
+    return await conconconWrite(roomId, (state, t) => {
+      const res = conconconApplyChoose(conconconAdvanceTo(state, t), String(playerId), target, t);
+      return res.state ?? { error: res.error };
+    }, atMs == null ? null : Math.min(atMs, serverNow()));
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+/** 도착·귀환·종료 시각이 지났으면 반영 (여러 명이 불러도 한 번만 저장) */
+export async function conconconTick(roomId) {
+  try {
+    return await conconconWrite(roomId, (state, t) =>
+      (conconconHasDueEvent(state, t) ? conconconAdvanceTo(state, t) : null));
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+/** 플레이어 이탈 — 구역 콘과 들고 있던 콘을 중앙으로 반환 */
+export async function conconconRemovePlayer(roomId, playerId) {
+  try {
+    // 끝난 판의 결과(콘 개수)는 건드리지 않는다
+    return await conconconWrite(roomId, (state, t) =>
+      (state.phase === 'playing' ? conconconRemove(conconconAdvanceTo(state, t), String(playerId), t) : null));
   } catch (e) {
     return { error: e.message };
   }
