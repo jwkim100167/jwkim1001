@@ -10,19 +10,20 @@
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 5;
 export const WIN_CONES = 3;
-export const COUNTDOWN_MS = 3000;
-export const GAME_MS = 120000;
+export const COUNTDOWN_MS = 1500;
+export const GAME_MS = 60000;
 const LOG_LIMIT = 20;
 
 /**
  * 편도 이동 시간(ms) 고정 표. 반지름 1인 원 위 거리 2·sin(π·k/n)을 미리 계산해 박아 둔 값.
+ * 박진감을 위해 처음 기획(중앙 왕복 2초)의 절반으로 줄인 값. 중앙 왕복 = 1초.
  * center = 중앙↔구역, 숫자 키 k = 원 위에서 k칸 떨어진 구역. 6명은 나중을 대비해 표에만 둔다.
  */
 export const ONE_WAY_MS = {
-  3: { center: 1000, 1: 1732 },
-  4: { center: 1000, 1: 1414, 2: 2000 },
-  5: { center: 1000, 1: 1176, 2: 1902 },
-  6: { center: 1000, 1: 1000, 2: 1732, 3: 2000 },
+  3: { center: 500, 1: 866 },
+  4: { center: 500, 1: 707, 2: 1000 },
+  5: { center: 500, 1: 588, 2: 951 },
+  6: { center: 500, 1: 500, 2: 866, 3: 1000 },
 };
 
 /** 콘 개수 = 2 × 인원 − 1 */
@@ -159,7 +160,7 @@ export function advanceTo(state, t) {
   const s = clone(state);
   for (;;) {
     const e = earliestEvent(s);
-    // 2분 종료 시각 이후의 도착은 반영하지 않는다
+    // 제한 시간 종료 시각 이후의 도착은 반영하지 않는다
     if (e && e.t <= t && e.t < s.end_at) {
       applyEvent(s, e);
       if (s.phase !== 'playing') break;

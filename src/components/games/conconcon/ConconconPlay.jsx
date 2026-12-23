@@ -253,7 +253,8 @@ export default function ConconconPlay({
   // ── 상단 카운트다운 ──
   let big;
   if (beforeStart) {
-    const sec = Math.ceil((view.start_at - now) / 1000);
+    // 1.5초 동안 3-2-1 (한 숫자당 0.5초)
+    const sec = Math.ceil((view.start_at - now) / 500);
     big = <span key={`pre${sec}`} className="cc-big cc-big-pre">{sec}</span>;
   } else if (!finished && now - view.start_at < GO_MS) {
     big = <span key="go" className="cc-big cc-big-go">GO!</span>;
@@ -274,7 +275,7 @@ export default function ConconconPlay({
   else status = me.carrying ? <><Cone size={18} className="cc-status-cone" /> 콘 들고 귀환 중!</> : '빈손으로 귀환 중…';
 
   const remain = view.end_at - Math.max(now, view.start_at);
-  const urgent = !finished && !beforeStart && remain <= 10000;
+  const urgent = !finished && !beforeStart && remain <= 5000;
 
   // ── 결과 ──
   let result = null;
@@ -285,8 +286,8 @@ export default function ConconconPlay({
     const title = r.type === 'draw' ? '무승부' : iWon ? '승리!' : `${nameOf(winner)}님 승리!`;
     const sub = {
       win: `콘 ${WIN_CONES}개 완성!`,
-      timeout: '2분 종료 — 콘이 가장 많은 사람이 승리',
-      draw: '2분 종료 — 최다 콘 동수',
+      timeout: '1분 종료 — 콘이 가장 많은 사람이 승리',
+      draw: '1분 종료 — 최다 콘 동수',
       last_one: '다른 플레이어가 모두 나갔습니다',
     }[r.type];
     const rows = [...seats].sort((a, b) => (view.zones[b] ?? 0) - (view.zones[a] ?? 0));
