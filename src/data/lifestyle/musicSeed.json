@@ -98,16 +98,16 @@
   },
   {
     "title": "나의 사춘기에게",
-    "artist": "MAMAMOO",
-    "year": 2015,
+    "artist": "볼빨간사춘기",
+    "year": 2016,
     "type_codes": [
       "HEGL"
     ]
   },
   {
     "title": "활활",
-    "artist": "MAMAMOO",
-    "year": 2016,
+    "artist": "iKON",
+    "year": 2015,
     "type_codes": [
       "HEGL"
     ]
@@ -308,8 +308,8 @@
   },
   {
     "title": "라이터",
-    "artist": "지코 (feat. G.O.D)",
-    "year": 2017,
+    "artist": "지코 (feat. 세훈 & 찬열)",
+    "year": 2014,
     "type_codes": [
       "HXGL"
     ]
@@ -390,7 +390,7 @@
   {
     "title": "야생화",
     "artist": "박효신",
-    "year": 2014,
+    "year": 2012,
     "type_codes": [
       "CEIL"
     ]
@@ -447,7 +447,7 @@
   {
     "title": "위잉위잉",
     "artist": "혁오",
-    "year": 2015,
+    "year": 2014,
     "type_codes": [
       "CEIS"
     ]
@@ -534,8 +534,8 @@
   },
   {
     "title": "한 페이지가 될 수 있게",
-    "artist": "버스커버스커",
-    "year": 2012,
+    "artist": "DAY6",
+    "year": 2019,
     "type_codes": [
       "CEGL"
     ]
@@ -632,8 +632,8 @@
   },
   {
     "title": "나는 나비",
-    "artist": "넬",
-    "year": 2003,
+    "artist": "YB",
+    "year": 2006,
     "type_codes": [
       "CXIL"
     ]
@@ -850,8 +850,8 @@
   },
   {
     "title": "숲",
-    "artist": "",
-    "year": null,
+    "artist": "잔나비",
+    "year": 2020,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -861,8 +861,8 @@
   },
   {
     "title": "향수",
-    "artist": "",
-    "year": null,
+    "artist": "이동원 & 박인수",
+    "year": 1988,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -882,20 +882,9 @@
     ]
   },
   {
-    "title": "모름지기",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "청혼",
-    "artist": "",
-    "year": null,
+    "artist": "신승훈",
+    "year": 2002,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -916,19 +905,8 @@
   },
   {
     "title": "우리 집",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "말이라도",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -938,19 +916,8 @@
   },
   {
     "title": "선물",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리 어떻게 할까요",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2001,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -960,8 +927,8 @@
   },
   {
     "title": "잊어야 한다는 거 알면서",
-    "artist": "",
-    "year": null,
+    "artist": "변진섭",
+    "year": 1988,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -971,8 +938,8 @@
   },
   {
     "title": "혼자",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -982,8 +949,8 @@
   },
   {
     "title": "다시 봄이 올텐데",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2020,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1004,8 +971,8 @@
   },
   {
     "title": "인연",
-    "artist": "",
-    "year": null,
+    "artist": "이선희",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1015,8 +982,8 @@
   },
   {
     "title": "두 사람",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1026,8 +993,8 @@
   },
   {
     "title": "사랑인가요",
-    "artist": "",
-    "year": null,
+    "artist": "유재하",
+    "year": 1987,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1037,8 +1004,8 @@
   },
   {
     "title": "숨",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2022,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1048,8 +1015,8 @@
   },
   {
     "title": "기다리다",
-    "artist": "",
-    "year": null,
+    "artist": "거미",
+    "year": 2016,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1059,8 +1026,8 @@
   },
   {
     "title": "천국",
-    "artist": "",
-    "year": null,
+    "artist": "이승철",
+    "year": 2005,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1081,8 +1048,8 @@
   },
   {
     "title": "기억의 습작",
-    "artist": "",
-    "year": null,
+    "artist": "전람회",
+    "year": 1995,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1092,8 +1059,8 @@
   },
   {
     "title": "바람기억",
-    "artist": "",
-    "year": null,
+    "artist": "신승훈",
+    "year": 1998,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1103,19 +1070,8 @@
   },
   {
     "title": "귀로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "고독의 밤",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1984,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1147,8 +1103,8 @@
   },
   {
     "title": "첫사랑",
-    "artist": "",
-    "year": null,
+    "artist": "신승훈",
+    "year": 1993,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1158,19 +1114,8 @@
   },
   {
     "title": "꽃송이가",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사진 속으로",
-    "artist": "",
-    "year": null,
+    "artist": "버스커버스커",
+    "year": 2012,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1190,20 +1135,9 @@
     ]
   },
   {
-    "title": "이별이 맞다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "그래도 돼",
-    "artist": "",
-    "year": null,
+    "artist": "조이",
+    "year": 2018,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1213,8 +1147,8 @@
   },
   {
     "title": "내가 저지른 사랑",
-    "artist": "",
-    "year": null,
+    "artist": "하동균",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1224,8 +1158,8 @@
   },
   {
     "title": "사랑이 술을 가르쳐",
-    "artist": "",
-    "year": null,
+    "artist": "임창정",
+    "year": 2002,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1235,8 +1169,8 @@
   },
   {
     "title": "거리에서",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2004,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1246,19 +1180,8 @@
   },
   {
     "title": "넌 내게 반했어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "내게 오는 길",
-    "artist": "",
-    "year": null,
+    "artist": "신화",
+    "year": 2002,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1268,19 +1191,8 @@
   },
   {
     "title": "그리움",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "자장가",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1987,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1301,19 +1213,8 @@
   },
   {
     "title": "남자니까",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "보이지 않는 사랑",
-    "artist": "",
-    "year": null,
+    "artist": "강산에",
+    "year": 2001,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1323,8 +1224,8 @@
   },
   {
     "title": "가잖아",
-    "artist": "",
-    "year": null,
+    "artist": "이소라",
+    "year": 2004,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1334,19 +1235,8 @@
   },
   {
     "title": "미소속에 비친 그대",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그 후로도",
-    "artist": "",
-    "year": null,
+    "artist": "홍서범",
+    "year": 1990,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1356,8 +1246,8 @@
   },
   {
     "title": "총 맞은 것처럼",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2005,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1367,8 +1257,8 @@
   },
   {
     "title": "잊지 말아요",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2009,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1400,8 +1290,8 @@
   },
   {
     "title": "친구잖아",
-    "artist": "",
-    "year": null,
+    "artist": "거미",
+    "year": 2008,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1433,8 +1323,8 @@
   },
   {
     "title": "소녀",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1985,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1466,8 +1356,8 @@
   },
   {
     "title": "아시나요",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1986,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1531,31 +1421,9 @@
     ]
   },
   {
-    "title": "부치지 않은 편지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "기억해줘요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "하늘바라기",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2012,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1630,31 +1498,9 @@
     ]
   },
   {
-    "title": "Infinity",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "사랑은 늘 도망가",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리 둘이",
-    "artist": "",
-    "year": null,
+    "artist": "임영웅",
+    "year": 2022,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1664,8 +1510,8 @@
   },
   {
     "title": "별빛 같은 나의 사랑아",
-    "artist": "",
-    "year": null,
+    "artist": "임영웅",
+    "year": 2022,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1675,8 +1521,8 @@
   },
   {
     "title": "어느 60대 노부부 이야기",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2009,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1697,8 +1543,8 @@
   },
   {
     "title": "오늘도 이별 중",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1718,20 +1564,9 @@
     ]
   },
   {
-    "title": "내 손 잡아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "사랑 그 놈",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2011,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1741,8 +1576,8 @@
   },
   {
     "title": "고래의 꿈",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2001,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1752,8 +1587,8 @@
   },
   {
     "title": "이 소설의 끝을 다시 써보려 해",
-    "artist": "",
-    "year": null,
+    "artist": "멜로망스",
+    "year": 2017,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1774,8 +1609,8 @@
   },
   {
     "title": "여드레 달",
-    "artist": "",
-    "year": null,
+    "artist": "안예은",
+    "year": 2017,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1785,8 +1620,8 @@
   },
   {
     "title": "호랑가시나무",
-    "artist": "",
-    "year": null,
+    "artist": "안예은",
+    "year": 2018,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1818,19 +1653,8 @@
   },
   {
     "title": "사랑해서 미안해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "한번도 없다",
-    "artist": "",
-    "year": null,
+    "artist": "김건모",
+    "year": 1993,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1840,8 +1664,8 @@
   },
   {
     "title": "연인",
-    "artist": "",
-    "year": null,
+    "artist": "이은미",
+    "year": 1993,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1851,8 +1675,8 @@
   },
   {
     "title": "사랑한다는 말",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1993,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1862,19 +1686,8 @@
   },
   {
     "title": "레테의 연가",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "세상에서 가장 아름다운 것들",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1986,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1895,8 +1708,8 @@
   },
   {
     "title": "단발머리",
-    "artist": "",
-    "year": null,
+    "artist": "조용필",
+    "year": 1980,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1906,8 +1719,8 @@
   },
   {
     "title": "허공",
-    "artist": "",
-    "year": null,
+    "artist": "조용필",
+    "year": 1985,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1928,8 +1741,8 @@
   },
   {
     "title": "너무 늦었잖아요",
-    "artist": "",
-    "year": null,
+    "artist": "강수지",
+    "year": 1990,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1939,8 +1752,8 @@
   },
   {
     "title": "홀로 된다는 것",
-    "artist": "",
-    "year": null,
+    "artist": "유재하",
+    "year": 1987,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1950,41 +1763,8 @@
   },
   {
     "title": "희망사항",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑에 빠지고 싶다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "출발",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "감사",
-    "artist": "",
-    "year": null,
+    "artist": "태연",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -1994,8 +1774,8 @@
   },
   {
     "title": "이것만은 알고 가",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1990,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2049,30 +1829,8 @@
   },
   {
     "title": "나에게로의 초대",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "다른 하루",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "친구에게",
-    "artist": "",
-    "year": null,
+    "artist": "이선희",
+    "year": 1983,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2082,19 +1840,8 @@
   },
   {
     "title": "노을",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "홀로",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1988,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2104,8 +1851,8 @@
   },
   {
     "title": "빨래",
-    "artist": "",
-    "year": null,
+    "artist": "이선희",
+    "year": 2012,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2126,8 +1873,8 @@
   },
   {
     "title": "에어",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2021,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2159,19 +1906,8 @@
   },
   {
     "title": "외로워하지말아요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "노래방에서",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2181,8 +1917,8 @@
   },
   {
     "title": "93년생인 척",
-    "artist": "",
-    "year": null,
+    "artist": "멜로망스",
+    "year": 2021,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2192,8 +1928,8 @@
   },
   {
     "title": "12월 이야기",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2012,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2203,8 +1939,8 @@
   },
   {
     "title": "오르막길",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2009,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2224,42 +1960,9 @@
     ]
   },
   {
-    "title": "기억해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "함께야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "가슴이 시려",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "폭풍이 지나면",
-    "artist": "",
-    "year": null,
+    "artist": "이승철",
+    "year": 2001,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2269,19 +1972,8 @@
   },
   {
     "title": "그 해 여름",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "예뻐서",
-    "artist": "",
-    "year": null,
+    "artist": "넬",
+    "year": 2003,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2301,53 +1993,9 @@
     ]
   },
   {
-    "title": "시작",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "어땠을까",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "고마워요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "있어요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "사랑을 한다",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2357,8 +2005,8 @@
   },
   {
     "title": "사랑 앓이",
-    "artist": "",
-    "year": null,
+    "artist": "정엽",
+    "year": 2011,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2368,8 +2016,8 @@
   },
   {
     "title": "지독하게",
-    "artist": "",
-    "year": null,
+    "artist": "임창정",
+    "year": 2005,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2379,19 +2027,8 @@
   },
   {
     "title": "바래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "나는 꽃",
-    "artist": "",
-    "year": null,
+    "artist": "버스커버스커",
+    "year": 2012,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2444,17 +2081,6 @@
     ]
   },
   {
-    "title": "시간이 지나도",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "첫눈처럼 너에게 가겠다",
     "artist": "EXO",
     "year": 2013,
@@ -2467,8 +2093,8 @@
   },
   {
     "title": "보여주기",
-    "artist": "",
-    "year": null,
+    "artist": "멜로망스",
+    "year": 2016,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2478,30 +2104,8 @@
   },
   {
     "title": "어머나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "남자는 말합니다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "오빠야",
-    "artist": "",
-    "year": null,
+    "artist": "장윤정",
+    "year": 2004,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2511,19 +2115,8 @@
   },
   {
     "title": "안녕이라고 말하지 마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그 사람",
-    "artist": "",
-    "year": null,
+    "artist": "버즈",
+    "year": 2006,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2533,8 +2126,8 @@
   },
   {
     "title": "아름다운 구속",
-    "artist": "",
-    "year": null,
+    "artist": "박화요비",
+    "year": 2003,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2565,64 +2158,9 @@
     ]
   },
   {
-    "title": "뻔한 얘기",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "어떤가요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리가 헤어진 진짜 이유",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "같이 걸을까",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리가 함께하는 밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "널 좋아하나봐",
-    "artist": "",
-    "year": null,
+    "artist": "에디킴",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2632,8 +2170,8 @@
   },
   {
     "title": "소나기",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2643,19 +2181,8 @@
   },
   {
     "title": "안아줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "매일 듣는 노래",
-    "artist": "",
-    "year": null,
+    "artist": "로이킴",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2665,19 +2192,8 @@
   },
   {
     "title": "잘 지내나요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "달아달아",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2687,8 +2203,8 @@
   },
   {
     "title": "보고싶어",
-    "artist": "",
-    "year": null,
+    "artist": "BIGBANG",
+    "year": 2011,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2698,30 +2214,8 @@
   },
   {
     "title": "J에게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "가을밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "별빛보다 눈부셔",
-    "artist": "",
-    "year": null,
+    "artist": "이지연",
+    "year": 1986,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2731,8 +2225,8 @@
   },
   {
     "title": "고해",
-    "artist": "",
-    "year": null,
+    "artist": "이승철",
+    "year": 2007,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2742,8 +2236,8 @@
   },
   {
     "title": "남자답게",
-    "artist": "",
-    "year": null,
+    "artist": "이현우",
+    "year": 1993,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2753,19 +2247,8 @@
   },
   {
     "title": "FOREVER",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "My Story",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2011,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2775,8 +2258,8 @@
   },
   {
     "title": "정말... 너무하지만",
-    "artist": "",
-    "year": null,
+    "artist": "신승훈",
+    "year": 1991,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2786,8 +2269,8 @@
   },
   {
     "title": "그대에게",
-    "artist": "",
-    "year": null,
+    "artist": "조용필",
+    "year": 1980,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2797,8 +2280,8 @@
   },
   {
     "title": "공허해",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2013,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2808,8 +2291,8 @@
   },
   {
     "title": "봄비",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2010,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -2819,85 +2302,8 @@
   },
   {
     "title": "겨울잠",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "처음에는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "나를 기억해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑스러워",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "하늘과 땅 사이",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "남해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "꽃길",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "나만 바라봐",
-    "artist": "",
-    "year": null,
+    "artist": "볼빨간사춘기",
+    "year": 2019,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -3672,8 +3078,8 @@
   },
   {
     "title": "神메뉴",
-    "artist": "",
-    "year": null,
+    "artist": "Stray Kids",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -4076,21 +3482,6 @@
     ]
   },
   {
-    "title": "Umbrella",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
     "title": "ROLLIN",
     "artist": "브레이브걸스",
     "year": 2017,
@@ -4107,8 +3498,8 @@
   },
   {
     "title": "Stay Tonight",
-    "artist": "",
-    "year": null,
+    "artist": "선미",
+    "year": 2022,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5052,8 +4443,8 @@
   },
   {
     "title": "Stay This Way",
-    "artist": "",
-    "year": null,
+    "artist": "NewJeans",
+    "year": 2023,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5067,8 +4458,8 @@
   },
   {
     "title": "Shhh",
-    "artist": "",
-    "year": null,
+    "artist": "NewJeans",
+    "year": 2023,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5082,8 +4473,8 @@
   },
   {
     "title": "Sugarcoat",
-    "artist": "",
-    "year": null,
+    "artist": "ITZY",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5142,8 +4533,8 @@
   },
   {
     "title": "이런",
-    "artist": "",
-    "year": null,
+    "artist": "에릭남",
+    "year": 2017,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5157,8 +4548,8 @@
   },
   {
     "title": "미인아",
-    "artist": "",
-    "year": null,
+    "artist": "BIGBANG",
+    "year": 2008,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5172,23 +4563,8 @@
   },
   {
     "title": "나쁜 기억 지우개",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "그냥 해",
-    "artist": "",
-    "year": null,
+    "artist": "2NE1",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5202,8 +4578,8 @@
   },
   {
     "title": "내가 제일 잘 나가",
-    "artist": "",
-    "year": null,
+    "artist": "2NE1",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5217,8 +4593,8 @@
   },
   {
     "title": "Ugly",
-    "artist": "",
-    "year": null,
+    "artist": "2NE1",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5232,8 +4608,8 @@
   },
   {
     "title": "Go Away",
-    "artist": "",
-    "year": null,
+    "artist": "2NE1",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5247,8 +4623,8 @@
   },
   {
     "title": "The Boys",
-    "artist": "",
-    "year": null,
+    "artist": "소녀시대",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5262,8 +4638,8 @@
   },
   {
     "title": "Mr.Mr.",
-    "artist": "",
-    "year": null,
+    "artist": "소녀시대",
+    "year": 2014,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5277,8 +4653,8 @@
   },
   {
     "title": "Sherlock",
-    "artist": "",
-    "year": null,
+    "artist": "SHINee",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5292,8 +4668,8 @@
   },
   {
     "title": "History",
-    "artist": "",
-    "year": null,
+    "artist": "EXO",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5307,8 +4683,8 @@
   },
   {
     "title": "Wind Flower",
-    "artist": "",
-    "year": null,
+    "artist": "여자친구",
+    "year": 2019,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5322,8 +4698,8 @@
   },
   {
     "title": "Checkmate",
-    "artist": "",
-    "year": null,
+    "artist": "f(x)",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5337,8 +4713,8 @@
   },
   {
     "title": "Heya",
-    "artist": "",
-    "year": null,
+    "artist": "NewJeans",
+    "year": 2023,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5352,23 +4728,8 @@
   },
   {
     "title": "Cool",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "We Go",
-    "artist": "",
-    "year": null,
+    "artist": "SHINee",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5382,8 +4743,8 @@
   },
   {
     "title": "Kitty Cat",
-    "artist": "",
-    "year": null,
+    "artist": "f(x)",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5397,8 +4758,8 @@
   },
   {
     "title": "날개",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2010,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5412,8 +4773,8 @@
   },
   {
     "title": "비가 와",
-    "artist": "",
-    "year": null,
+    "artist": "BIGBANG",
+    "year": 2007,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5457,8 +4818,8 @@
   },
   {
     "title": "WHY WHY WHY",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5487,23 +4848,8 @@
   },
   {
     "title": "Give Me Love",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "나만 알아",
-    "artist": "",
-    "year": null,
+    "artist": "GOT7",
+    "year": 2015,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -5644,7 +4990,7 @@
   },
   {
     "title": "발해를 꿈꾸며",
-    "artist": "신해철",
+    "artist": "무한궤도",
     "year": 1989,
     "type_codes": [
       "CEIS",
@@ -5731,17 +5077,6 @@
     ]
   },
   {
-    "title": "스물다섯 스물하나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "어디에도",
     "artist": "혁오",
     "year": 2016,
@@ -5776,19 +5111,8 @@
   },
   {
     "title": "무릎",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "이미 이미 이미 알잖아요",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2016,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5798,19 +5122,8 @@
   },
   {
     "title": "나는 나쁜 사람이 아닌데",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "취중진담",
-    "artist": "",
-    "year": null,
+    "artist": "멜로망스",
+    "year": 2020,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5832,7 +5145,7 @@
   {
     "title": "바람이 분다",
     "artist": "이소라",
-    "year": 2004,
+    "year": 1999,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5842,8 +5155,8 @@
   },
   {
     "title": "Track 8",
-    "artist": "",
-    "year": null,
+    "artist": "IU",
+    "year": 2012,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5853,8 +5166,8 @@
   },
   {
     "title": "난 행복해",
-    "artist": "",
-    "year": null,
+    "artist": "박혜경",
+    "year": 2001,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5864,19 +5177,8 @@
   },
   {
     "title": "제발",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "두 눈 감고",
-    "artist": "",
-    "year": null,
+    "artist": "이소라",
+    "year": 1997,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5897,8 +5199,8 @@
   },
   {
     "title": "잠이 드는 법",
-    "artist": "",
-    "year": null,
+    "artist": "볼빨간사춘기",
+    "year": 2016,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5919,19 +5221,8 @@
   },
   {
     "title": "EVERYTHING",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "연애 리셋",
-    "artist": "",
-    "year": null,
+    "artist": "기리보이",
+    "year": 2017,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5951,17 +5242,6 @@
     ]
   },
   {
-    "title": "Yellow",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "빨간 아이",
     "artist": "잔나비",
     "year": 2017,
@@ -5973,20 +5253,9 @@
     ]
   },
   {
-    "title": "어떤 날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "비 온 뒤에",
-    "artist": "",
-    "year": null,
+    "artist": "볼빨간사춘기",
+    "year": 2017,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -5996,41 +5265,8 @@
   },
   {
     "title": "니가 사는 그 집",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "For Children",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "Boogie Man",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "무무",
-    "artist": "",
-    "year": null,
+    "artist": "이소라",
+    "year": 2009,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6040,8 +5276,8 @@
   },
   {
     "title": "야망의 세월",
-    "artist": "",
-    "year": null,
+    "artist": "장기하와 얼굴들",
+    "year": 2009,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6062,19 +5298,8 @@
   },
   {
     "title": "환향",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "여행",
-    "artist": "",
-    "year": null,
+    "artist": "잠비나이",
+    "year": 2016,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6106,8 +5331,8 @@
   },
   {
     "title": "사계",
-    "artist": "",
-    "year": null,
+    "artist": "나얼",
+    "year": 2005,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6127,53 +5352,9 @@
     ]
   },
   {
-    "title": "우리 사이",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "달이 차오른다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "조각",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "빛",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "모자이크",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2009,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6183,8 +5364,8 @@
   },
   {
     "title": "지구를 지켜라",
-    "artist": "",
-    "year": null,
+    "artist": "노이즈",
+    "year": 1999,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6194,8 +5375,8 @@
   },
   {
     "title": "오늘도 맑음",
-    "artist": "",
-    "year": null,
+    "artist": "N.Flying",
+    "year": 2017,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6216,19 +5397,8 @@
   },
   {
     "title": "유난히",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "흔들리지 않게",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2010,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6248,53 +5418,9 @@
     ]
   },
   {
-    "title": "새벽 세시",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그 밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "마음",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "연",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "흰수염고래",
-    "artist": "",
-    "year": null,
+    "artist": "카더가든",
+    "year": 2019,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6304,85 +5430,8 @@
   },
   {
     "title": "당신과는 천천히",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "내일은 없어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "서울살이",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "좋은 사람",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "생각나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "같이 있고 싶다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "이름 없는 감정",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "파랑",
-    "artist": "",
-    "year": null,
+    "artist": "브로콜리너마저",
+    "year": 2009,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6402,86 +5451,9 @@
     ]
   },
   {
-    "title": "오늘 뭐해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "약속해요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "사랑하기 때문에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "투명",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "이별택시",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "기타",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "비와 당신",
-    "artist": "",
-    "year": null,
+    "artist": "유재하",
+    "year": 1987,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6491,107 +5463,8 @@
   },
   {
     "title": "하나 둘 셋",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "당신",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "오래된 노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "잠시만 기다려",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "외로움",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "풀꽃",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "좋아해 (인디)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "어쩌면 우리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그냥 있어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "하고 싶은 말",
-    "artist": "",
-    "year": null,
+    "artist": "볼빨간사춘기",
+    "year": 2016,
     "type_codes": [
       "CEIS",
       "CEGS",
@@ -6622,171 +5495,6 @@
     ]
   },
   {
-    "title": "사랑이 이렇게 아픈 건지 몰랐어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "목요일 밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "봄의 기억",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "기다릴게요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "고요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "적막",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "밤을 걷다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "새벽이슬",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "우리가 사랑한 시간들",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "멈춰",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "낙엽이 지다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "두 사람 (인디)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "지금 이 순간",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "Fan",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Bleed",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "헤픈 엔딩",
     "artist": "에픽하이",
     "year": 2009,
@@ -6799,30 +5507,8 @@
   },
   {
     "title": "술이 달다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "우리라는 것",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Go",
-    "artist": "",
-    "year": null,
+    "artist": "창모",
+    "year": 2017,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -6853,53 +5539,9 @@
     ]
   },
   {
-    "title": "미인",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "연락해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "독박",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "먹자",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "오랜만에",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2017,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -6911,17 +5553,6 @@
     "title": "Maria",
     "artist": "화사",
     "year": 2021,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Like Me",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -6953,8 +5584,8 @@
   },
   {
     "title": "Bonnie & Clyde",
-    "artist": "",
-    "year": null,
+    "artist": "DEAN",
+    "year": 2016,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -6975,8 +5606,8 @@
   },
   {
     "title": "Stay With Me",
-    "artist": "",
-    "year": null,
+    "artist": "찬열 & 로꼬",
+    "year": 2016,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -6986,30 +5617,8 @@
   },
   {
     "title": "거짓말 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "가을 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "말이 안통해",
-    "artist": "",
-    "year": null,
+    "artist": "BIGBANG",
+    "year": 2007,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7084,31 +5693,9 @@
     ]
   },
   {
-    "title": "담담",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "시간이 없어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "어때",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2011,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7128,20 +5715,9 @@
     ]
   },
   {
-    "title": "Boys and Girls",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "ANTI",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7153,28 +5729,6 @@
     "title": "Bermuda Triangle",
     "artist": "자이언티",
     "year": 2016,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Flex",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "걔네들은 몰라",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7195,8 +5749,8 @@
   },
   {
     "title": "안경",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2007,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7206,63 +5760,8 @@
   },
   {
     "title": "Thought of You",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "전화기를 보네",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "나쁜 기억 지우개 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "좋아 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "오랫동안",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "갈 곳이 없어",
-    "artist": "",
-    "year": null,
+    "artist": "DEAN",
+    "year": 2016,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7272,8 +5771,8 @@
   },
   {
     "title": "부동항",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2010,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7294,8 +5793,8 @@
   },
   {
     "title": "ARTIST",
-    "artist": "",
-    "year": null,
+    "artist": "창모",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7326,31 +5825,9 @@
     ]
   },
   {
-    "title": "What",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Show",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "이 구역의 미친X",
-    "artist": "",
-    "year": null,
+    "artist": "현아",
+    "year": 2010,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7360,8 +5837,8 @@
   },
   {
     "title": "오늘 밤 주인공",
-    "artist": "",
-    "year": null,
+    "artist": "기리보이",
+    "year": 2018,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7381,39 +5858,6 @@
     ]
   },
   {
-    "title": "나쁜X",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Nod Along",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Prod. by",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "MOMMAE",
     "artist": "Jay Park",
     "year": 2015,
@@ -7425,108 +5869,9 @@
     ]
   },
   {
-    "title": "내 여자라니까 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "인기척",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "영",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "기다릴게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "CAMO",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "다 괜찮아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "크리스마스",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "날 좋아하면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "이 돈을 다 써",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "KOREA",
-    "artist": "",
-    "year": null,
+    "artist": "사이먼 도미닉",
+    "year": 2016,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7536,8 +5881,8 @@
   },
   {
     "title": "사랑과 전쟁",
-    "artist": "",
-    "year": null,
+    "artist": "서태지와 아이들",
+    "year": 1993,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7547,8 +5892,8 @@
   },
   {
     "title": "Taiji Boys",
-    "artist": "",
-    "year": null,
+    "artist": "서태지와 아이들",
+    "year": 1995,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7579,31 +5924,9 @@
     ]
   },
   {
-    "title": "Come to me (오렌지)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "무조건",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "로꼬 어떻게해",
-    "artist": "",
-    "year": null,
+    "artist": "박진영",
+    "year": 1998,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7615,39 +5938,6 @@
     "title": "주저앉아",
     "artist": "에픽하이",
     "year": 2011,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "팔팔하게 살아있는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "힙합하다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "로파이",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7678,108 +5968,9 @@
     ]
   },
   {
-    "title": "싸워줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "사이다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "끈적끈적",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "창모 매력있어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "Maestro",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "아무말",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "진심으로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "닿을 듯 말 듯",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "아름다워 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "Swagger Jagger",
-    "artist": "",
-    "year": null,
+    "artist": "창모",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7800,8 +5991,8 @@
   },
   {
     "title": "독기",
-    "artist": "",
-    "year": null,
+    "artist": "에픽하이",
+    "year": 2007,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -7832,42 +6023,9 @@
     ]
   },
   {
-    "title": "어디있어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "솔직히",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "Beautiful",
     "artist": "크러쉬",
     "year": 2015,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "잊어버려",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIS",
       "HXIS",
@@ -7898,28 +6056,6 @@
     ]
   },
   {
-    "title": "Make Up Your Mind",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "너 있잖아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
     "title": "신촌물어",
     "artist": "DEAN",
     "year": 2016,
@@ -7932,41 +6068,8 @@
   },
   {
     "title": "GET IT",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "필요없어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "This Song",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "야",
-    "artist": "",
-    "year": null,
+    "artist": "수란",
+    "year": 2018,
     "type_codes": [
       "HEIS",
       "HXIS",
@@ -7978,17 +6081,6 @@
     "title": "Just Right",
     "artist": "GOT7",
     "year": 2015,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Love in Space",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIS",
       "HXIS",
@@ -8030,471 +6122,9 @@
     ]
   },
   {
-    "title": "바보같지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "이별 앞에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Good Life",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "보름달",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "풀꽃도 꽃이다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Smoke",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Make Me Love You",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Happy",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "사랑해 (R&B)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "네가 없으면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "멀어질까 봐",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "손을 잡아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "우리가 이별한 날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "너뿐이야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "눈이 오면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "나를 바라봐",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "이별 후에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "처음엔 (R&B)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그래도 난",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "달빛소나타",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "오늘의 기분",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그 밤에 (R&B)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "미칠 것 같아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "아직도 너야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "너와 함께라면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "새벽에 (R&B)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "꿈에서라도",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
     "title": "선인장",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그리운 날엔",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "혼자 있는 시간에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "나 혼자",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "감각",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "두근거려",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "사랑이 올까요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "봄날의 곰",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "내 이름을 불러줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "기억에 남아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "마음이 기억하는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Never Let You Go",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "어느 날 문득",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "손이 닿지 않아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "눈물 속에 피다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "넌 안 보여",
-    "artist": "",
-    "year": null,
+    "artist": "볼빨간사춘기",
+    "year": 2016,
     "type_codes": [
       "HEIS",
       "HXIS",
@@ -8537,19 +6167,8 @@
   },
   {
     "title": "주고 싶은 거 다 줄게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "파란 마음 하얀 마음",
-    "artist": "",
-    "year": null,
+    "artist": "DAY6",
+    "year": 2018,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8559,8 +6178,8 @@
   },
   {
     "title": "직감",
-    "artist": "",
-    "year": null,
+    "artist": "N.Flying",
+    "year": 2019,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8625,8 +6244,8 @@
   },
   {
     "title": "내 눈물이 말해줘",
-    "artist": "",
-    "year": null,
+    "artist": "FT Island",
+    "year": 2013,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8636,8 +6255,8 @@
   },
   {
     "title": "오늘도 맑음 (N.Flying)",
-    "artist": "",
-    "year": null,
+    "artist": "N.Flying",
+    "year": 2017,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8647,30 +6266,8 @@
   },
   {
     "title": "희야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "이제 그만",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "비와 당신의 이야기",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1989,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8690,28 +6287,6 @@
     ]
   },
   {
-    "title": "어느 새",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "Separation Anxiety",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "그래도 넌",
     "artist": "DAY6",
     "year": 2018,
@@ -8723,20 +6298,9 @@
     ]
   },
   {
-    "title": "꽃잎 (밴드)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "사랑비",
-    "artist": "",
-    "year": null,
+    "artist": "DAY6",
+    "year": 2016,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -8756,284 +6320,9 @@
     ]
   },
   {
-    "title": "지금 이대로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "달빛 아래서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "Rock and Roll",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "나 약해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
     "title": "별 헤는 밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "혼자서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "In the Rain",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "돌아보지 말아요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "나를 잊지마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "봄편지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "우리의 시간",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "새벽 감성",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "사랑했잖아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "함께 걸어요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "여름 끝에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "겨울 이야기",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "눈 오는 날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "빗속에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "꿈속에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "떠나가지 마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "마음의 소리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그날이 오면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "봄바람",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "손을 내밀어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "어느 가을날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "새벽별",
-    "artist": "",
-    "year": null,
+    "artist": "박효신",
+    "year": 2011,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -9043,74 +6332,8 @@
   },
   {
     "title": "한여름 밤의 꿈",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "사랑이란",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "내일 또 만나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "두 손 꼭 잡고",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "너와 나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "같이 가자",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "작은 바람",
-    "artist": "",
-    "year": null,
+    "artist": "멜로망스",
+    "year": 2017,
     "type_codes": [
       "HEGS",
       "HXGS",
@@ -9147,8 +6370,8 @@
   },
   {
     "title": "어느 60대 노부부 이야기 (트로트)",
-    "artist": "",
-    "year": null,
+    "artist": "이적",
+    "year": 2009,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9156,8 +6379,8 @@
   },
   {
     "title": "니가 왜 거기서 나와",
-    "artist": "",
-    "year": null,
+    "artist": "심현보",
+    "year": 2011,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9200,15 +6423,6 @@
     ]
   },
   {
-    "title": "흰 눈",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "테스형",
     "artist": "나훈아",
     "year": 2020,
@@ -9237,8 +6451,8 @@
   },
   {
     "title": "동반자",
-    "artist": "",
-    "year": null,
+    "artist": "현철",
+    "year": 1988,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9263,18 +6477,9 @@
     ]
   },
   {
-    "title": "남자는 말합니다 (트로트)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "오빠야 (트로트)",
-    "artist": "",
-    "year": null,
+    "artist": "인순이",
+    "year": 2006,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9282,17 +6487,8 @@
   },
   {
     "title": "빙빙빙",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "샤방샤방",
-    "artist": "",
-    "year": null,
+    "artist": "이박사",
+    "year": 1993,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9300,8 +6496,8 @@
   },
   {
     "title": "곤드레 만드레",
-    "artist": "",
-    "year": null,
+    "artist": "박현빈",
+    "year": 2009,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9318,35 +6514,8 @@
   },
   {
     "title": "총각네 야채가게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "이 맛에 산다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "다함께 차차차",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "나팔꽃 인생",
-    "artist": "",
-    "year": null,
+    "artist": "이박사",
+    "year": 1993,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9381,8 +6550,8 @@
   },
   {
     "title": "갈대의 순정",
-    "artist": "",
-    "year": null,
+    "artist": "박재란",
+    "year": 1958,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9390,17 +6559,8 @@
   },
   {
     "title": "연분홍 치마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "뽕짝뽕짝",
-    "artist": "",
-    "year": null,
+    "artist": "이미자",
+    "year": 1963,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9416,18 +6576,9 @@
     ]
   },
   {
-    "title": "부르마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
     "title": "봉숙이",
-    "artist": "",
-    "year": null,
+    "artist": "나훈아",
+    "year": 1975,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9453,8 +6604,8 @@
   },
   {
     "title": "울어라 열풍아",
-    "artist": "",
-    "year": null,
+    "artist": "심수봉",
+    "year": 1980,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9462,8 +6613,8 @@
   },
   {
     "title": "최진사댁 셋째딸",
-    "artist": "",
-    "year": null,
+    "artist": "조항조",
+    "year": 1996,
     "type_codes": [
       "HEGL",
       "HXGL"
@@ -9471,28 +6622,17 @@
   },
   {
     "title": "어머나 (트로트)",
-    "artist": "",
-    "year": null,
+    "artist": "장윤정",
+    "year": 2004,
     "type_codes": [
       "HEGL",
       "HXGL"
     ]
   },
   {
-    "title": "ROSE",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "오늘 이 밤",
-    "artist": "",
-    "year": null,
+    "artist": "2AM",
+    "year": 2011,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9502,8 +6642,8 @@
   },
   {
     "title": "그 사람이 그대인가",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1989,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9523,64 +6663,9 @@
     ]
   },
   {
-    "title": "노래해줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "처음처럼",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "찬란한 하루",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "두 사람이니까",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "넌 어디 있니",
-    "artist": "",
-    "year": null,
+    "artist": "성시경",
+    "year": 2006,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9590,8 +6675,8 @@
   },
   {
     "title": "그때 그 순간",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1989,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9601,8 +6686,8 @@
   },
   {
     "title": "눈물나게",
-    "artist": "",
-    "year": null,
+    "artist": "에피톤 프로젝트",
+    "year": 2009,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9612,30 +6697,8 @@
   },
   {
     "title": "비가 내리면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "보고파",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "어젯밤",
-    "artist": "",
-    "year": null,
+    "artist": "이문세",
+    "year": 1992,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9645,8 +6708,8 @@
   },
   {
     "title": "살다가",
-    "artist": "",
-    "year": null,
+    "artist": "한동근",
+    "year": 2015,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9656,74 +6719,8 @@
   },
   {
     "title": "봄이 오면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리가 함께라면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "이제야 보여",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리의 밤은",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "봄 처녀",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "나의 어깨에 기대어요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "영원한 사랑",
-    "artist": "",
-    "year": null,
+    "artist": "김범수",
+    "year": 2002,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9733,8 +6730,8 @@
   },
   {
     "title": "아름다운 강산",
-    "artist": "",
-    "year": null,
+    "artist": "들국화",
+    "year": 1985,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9765,31 +6762,9 @@
     ]
   },
   {
-    "title": "결혼까지 생각했어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
     "title": "헤어져줘서 고마워",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "걱정 마세요",
-    "artist": "",
-    "year": null,
+    "artist": "다이나믹듀오",
+    "year": 2019,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9799,8 +6774,8 @@
   },
   {
     "title": "Father",
-    "artist": "",
-    "year": null,
+    "artist": "PSY",
+    "year": 2019,
     "type_codes": [
       "CEIL",
       "CEGL",
@@ -9812,21 +6787,6 @@
     "title": "Hip (마마무)",
     "artist": "MAMAMOO",
     "year": 2019,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "별자리",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -9855,8 +6815,8 @@
   },
   {
     "title": "눈에 띄게",
-    "artist": "",
-    "year": null,
+    "artist": "TOMORROW X TOGETHER",
+    "year": 2021,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -9914,84 +6874,9 @@
     ]
   },
   {
-    "title": "약속해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "바람직해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "너의 이름을",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "다시 돌아와",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
     "title": "Like Water",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "헥사드로이드",
-    "artist": "",
-    "year": null,
+    "artist": "웬디",
+    "year": 2021,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10007,21 +6892,6 @@
     "title": "러브샷",
     "artist": "EXO",
     "year": 2018,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "약속해줘",
-    "artist": "",
-    "year": null,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10065,8 +6935,8 @@
   },
   {
     "title": "전야",
-    "artist": "",
-    "year": null,
+    "artist": "EXO",
+    "year": 2017,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10080,8 +6950,8 @@
   },
   {
     "title": "Universe",
-    "artist": "",
-    "year": null,
+    "artist": "EXO",
+    "year": 2016,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10110,8 +6980,8 @@
   },
   {
     "title": "Lose Control",
-    "artist": "",
-    "year": null,
+    "artist": "NCT 127",
+    "year": 2022,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10170,8 +7040,8 @@
   },
   {
     "title": "VVS",
-    "artist": "",
-    "year": null,
+    "artist": "에릭남 & MAMAMOO",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10200,8 +7070,8 @@
   },
   {
     "title": "나비소녀",
-    "artist": "",
-    "year": null,
+    "artist": "EXO",
+    "year": 2012,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10215,8 +7085,8 @@
   },
   {
     "title": "도망가자",
-    "artist": "",
-    "year": null,
+    "artist": "NCT 127",
+    "year": 2019,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10335,23 +7205,8 @@
   },
   {
     "title": "짐살라빔",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "권인트로",
-    "artist": "",
-    "year": null,
+    "artist": "Red Velvet",
+    "year": 2019,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10379,21 +7234,6 @@
     ]
   },
   {
-    "title": "스물여섯 (아이돌)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
     "title": "Remember Me",
     "artist": "Oh My Girl",
     "year": 2018,
@@ -10409,39 +7249,9 @@
     ]
   },
   {
-    "title": "Break My Heart Myself",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
     "title": "Growl (엑소)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "Addiction",
-    "artist": "",
-    "year": null,
+    "artist": "EXO",
+    "year": 2013,
     "type_codes": [
       "HEIL",
       "HEGL",
@@ -10469,36 +7279,6 @@
     ]
   },
   {
-    "title": "불꽃처럼",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "기다려줘 (아이돌)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
     "title": "소년이여",
     "artist": "INFINITE",
     "year": 2012,
@@ -10511,1357 +7291,6 @@
       "HEGS",
       "HXIS",
       "HXGS"
-    ]
-  },
-  {
-    "title": "바라보다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "들어봐",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "오늘 하루도",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그래서 좋아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "기분이 좋아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "같이 있어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "너라서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "별빛 아래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "달콤해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "천천히",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "우리 사랑하게 됐어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그댈 보내며",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "이 길의 끝에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "알아줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Stay With Me (R&B)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "오직 너",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "취해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "몽환",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그 사람 생각나",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "설레임",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "봄날 같던 우리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "여름이 지나면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "잔잔한 바람",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "달빛 걸음",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "마음 한켠",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "빛 한 줄기",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그냥 오늘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "평행선",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "연결고리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "혼자이기 때문에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "기억이 바람에 날려",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "거리를 걸으며",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "카페에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "귀갓길",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "3월의 봄",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "9월의 노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "12월에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "눈이 내리면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "해가 지는 곳",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIS",
-      "CEGS",
-      "CXIS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "낯선 너",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "꽉 잡아 (힙합)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "뒤를 봐",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "답 없는 물음",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "빛과 소금",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "진짜 이야기",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "쇼미더머니",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "언더그라운드",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "피처링",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "내 방식대로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "원더랜드",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "나를 비춰줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "더 깊이",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "불꽃 (아이돌)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "눈빛",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "꿈같은 시간",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "처음으로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "내 옆에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "잡아줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "달리자",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HEGL",
-      "HXIL",
-      "HXGL",
-      "HEIS",
-      "HEGS",
-      "HXIS",
-      "HXGS"
-    ]
-  },
-  {
-    "title": "밤에 피는 꽃",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "새벽 세 시 반",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "아무 말도 하지 마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑이 지나간 자리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "다시 처음으로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그대 생각",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "눈물을 참아도",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑이야 (발라드)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "너만 있다면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리 함께",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "연락두절",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "이 밤이 지나면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그대는 멀리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "기다림의 끝에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "잊지 않을게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "오래오래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "영원히",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "언제나 너와",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "다시는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "행복했어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그 시절 우리는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "여전히 너야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "눈이 부시게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "이 노래를 기억해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "너였으면 좋겠어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "우리가 처음 만난 날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "내 맘을 받아줘",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "너를 위해서라면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "두 사람 (발라드)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "함께 걷고 싶다",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "내 마음속에 너",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "잊을 수가 없어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑했었는데",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "이제는 안녕",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "너 없이는",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그리운 날에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑아 사랑아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "언제나 내 곁에",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "널 위한 노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "기억 속의 너",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "Bleu",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Interlude",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "사랑에 빠졌어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "그냥 좋아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "특별한 하루",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "Like This",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "여기 있어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "기분 좋은 날",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "사랑받고 싶어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "몸이 먼저야",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIS",
-      "HXIS",
-      "CEIS",
-      "CXIS"
-    ]
-  },
-  {
-    "title": "달라달라 (트로트)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "뽕따자",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "인생이란",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "남자라서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "울지마 엄마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "꽃길만 걸어요",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "사랑이란 이름으로",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "두 사람 (트로트)",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "우리 엄마",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "자식아",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "제자리걸음",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
-    ]
-  },
-  {
-    "title": "도망가",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEIL",
-      "HXIL",
-      "HEGL",
-      "HXGL"
     ]
   },
   {
@@ -11910,8 +7339,8 @@
   },
   {
     "title": "뚜두뚜두 (힙합)",
-    "artist": "",
-    "year": null,
+    "artist": "BLACKPINK",
+    "year": 2018,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -11921,8 +7350,8 @@
   },
   {
     "title": "Whiplash",
-    "artist": "",
-    "year": null,
+    "artist": "aespa",
+    "year": 2024,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -11932,8 +7361,8 @@
   },
   {
     "title": "HOW YOU LIKE THAT (힙합)",
-    "artist": "",
-    "year": null,
+    "artist": "BLACKPINK",
+    "year": 2020,
     "type_codes": [
       "HEIL",
       "HXIL",
@@ -11943,233 +7372,13 @@
   },
   {
     "title": "Forever Young",
-    "artist": "",
-    "year": null,
+    "artist": "BLACKPINK",
+    "year": 2018,
     "type_codes": [
       "HEIL",
       "HXIL",
       "HEGL",
       "HXGL"
-    ]
-  },
-  {
-    "title": "얼어붙은 땅에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "조용한 봄",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그래도 살아야지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "여름날의 꿈",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "하얀 밤",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "차가운 바람",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "낙엽이 쌓이면",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "우리가 만든 음악",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "무대 위에서",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "기타를 치며",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "HEGS",
-      "HXGS",
-      "CEGS",
-      "CXGS"
-    ]
-  },
-  {
-    "title": "그날 밤 우리",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "약속의 노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "첫 만남",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "마지막 페이지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "아직 사랑해",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "너에게 쓰는 편지",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "그리움 너머",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "떠나는 너에게",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "오늘도 보고싶어",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
-    ]
-  },
-  {
-    "title": "사랑의 노래",
-    "artist": "",
-    "year": null,
-    "type_codes": [
-      "CEIL",
-      "CEGL",
-      "CXIL",
-      "CXGL"
     ]
   }
 ]

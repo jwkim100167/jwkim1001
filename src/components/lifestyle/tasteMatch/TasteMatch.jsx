@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import { supabase } from '../../../supabaseClient';
@@ -25,12 +25,12 @@ function calcCategoryTags(finalAnswers) {
   }, {});
 }
 
-// 페르소나 계산 (Q28·Q12·Q31 기준)
+// 페르소나 계산 (Q28·Q12·Q32 기준)
 function calcPersona(finalAnswers) {
-  const home      = finalAnswers[27] === '1' ? '집' : '밖';      // Q28
-  const style     = finalAnswers[11] === '1' ? '미니멀' : '감성'; // Q12
-  const adventure = finalAnswers[30] === '1' ? '새것' : '익숙';   // Q31
-  const key = `${home}+${style}+${adventure}`;
+  const home  = finalAnswers[27] === '1' ? '집' : '밖';       // Q28 집순이/밖순이
+  const style = finalAnswers[11] === '1' ? '미니멀' : '감성';  // Q12 미니멀/포인트
+  const pace  = finalAnswers[31] === '1' ? '신중' : '즉흥';    // Q32 오래고민/빠른결정
+  const key = `${home}+${style}+${pace}`;
   return PERSONA_MAP[key] || { name: '🌈 취향 탐험가', desc: '다양한 취향을 가진 매력적인 사람' };
 }
 
@@ -56,6 +56,8 @@ export default function TasteMatch() {
   const [similarUsers, setSimilarUsers] = useState([]);
   const [loadingSimilar, setLoadingSimilar] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(15);
+  const handleAnswerRef = useRef(null);
 
   // 로그인 시 닉네임 자동 설정
   useEffect(() => {
@@ -63,6 +65,26 @@ export default function TasteMatch() {
       setNickname(user.userName || user.loginId || '');
     }
   }, [user]);
+
+  // handleAnswer 최신 참조 유지 (stale closure 방지)
+  useEffect(() => { handleAnswerRef.current = handleAnswer; });
+
+  // 15초 타이머
+  useEffect(() => {
+    if (phase !== 'quiz') return;
+    setTimeLeft(15);
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          handleAnswerRef.current(Math.random() < 0.5 ? '1' : '2');
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [currentQ, phase]);
 
   // 시작하기
   const handleStart = () => {
@@ -338,6 +360,18 @@ export default function TasteMatch() {
           </div>
           <div className="tm-progress-label">
             <span>{currentQ + 1}</span> / {questions.length}
+          </div>
+
+          <div className={`tm-timer ${timeLeft <= 4 ? 'danger' : timeLeft <= 9 ? 'warning' : ''}`}>
+            <svg viewBox="0 0 36 36" className="tm-timer-svg">
+              <circle cx="18" cy="18" r="15.9" className="tm-timer-bg" />
+              <circle
+                cx="18" cy="18" r="15.9"
+                className="tm-timer-fill"
+                strokeDasharray={`${(timeLeft / 15) * 100} 100`}
+              />
+            </svg>
+            <span className="tm-timer-num">{timeLeft}</span>
           </div>
 
           <div className="tm-category-label">

@@ -45,6 +45,8 @@ export default function HalliGalliPlay({
   const windowTimerRef = useRef(null);
   const autoFlipCalledRef = useRef(false);
   const autoFlipFiredRef = useRef(false);
+  // 뒤집기 진행 중 잠금 (interval 콜백에서도 최신 값을 보도록 ref 사용) — 수동·자동 뒤집기 이중 호출 방지
+  const flipBusyRef = useRef(false);
   const offlineSkipRef = useRef({});
 
   const myId = currentPlayer?.id;
@@ -111,9 +113,12 @@ export default function HalliGalliPlay({
       const elapsed = Date.now() - turn_started_at;
       const left = Math.max(0, totalMs - elapsed);
       setAutoFlipLeft(Math.ceil(left / 1000));
-      if (left === 0 && !autoFlipFiredRef.current && !busy) {
+      if (left === 0 && !autoFlipFiredRef.current && !flipBusyRef.current) {
         autoFlipFiredRef.current = true;
-        doFlipCard(roomId, myId);
+        flipBusyRef.current = true;
+        Promise.resolve(doFlipCard(roomId, myId)).finally(() => {
+          flipBusyRef.current = false;
+        });
       }
     };
     tick();
@@ -231,12 +236,14 @@ export default function HalliGalliPlay({
   }, [phase]);
 
   const handleFlip = async () => {
-    if (!isMyTurn || flipBusy || isBellResolving) return;
+    if (!isMyTurn || flipBusy || flipBusyRef.current || isBellResolving) return;
     if ((gameState.decks?.[myId]?.length ?? 0) === 0) return;
+    flipBusyRef.current = true;
     setFlipBusy(true);
     try {
       await doFlipCard(roomId, myId);
     } finally {
+      flipBusyRef.current = false;
       setFlipBusy(false);
     }
   };

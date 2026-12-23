@@ -284,7 +284,10 @@
   font-size: 0.92rem;
   font-weight: 600;
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  white-space: pre-line;
 }
 
 .tm-vs {
@@ -766,4 +769,61 @@
   .tm-score-text {
     font-size: 1.6rem;
   }
+}
+
+/* ── 타이머 ────────────────────────────────────────────────── */
+.tm-timer {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 8px auto 0;
+}
+
+.tm-timer-svg {
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.tm-timer-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 3;
+}
+
+.tm-timer-fill {
+  fill: none;
+  stroke: #64e688;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.9s linear, stroke 0.3s;
+}
+
+.tm-timer.warning .tm-timer-fill {
+  stroke: #f5c842;
+}
+
+.tm-timer.danger .tm-timer-fill {
+  stroke: #ff5b5b;
+}
+
+.tm-timer-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tm-timer.danger .tm-timer-num {
+  color: #ff5b5b;
+  animation: tm-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes tm-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.2); }
 }

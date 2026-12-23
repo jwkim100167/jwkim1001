@@ -31,6 +31,16 @@ const HUB_SERVICES = [
       { label: '멤버십 →', path: '/momok-best' },
     ],
   },
+  {
+    id: 'kbo',
+    icon: '⚾',
+    title: 'KBO 순위 예측',
+    desc: '2026 시즌 순위 예측 · 점수 확인',
+    links: [
+      { label: '예측하기 →', path: '/kbo-predict/form' },
+      { label: '결과 확인 →', path: '/kbo-predict/result' },
+    ],
+  },
 ];
 
 export default function BonusHub() {

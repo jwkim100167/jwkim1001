@@ -28,23 +28,6 @@ const HUB_SERVICES = [
     desc: '나의 한국 음악 취향 유형 찾기',
     links: [{ label: '시작하기 →', path: '/music-recommend' }],
   },
-  {
-    id: 'kbo',
-    icon: '⚾',
-    title: 'KBO 순위 예측',
-    desc: '2026 시즌 순위 예측 · 점수 확인',
-    links: [
-      { label: '예측하기 →', path: '/kbo-predict/form' },
-      { label: '결과 확인 →', path: '/kbo-predict/result' },
-    ],
-  },
-  {
-    id: 'food-vip',
-    icon: '🍽️',
-    title: '오늘 뭐 먹지? [멤버십]',
-    desc: '멤버십 전용 음식 추천',
-    links: [{ label: '입장하기 →', path: '/momok-best' }],
-  },
 ];
 
 export default function TasteHub() {
