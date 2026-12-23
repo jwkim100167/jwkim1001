@@ -107,8 +107,9 @@ for (const date of sortedDates) {
 // ── 통계 ──────────────────────────────────────────────────────────
 const totalDays = sortedDates.length;
 const totalCommits = lines.length;
-const firstDate = sortedDates[sortedDates.length - 1];
-const lastDate = sortedDates[0];
+// sortedDates는 오래된순 → 첫 항목이 시작일, 마지막 항목이 종료일
+const firstDate = sortedDates[0];
+const lastDate = sortedDates[sortedDates.length - 1];
 
 // ── 마크다운 생성 ─────────────────────────────────────────────────
 const chapterSections = CHAPTERS.map((chapter, ci) => {
