@@ -42,7 +42,7 @@ test.describe('콘콘콘', () => {
     await host.locator('.tg-game-card', { hasText: '콘콘콘' }).click();
     const startBtn = host.locator('button.tg-btn-start');
     await expect(startBtn).toBeDisabled();
-    await expect(startBtn).toContainText('3~5명');
+    await expect(startBtn).toContainText('3~6명');
 
     // 3명: 시작 가능
     const p3 = await joinRoom(browser, roomCode, '셋째');

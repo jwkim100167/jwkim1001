@@ -253,8 +253,7 @@ export default function ConconconPlay({
   // ── 상단 카운트다운 ──
   let big;
   if (beforeStart) {
-    // 1.5초 동안 3-2-1 (한 숫자당 0.5초)
-    const sec = Math.ceil((view.start_at - now) / 500);
+    const sec = Math.ceil((view.start_at - now) / 1000);
     big = <span key={`pre${sec}`} className="cc-big cc-big-pre">{sec}</span>;
   } else if (!finished && now - view.start_at < GO_MS) {
     big = <span key="go" className="cc-big cc-big-go">GO!</span>;

@@ -53,19 +53,37 @@ test('콘 개수 = 2 × 인원 − 1', () => {
 });
 
 // ── 시작 ──
-test('정상: 4명으로 시작하면 중앙 콘 7개, 1.5초 뒤 시작, 1분 제한', () => {
+test('정상: 4명으로 시작하면 중앙 콘 7개, 3초 뒤 시작, 1분 제한', () => {
   const s = start(4);
   assert.equal(s.center, 7);
   assert.equal(s.start_at, T0);
   assert.equal(s.end_at, T0 + GAME_MS);
   assert.equal(GAME_MS, 60000);
-  assert.equal(COUNTDOWN_MS, 1500);
+  assert.equal(COUNTDOWN_MS, 3000);
   assert.deepEqual(Object.values(s.zones), [0, 0, 0, 0]);
 });
 
-test('예외: 2명이나 6명은 시작 불가', () => {
-  assert.throws(() => initConconconState(players(2), T0), /3~5명/);
-  assert.throws(() => initConconconState(players(6), T0), /3~5명/);
+test('예외: 2명이나 7명은 시작 불가', () => {
+  assert.throws(() => initConconconState(players(2), T0), /3~6명/);
+  assert.throws(() => initConconconState(players(7), T0), /3~6명/);
+});
+
+test('정상: 6명으로 시작하면 중앙 콘 11개, 거리 = 옆 1칸·두 칸·맞은편', () => {
+  const s = start(6);
+  assert.equal(s.center, 11);
+  assert.equal(coneCountFor(6), 11);
+  assert.equal(tripDuration(s.seats, 'p0', 'p0', 'center'), 1000);
+  assert.equal(tripDuration(s.seats, 'p0', 'p0', 'p1'), 1000);
+  assert.equal(tripDuration(s.seats, 'p0', 'p0', 'p5'), 1000);
+  assert.equal(tripDuration(s.seats, 'p0', 'p0', 'p2'), 1732);
+  assert.equal(tripDuration(s.seats, 'p0', 'p0', 'p3'), 2000);
+  // 맞은편에서 뺏어 오기
+  let t = choose(s, 'p3', 'center', T0);
+  t = advanceTo(t, T0 + 1000);
+  t = choose(t, 'p0', 'p3', T0 + 1000);
+  t = advanceTo(t, T0 + 3000);
+  assert.equal(t.zones.p0, 1);
+  assert.equal(t.zones.p3, 0);
 });
 
 test('카운트다운 중에는 선택할 수 없음', () => {

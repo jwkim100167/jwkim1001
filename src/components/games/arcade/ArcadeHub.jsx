@@ -55,7 +55,7 @@ const GAMES = [
   { id: 'wallbaduk3', icon: '🧱', title: '벽바둑(3인)',    desc: '셋이서 벽으로 영역 쟁탈', active: true,  color: '#8b5cf6', exactPlayers: 3 },
   { id: 'lasvegas',  icon: '🎰', title: '라스베가스',      desc: '주사위로 카지노를 점령하라!', active: true, color: '#f59e0b' },
   { id: 'yacht',     icon: '🎲', title: '요트다이스',      desc: '주사위 5개로 족보를 완성하라!', active: true, color: '#0ea5e9' },
-  { id: 'conconcon', icon: '🔺', title: '콘콘콘',          desc: '콘 3개를 먼저 모아라!',  active: true,  color: '#f97316', minPlayers: 3, maxPlayers: 5 },
+  { id: 'conconcon', icon: '🔺', title: '콘콘콘',          desc: '콘 3개를 먼저 모아라!',  active: true,  color: '#f97316', minPlayers: 3, maxPlayers: 6 },
   { id: 'math-odd',  icon: '➕', title: '산수홀짝',        desc: '홀수? 짝수?',          active: false, color: '#f7971e' },
   { id: 'gugu',      icon: '✖️', title: '구구단을 하자',   desc: '빈칸을 채워라',        active: false, color: '#a18cd1' },
   { id: 'counting',  icon: '🔢', title: '순서대로',        desc: '숫자 순서 클릭',       active: false, color: '#43e97b' },

@@ -8,16 +8,16 @@
  */
 
 export const MIN_PLAYERS = 3;
-export const MAX_PLAYERS = 5;
+export const MAX_PLAYERS = 6;
 export const WIN_CONES = 3;
-export const COUNTDOWN_MS = 1500;
+export const COUNTDOWN_MS = 3000;
 export const GAME_MS = 60000;
 const LOG_LIMIT = 20;
 
 /**
  * 편도 이동 시간(ms) 고정 표. 반지름 1인 원 위 거리 2·sin(π·k/n)을 미리 계산해 박아 둔 값.
  * 박진감을 위해 처음 기획(중앙 왕복 2초)의 절반으로 줄인 값. 중앙 왕복 = 1초.
- * center = 중앙↔구역, 숫자 키 k = 원 위에서 k칸 떨어진 구역. 6명은 나중을 대비해 표에만 둔다.
+ * center = 중앙↔구역, 숫자 키 k = 원 위에서 k칸 떨어진 구역.
  */
 export const ONE_WAY_MS = {
   3: { center: 500, 1: 866 },

@@ -130,7 +130,7 @@
 .cc-big-pre {
   color: var(--cc-yellow);
   text-shadow: 0 4px 0 #854d0e, 0 0 30px rgba(250, 204, 21, 0.6);
-  animation: cc-pre-pop 0.5s ease-out both;
+  animation: cc-pre-pop 1s ease-out both;
 }
 .cc-big-go {
   color: #4ade80;
