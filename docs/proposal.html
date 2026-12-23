@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jwkim1001 — 서비스 기획서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface2: #334155;
+    --bonus: #F97316;
+    --taste: #8B5CF6;
+    --gatsaeng: #10B981;
+    --arcade: #3B82F6;
+    --supabase: #3ECF8E;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: rgba(255,255,255,0.08);
+    --page-w: 900px;
+  }
+
+  body {
+    background: #060D1A;
+    color: var(--text);
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+    padding: 40px 24px;
+  }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: var(--page-w);
+    margin: 0 auto 60px;
+    background: var(--bg);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .page-inner { padding: 40px 48px; }
+
+  .page-num {
+    text-align: right;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 48px;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ══════════════════════════════
+     PAGE 1: 서비스 개요
+  ══════════════════════════════ */
+
+  /* Cover */
+  .cover {
+    background: linear-gradient(135deg, #0F172A 0%, #1a1040 50%, #0F172A 100%);
+    padding: 60px 48px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: rgba(139,92,246,0.2);
+    border: 1px solid rgba(139,92,246,0.4);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    color: #C4B5FD;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #34D399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .cover-slogan {
+    font-size: 18px;
+    font-weight: 300;
+    color: #CBD5E1;
+    margin-bottom: 6px;
+  }
+  .cover-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .meta-chip b { color: var(--text); }
+
+  /* 핵심 가치 */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .value-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+  }
+  .value-num {
+    font-size: 32px;
+    font-weight: 900;
+    opacity: 0.1;
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    line-height: 1;
+  }
+  .value-icon { font-size: 24px; margin-bottom: 10px; }
+  .value-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .value-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  /* 주요 지표 */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 22px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #60A5FA, #A78BFA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 10px; color: var(--muted); }
+
+  /* 타겟 */
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .target-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  .target-chip .ticon { font-size: 18px; margin-bottom: 6px; display: block; }
+  .target-chip .ttitle { font-weight: 600; margin-bottom: 2px; }
+  .target-chip .tdesc { font-size: 10px; color: var(--muted); }
+
+  /* ══════════════════════════════
+     PAGE 2: 기능 상세
+  ══════════════════════════════ */
+  .hub-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .hub-detail {
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid;
+  }
+  .hub-detail.bonus { background: rgba(249,115,22,0.06); border-color: rgba(249,115,22,0.25); }
+  .hub-detail.taste { background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.25); }
+  .hub-detail.gatsaeng { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.25); }
+  .hub-detail.arcade { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.25); }
+
+  .hd-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .hd-icon { font-size: 18px; }
+  .hd-name { font-size: 14px; font-weight: 700; }
+  .hub-detail.bonus .hd-name { color: var(--bonus); }
+  .hub-detail.taste .hd-name { color: var(--taste); }
+  .hub-detail.gatsaeng .hd-name { color: var(--gatsaeng); }
+  .hub-detail.arcade .hd-name { color: var(--arcade); }
+
+  .feature-list { list-style: none; }
+  .feature-list li {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    color: #CBD5E1;
+    padding: 4px 0;
+    line-height: 1.5;
+  }
+  .feature-list li::before {
+    content: '─';
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* 사용자 시스템 */
+  .user-sys-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .user-sys-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .user-sys-card .usicon { font-size: 20px; margin-bottom: 8px; }
+  .user-sys-card .ustitle { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .user-sys-card .usdesc { font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+  /* ══════════════════════════════
+     PAGE 3: 기술 스택 + 아키텍처 + 로드맵
+  ══════════════════════════════ */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .stack-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .stack-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .stack-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 11px;
+  }
+  .stack-item:last-child { border-bottom: none; }
+  .stack-item .sname { color: var(--text); }
+  .stack-item .sver { color: var(--muted); font-size: 10px; }
+
+  /* 아키텍처 */
+  .arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .arch-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 16px;
+  }
+  .arch-node {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  .arch-node .an-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .arch-node .an-items { font-size: 10px; color: var(--muted); line-height: 1.8; }
+  .arch-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .arch-node.user { border-top: 2px solid #60A5FA; }
+  .arch-node.spa { border-top: 2px solid #A78BFA; }
+  .arch-node.supa { border-top: 2px solid var(--supabase); }
+  .arch-node.devops { border-top: 2px solid #F59E0B; }
+
+  /* 로드맵 */
+  .roadmap-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .roadmap-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .roadmap-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #A78BFA;
+  }
+  .roadmap-item {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #CBD5E1;
+    line-height: 1.5;
+  }
+  .roadmap-item:last-child { border-bottom: none; }
+  .roadmap-item .rdot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #A78BFA;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* 개발 히스토리 */
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .ch-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .ch-title {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .ch-desc {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page {
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: avoid; }
+    :root {
+      --bg: white;
+      --surface: #F8FAFC;
+      --surface2: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+    .cover h1 { -webkit-text-fill-color: #1E293B; background: none; }
+    .stat-num { -webkit-text-fill-color: #7C3AED; background: none; }
+    .hd-name { -webkit-text-fill-color: currentColor; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     PAGE 1: 서비스 개요
+══════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-tag">Service Proposal · Portfolio</div>
+    <h1>jwkim1001</h1>
+    <div class="cover-slogan">일상의 재미를 설계하는 라이프스타일 플랫폼</div>
+    <div class="cover-sub">취향 발견 · 목표 설정 · 함께 즐기는 게임, 모두 한 곳에서</div>
+    <div class="cover-meta">
+      <div class="meta-chip">URL <b>https://jwkim100167.github.io/jwkim1001</b></div>
+      <div class="meta-chip">개발 기간 <b>73일</b></div>
+      <div class="meta-chip">커밋 <b>301회</b></div>
+      <div class="meta-chip">기준일 <b>2026. 10</b></div>
+    </div>
+  </div>
+
+  <div class="page-inner">
+
+    <!-- 서비스 소개 -->
+    <div class="section-title">서비스 소개</div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <div class="value-icon">🧭</div>
+        <div class="value-title">나를 알기</div>
+        <div class="value-desc">33문항 · 6카테고리 퍼스널리티 테스트로 8가지 취향 페르소나를 발견합니다. 영화·음악 취향 탐색까지 이어집니다.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <div class="value-icon">☀️</div>
+        <div class="value-title">오늘을 즐기기</div>
+        <div class="value-desc">오늘의 운세, 식당 추천, 로또 번호, KBO 순위 예측까지 — 매일 새로운 일상의 재미를 제공합니다.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <div class="value-icon">🌱</div>
+        <div class="value-title">성장하기</div>
+        <div class="value-desc">만다라트 9×9 목표 플래너와 월간 회고 리포트로 일상을 설계하고 돌아볼 수 있습니다.</div>
+      </div>
+    </div>
+
+    <!-- 주요 지표 -->
+    <div class="section-title">주요 지표</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">대 허브</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">서비스 / 기능</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">멀티플레이 게임</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7,000+</div>
+        <div class="stat-label">음악 DB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">영화 DB</div>
+      </div>
+    </div>
+
+    <!-- 타겟 사용자 -->
+    <div class="section-title">타겟 사용자</div>
+    <div class="target-grid">
+      <div class="target-chip">
+        <span class="ticon">🎯</span>
+        <div class="ttitle">20~30대 한국어 사용자</div>
+        <div class="tdesc">일상 속 소소한 재미를 찾는 젊은 세대</div>
+      </div>
+      <div class="target-chip">
+        <span class="ticon">📈</span>
+        <div class="ttitle">자기계발 관심자</div>
+        <div class="tdesc">목표 설정·회고를 통해 성장을 원하는 사람</div>
+      </div>
+      <div class="target-chip">
+        <span class="ticon">🎮</span>
+        <div class="ttitle">취향 탐색 / 게임 관심자</div>
+        <div class="tdesc">취향을 알고 싶고, 가볍게 게임을 즐기는 사람</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-num">Page 1 / 3 &nbsp;·&nbsp; jwkim1001 Service Proposal</div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 2: 기능 상세
+══════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <div class="section-title" style="margin-top:0">4대 허브 기능 상세</div>
+    <div class="hub-detail-grid">
+
+      <div class="hub-detail bonus">
+        <div class="hd-header">
+          <span class="hd-icon">🎁</span>
+          <span class="hd-name">보너스 허브</span>
+        </div>
+        <ul class="feature-list">
+          <li>오늘의 운세 — 사주 스타일, 날짜 시드 기반 매일 갱신</li>
+          <li>로또 기본 — 통계 알고리즘 기반 번호 추천 (무료)</li>
+          <li>로또 멤버십 — Life 포인트 소모, 고급 추천 알고리즘</li>
+          <li>오늘 뭐먹지? — 시간대·카테고리 필터 식당 추천</li>
+          <li>먹스타 (MOMOK) — 식당 리스트 · 베스트 추천</li>
+          <li>KBO 순위 예측 — 시즌별 순위 예측 및 실제 기록 비교</li>
+        </ul>
+      </div>
+
+      <div class="hub-detail taste">
+        <div class="hd-header">
+          <span class="hd-icon">🔬</span>
+          <span class="hd-name">취향연구소</span>
+        </div>
+        <ul class="feature-list">
+          <li>취향 알기 — 33문항 × 6카테고리 (콘텐츠·감각·공간·활동·관계·가치관)</li>
+          <li>8가지 취향 페르소나 도출 — 나만의 라이프스타일 유형 발견</li>
+          <li>영화 취향 — 150+ 영화 토너먼트 방식으로 타입 분류</li>
+          <li>음악 취향 — K-music 7,000+ 곡 아티스트 분류 시스템</li>
+        </ul>
+      </div>
+
+      <div class="hub-detail gatsaeng">
+        <div class="hd-header">
+          <span class="hd-icon">🧘</span>
+          <span class="hd-name">갓생 허브</span>
+        </div>
+        <ul class="feature-list">
+          <li>만다라트 — 9×9 셀 연동 목표 플래너, Supabase 클라우드 저장</li>
+          <li>중심 목표 → 8개 세부 목표 → 64개 실행 계획 구조</li>
+          <li>월간 회고 — 서비스 사용 이력 기반 자동 월별 리포트</li>
+          <li>서비스 클릭 통계 집계 (RPC increment_menu_click)</li>
+        </ul>
+      </div>
+
+      <div class="hub-detail arcade">
+        <div class="hd-header">
+          <span class="hd-icon">🎮</span>
+          <span class="hd-name">미니 아케이드</span>
+        </div>
+        <ul class="feature-list">
+          <li>코브라 — 룸코드 기반 실시간 멀티플레이 카드게임</li>
+          <li>블로커스 — 2~4인 실시간 보드게임 (Supabase Realtime)</li>
+          <li>타이핑 게임 — 단어 속도 타이핑 연습</li>
+          <li>아키네이터 — 20문답 AI 인물 맞추기</li>
+          <li>턴에이키아 — 연예인 사진 맞추기 게임</li>
+          <li>할리갈리 — 카드 변형 게임</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 사용자 시스템 -->
+    <div class="section-title">사용자 시스템</div>
+    <div class="user-sys-grid">
+      <div class="user-sys-card">
+        <div class="usicon">💎</div>
+        <div class="ustitle">Life 포인트 시스템</div>
+        <div class="usdesc">
+          일일 로그인 시 +3 포인트 지급<br>
+          유료 서비스(로또 멤버십, MOMOK Best) 이용 시 차감<br>
+          게임 참여 유도 및 재방문 동기 부여
+        </div>
+      </div>
+      <div class="user-sys-card">
+        <div class="usicon">⏱</div>
+        <div class="ustitle">세션 관리</div>
+        <div class="usdesc">
+          30분 비활동 시 자동 로그아웃<br>
+          만료 1분 전 경고 모달 표시<br>
+          세션 연장 버튼으로 즉시 갱신 가능
+        </div>
+      </div>
+      <div class="user-sys-card">
+        <div class="usicon">⚙️</div>
+        <div class="ustitle">관리자 패널</div>
+        <div class="usdesc">
+          서비스 ON/OFF 및 드래그 정렬<br>
+          취향 알기 문항 추가/관리<br>
+          식당 카테고리 · 회원 관리
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-num">Page 2 / 3 &nbsp;·&nbsp; jwkim1001 Service Proposal</div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 3: 기술 스택 + 아키텍처 + 로드맵
+══════════════════════════════════ -->
+<div class="page">
+  <div class="page-inner">
+
+    <!-- 기술 스택 -->
+    <div class="section-title" style="margin-top:0">기술 스택</div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-label">Frontend</div>
+        <div class="stack-item"><span class="sname">React</span><span class="sver">19.1.0</span></div>
+        <div class="stack-item"><span class="sname">Vite</span><span class="sver">7.0.4</span></div>
+        <div class="stack-item"><span class="sname">React Router</span><span class="sver">7.9.5</span></div>
+        <div class="stack-item"><span class="sname">Context API</span><span class="sver">Auth 세션 관리</span></div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-label">Backend &amp; Infra</div>
+        <div class="stack-item"><span class="sname">Supabase</span><span class="sver">DB + Realtime</span></div>
+        <div class="stack-item"><span class="sname">GitHub Pages</span><span class="sver">gh-pages 6.3</span></div>
+        <div class="stack-item"><span class="sname">Telegram Bot</span><span class="sver">신규가입 알림</span></div>
+        <div class="stack-item"><span class="sname">Anthropic SDK</span><span class="sver">데이터 분류</span></div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-label">Dev &amp; Automation</div>
+        <div class="stack-item"><span class="sname">ESLint</span><span class="sver">9.30.1</span></div>
+        <div class="stack-item"><span class="sname">Playwright</span><span class="sver">E2E 테스트</span></div>
+        <div class="stack-item"><span class="sname">Puppeteer</span><span class="sver">웹 스크래핑</span></div>
+        <div class="stack-item"><span class="sname">Node Scripts</span><span class="sver">로또/KBO 자동 갱신</span></div>
+      </div>
+    </div>
+
+    <!-- 아키텍처 -->
+    <div class="section-title">서비스 아키텍처</div>
+    <div class="arch-box">
+      <div class="arch-flow">
+        <div class="arch-node user">
+          <div class="an-title">사용자 브라우저</div>
+          <div class="an-items">
+            React SPA<br>
+            AuthContext<br>
+            localStorage 세션
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node spa">
+          <div class="an-title">GitHub Pages</div>
+          <div class="an-items">
+            /jwkim1001 베이스<br>
+            Vite 빌드 산출물<br>
+            정적 파일 호스팅
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node supa">
+          <div class="an-title">Supabase</div>
+          <div class="an-items">
+            PostgreSQL DB<br>
+            Realtime WebSocket<br>
+            12개 테이블
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node devops">
+          <div class="an-title">자동화 스크립트</div>
+          <div class="an-items">
+            로또 데이터 갱신<br>
+            KBO 순위 업데이트<br>
+            Telegram 알림
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 로드맵 -->
+    <div class="section-title">향후 로드맵</div>
+    <div class="roadmap-row">
+      <div class="roadmap-card">
+        <h4>라이프스타일 콘텐츠 확장</h4>
+        <div class="roadmap-item"><div class="rdot"></div><div>건강·운동 서비스 — 루틴 추천, 운동 기록</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>독서 취향 탐색 — 장르별 추천 시스템</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>여행·취미 콘텐츠 — 라이프스타일 허브 확장</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>생활 밀착형 신규 서비스 지속 추가</div></div>
+      </div>
+      <div class="roadmap-card">
+        <h4>플랫폼 고도화</h4>
+        <div class="roadmap-item"><div class="rdot"></div><div>World Cup 예측 정식 서비스 오픈</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>취향 기반 유저 매칭·소셜 기능</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>PWA 지원 — 홈 화면 추가·오프라인</div></div>
+        <div class="roadmap-item"><div class="rdot"></div><div>구독 멤버십 — Life 포인트 패키지 확대</div></div>
+      </div>
+    </div>
+
+    <!-- 개발 히스토리 -->
+    <div class="section-title">개발 히스토리 — 73일 · 301 커밋 · 5 Chapters</div>
+    <div class="history-grid">
+      <div class="chapter-card">
+        <div class="ch-num">CH. 01</div>
+        <div class="ch-title">Foundation</div>
+        <div class="ch-desc">로또 · MOMOK<br>Supabase 연동<br>식당 기능</div>
+      </div>
+      <div class="chapter-card">
+        <div class="ch-num">CH. 02</div>
+        <div class="ch-title">Enhancement</div>
+        <div class="ch-desc">스마트 필터링<br>멤버십 · MOMOK Best<br>회원가입</div>
+      </div>
+      <div class="chapter-card">
+        <div class="ch-num">CH. 03</div>
+        <div class="ch-title">Prediction &amp; Taste</div>
+        <div class="ch-desc">KBO 예측<br>취향 알기 33문항<br>취향 프로필</div>
+      </div>
+      <div class="chapter-card">
+        <div class="ch-num">CH. 04</div>
+        <div class="ch-title">Games &amp; Auto</div>
+        <div class="ch-desc">코브라 멀티<br>만다라트<br>Telegram 자동화</div>
+      </div>
+      <div class="chapter-card">
+        <div class="ch-num">CH. 05</div>
+        <div class="ch-title">Hub Structure</div>
+        <div class="ch-desc">블로커스 · 할리갈리<br>4대 허브 구조<br>월간 회고</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-num">Page 3 / 3 &nbsp;·&nbsp; jwkim1001 Service Proposal</div>
+</div>
+
+</body>
+</html>
