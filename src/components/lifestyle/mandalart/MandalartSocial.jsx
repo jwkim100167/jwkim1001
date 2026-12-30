@@ -4,6 +4,8 @@ import { useAuth } from '../../../context/AuthContext';
 import {
   getMyPublic, setMyPublic, getSocialFeed, toggleLike,
 } from '../../../services/lifestyle/mandalartSocialService';
+import { currentYear, yearOptions } from '../../../utils/lifestyle/mandalartUtils';
+import YearTabs from './YearTabs';
 import './MandalartGroups.css';
 import './MandalartSocial.css';
 
@@ -26,31 +28,33 @@ const MandalartSocial = () => {
   const [isPublic, setIsPublic] = useState(null); // null: 만다라트 미작성
   const [message, setMessage] = useState('');
   const [likingId, setLikingId] = useState(null);
+  const [year, setYear] = useState(currentYear); // 공개·피드는 연도마다 따로
 
   const loadFeed = async () => {
-    setFeed(await getSocialFeed(user.id));
+    setFeed(await getSocialFeed(user.id, year));
   };
 
   useEffect(() => {
     if (!isAuthenticated || !user) return;
     const load = async () => {
       setLoading(true);
-      const [pub] = await Promise.all([getMyPublic(user.id), loadFeed()]);
+      setMessage('');
+      const [pub] = await Promise.all([getMyPublic(user.id, year), loadFeed()]);
       setIsPublic(pub);
       setLoading(false);
     };
     load();
-  }, [isAuthenticated, user?.id]);
+  }, [isAuthenticated, user?.id, year]);
 
   const handleTogglePublic = async () => {
     const next = !isPublic;
     if (next && !window.confirm(
-      '내 만다라트를 소셜에 공개할까요?\n\n' +
+      `내 ${year} 만다라트를 소셜에 공개할까요?\n\n` +
       '· 모든 회원이 제목·목표·진행도·상태를 볼 수 있어요.\n' +
       '· 메모는 공개되지 않아요.\n' +
       '· 언제든 다시 비공개로 바꿀 수 있어요.'
     )) return;
-    const result = await setMyPublic(user.id, next);
+    const result = await setMyPublic(user.id, year, next);
     if (result.error) { setMessage(result.error); return; }
     setIsPublic(result.isPublic);
     setMessage(result.isPublic ? '소셜에 공개했어요.' : '비공개로 바꿨어요. 소셜에서 내려갔어요.');
@@ -84,17 +88,18 @@ const MandalartSocial = () => {
         <h1 className="mgroup-title">만다라트 소셜</h1>
         <Link to="/mandalart/groups" className="msocial-nav">👥 그룹</Link>
       </div>
+      <YearTabs years={yearOptions([year])} value={year} onChange={setYear} />
 
       <div className="mgroup-body">
         <div className="mgroup-forms">
           <div className="msocial-public">
             <div className="msocial-public-text">
               <span className="msocial-public-title">
-                내 만다라트 {isPublic ? '🌐 공개 중' : '🔒 비공개'}
+                내 {year} 만다라트 {isPublic ? '🌐 공개 중' : '🔒 비공개'}
               </span>
               <span className="msocial-public-desc">
                 {isPublic === null
-                  ? '만다라트를 먼저 작성하면 공개할 수 있어요.'
+                  ? `${year}년 만다라트를 먼저 작성하면 공개할 수 있어요.`
                   : '공개하면 모든 회원이 볼 수 있어요. 메모는 공개되지 않아요.'}
               </span>
             </div>
@@ -123,7 +128,7 @@ const MandalartSocial = () => {
         {loading ? (
           <div className="mgroup-empty">소셜 불러오는 중...</div>
         ) : list.length === 0 ? (
-          <div className="mgroup-empty">아직 공개된 만다라트가 없어요. 첫 번째로 공개해보세요!</div>
+          <div className="mgroup-empty">아직 공개된 {year} 만다라트가 없어요. 첫 번째로 공개해보세요!</div>
         ) : (
           <div className="mgroup-list">
             {list.map((item, i) => {
@@ -158,7 +163,7 @@ const MandalartSocial = () => {
                         {isMe ? '받은 응원' : item.likedByMe ? '응원함' : '응원하기'} {item.likeCount}
                       </button>
                       <Link
-                        to={isMe ? '/mandalart' : `/mandalart/view/${item.userId}`}
+                        to={`${isMe ? '/mandalart' : `/mandalart/view/${item.userId}`}?year=${year}`}
                         className="mgroup-view"
                       >🎯 {isMe ? '내 만다라트 보기' : `${item.name}님의 만다라트 보기`} →</Link>
                     </div>

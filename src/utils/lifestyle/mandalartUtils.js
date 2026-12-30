@@ -139,6 +139,39 @@ export function normalizeSettings(raw) {
   return { ...DEFAULT_SETTINGS, ...(raw || {}), targetRate };
 }
 
+// ── 연도 ──
+// 만다라트는 사용자당 연도별 1개. 연도 컬럼이 생기기 전 데이터는 모두 FIRST_YEAR
+export const FIRST_YEAR = 2026;
+
+export function currentYear(now = new Date()) {
+  return now.getFullYear();
+}
+
+// ?year= 값 → 연도 (없거나 이상하면 올해)
+export function parseYear(raw, now = new Date()) {
+  const y = Number(raw);
+  return Number.isInteger(y) && y >= FIRST_YEAR && y <= currentYear(now) + 1 ? y : currentYear(now);
+}
+
+// 연도 탭: FIRST_YEAR ~ 올해 (12월에는 내년도 미리 쓸 수 있게) + 이미 있는 연도
+export function yearOptions(extra = [], now = new Date()) {
+  const last = currentYear(now) + (now.getMonth() === 11 ? 1 : 0);
+  const years = new Set(extra.filter(Number.isInteger));
+  for (let y = FIRST_YEAR; y <= last; y++) years.add(y);
+  return [...years].sort((a, b) => a - b);
+}
+
+// 아무 칸에도 제목이 없는 만다라트인지
+export function isBlankMandalart(cells) {
+  return !cells.some(hasText);
+}
+
+// 작년 만다라트 가져오기: 제목만 복사 (달성 기준·진행도·실천 컨디션·메모는 비움)
+export function copyTitles(prevCells) {
+  const titleOf = new Map(prevCells.map(c => [c.id, c.text ?? '']));
+  return initEmptyState().map(c => ({ ...c, text: titleOf.get(c.id) ?? '' }));
+}
+
 // 목표 달성 여부 (null = 미정 → 미달성)
 export function isAchieved(pct, targetRate) {
   return pct !== null && pct !== undefined && pct >= targetRate;

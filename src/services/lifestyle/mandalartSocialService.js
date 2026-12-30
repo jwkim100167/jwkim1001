@@ -4,12 +4,13 @@ import { normalizeCells, getTotalProgress, normalizeSettings, isAchieved } from 
 
 const FEED_SIZE = 10;
 
-// 내 만다라트 소셜 공개 여부 (row 없으면 null)
-export async function getMyPublic(userId) {
+// 그 연도 만다라트의 소셜 공개 여부 (row 없으면 null). 공개는 연도마다 따로
+export async function getMyPublic(userId, year) {
   const { data, error } = await supabase
     .from('mandalartTable')
     .select('is_public')
     .eq('user_id', userId)
+    .eq('year', year)
     .maybeSingle();
 
   if (error) {
@@ -19,31 +20,34 @@ export async function getMyPublic(userId) {
   return data ? !!data.is_public : null;
 }
 
-export async function setMyPublic(userId, isPublic) {
+export async function setMyPublic(userId, year, isPublic) {
   const { data, error } = await supabase
     .from('mandalartTable')
     .update({ is_public: isPublic })
     .eq('user_id', userId)
+    .eq('year', year)
     .select('is_public');
 
   if (error) {
     console.error('공개 설정 변경 실패:', error);
     return { error: '공개 설정 변경에 실패했습니다.' };
   }
-  if (!data?.length) return { error: '만다라트를 먼저 작성한 후 공개할 수 있어요.' };
-  writeLogs(userId, [{ type: 'visibility', after: String(!!data[0].is_public) }]);
+  if (!data?.length) return { error: `${year}년 만다라트를 먼저 작성한 후 공개할 수 있어요.` };
+  writeLogs(userId, [{ type: 'visibility', after: String(!!data[0].is_public) }], year);
   return { isPublic: !!data[0].is_public };
 }
 
-export async function isMandalartPublic(userId) {
-  return (await getMyPublic(userId)) === true;
+export async function isMandalartPublic(userId, year) {
+  return (await getMyPublic(userId, year)) === true;
 }
 
-// 소셜 피드: 공개된 만다라트의 최신순 / 응원순 각 10개
-export async function getSocialFeed(viewerId) {
+// 소셜 피드: 그 연도에 공개된 만다라트의 최신순 / 응원순 각 10개
+// 응원은 연도와 상관없이 사람 단위 (mandalartLikeTable 에 연도 없음)
+export async function getSocialFeed(viewerId, year) {
   const { data: rows, error } = await supabase
     .from('mandalartTable')
     .select('user_id, cells, updated_at, settings')
+    .eq('year', year)
     .eq('is_public', true);
 
   if (error) {

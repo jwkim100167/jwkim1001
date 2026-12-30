@@ -1039,6 +1039,16 @@
   cursor: pointer;
   white-space: nowrap;
 }
+.start-banner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.start-banner-btn.secondary {
+  background: #fff;
+  color: #4A6FDC;
+  border: 1px solid #4A6FDC;
+}
 
 /* ── 패널: 단계 안내 / 실천 컨디션 ── */
 .panel-step-hint {

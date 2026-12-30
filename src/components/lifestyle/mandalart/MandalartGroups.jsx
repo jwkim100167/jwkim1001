@@ -6,8 +6,11 @@ import {
   renameGroup, transferOwner, setMemberColor,
 } from '../../../services/lifestyle/mandalartGroupService';
 import { getGroupLogs } from '../../../services/lifestyle/mandalartLogService';
-import { MEMBER_COLORS, GROUP_MAX_MEMBERS, memberColorHex } from '../../../utils/lifestyle/mandalartUtils';
+import {
+  MEMBER_COLORS, GROUP_MAX_MEMBERS, memberColorHex, currentYear, yearOptions,
+} from '../../../utils/lifestyle/mandalartUtils';
 import { GroupLogList } from './MandalartLogList';
+import YearTabs from './YearTabs';
 import './MandalartGroups.css';
 import './MandalartSocial.css';
 
@@ -31,6 +34,7 @@ const MandalartGroups = () => {
   const [editName, setEditName] = useState('');
   const [groupTab, setGroupTab] = useState('members'); // 'members' | 'activity'
   const [activity, setActivity] = useState({}); // groupId → { logs, names }
+  const [year, setYear] = useState(currentYear); // 멤버 진행률을 볼 만다라트 연도
 
   const loadGroups = async () => {
     if (!user) return;
@@ -47,15 +51,24 @@ const MandalartGroups = () => {
     if (openGroupId === groupId) { setOpenGroupId(null); return; }
     setOpenGroupId(groupId);
     setGroupTab('members');
-    const list = await getGroupMembers(groupId);
+    const list = await getGroupMembers(groupId, year);
     setMembers(prev => ({ ...prev, [groupId]: list }));
+  };
+
+  // 연도를 바꾸면 멤버 진행률을 그 연도 기준으로 다시 불러옴
+  const changeYear = async (nextYear) => {
+    setYear(nextYear);
+    setMembers({});
+    if (!openGroupId) return;
+    const list = await getGroupMembers(openGroupId, nextYear);
+    setMembers({ [openGroupId]: list });
   };
 
   // 그룹 활동 탭: 멤버 목록 기준으로 활동 로그 조회 (열 때마다 새로고침)
   const openActivity = async (groupId) => {
     setGroupTab('activity');
     setActivity(prev => ({ ...prev, [groupId]: null }));
-    const list = members[groupId] ?? await getGroupMembers(groupId);
+    const list = members[groupId] ?? await getGroupMembers(groupId, year);
     const result = await getGroupLogs(groupId, list.map(m => m.userId));
     setActivity(prev => ({ ...prev, [groupId]: result }));
   };
@@ -114,7 +127,7 @@ const MandalartGroups = () => {
   const handleColor = async (groupId, color) => {
     const result = await setMemberColor(user.id, groupId, color);
     if (result.error) setMessage(result.error);
-    const list = await getGroupMembers(groupId);
+    const list = await getGroupMembers(groupId, year);
     setMembers(prev => ({ ...prev, [groupId]: list }));
   };
 
@@ -153,6 +166,7 @@ const MandalartGroups = () => {
         <h1 className="mgroup-title">만다라트 그룹</h1>
         <Link to="/mandalart/social" className="msocial-nav">🌐 소셜</Link>
       </div>
+      <YearTabs years={yearOptions([year])} value={year} onChange={changeYear} />
 
       <div className="mgroup-body">
         <div className="mgroup-forms">
@@ -301,7 +315,7 @@ const MandalartGroups = () => {
                           {m.achieved && <span className="mgroup-achieved">🎉 달성</span>}
                         </div>
                         <Link
-                          to={m.userId === user.id ? '/mandalart' : `/mandalart/view/${m.userId}`}
+                          to={`${m.userId === user.id ? '/mandalart' : `/mandalart/view/${m.userId}`}?year=${year}`}
                           className="mgroup-view"
                         >🎯 {m.userId === user.id ? '내 만다라트 보기' : `${m.name}님의 만다라트 보기`} →</Link>
                       </div>

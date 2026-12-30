@@ -6,10 +6,11 @@ import { loadMandalartSettings, saveMandalartSettings } from './mandalartService
 const GROUP_FEED_SIZE = 200; // 날짜·멤버별 건수 요약용으로 넉넉히
 const CALENDAR_FEED_SIZE = 1000; // 달력 한 달치
 
-function toRow(userId, entry) {
+function toRow(userId, entry, year) {
   return {
     user_id: userId,
     group_id: entry.group_id ?? null,
+    year: entry.group_id ? null : (year ?? null), // 그룹 로그는 연도와 무관
     type: entry.type,
     cell_id: entry.cell_id ?? null,
     label: entry.label ?? null,
@@ -21,10 +22,11 @@ function toRow(userId, entry) {
 
 // 로그는 합치거나 지우지 않고 계속 쌓음 (insert only)
 // 기록 실패는 만다라트 저장에 영향을 주지 않도록 에러만 출력
-export async function writeLogs(userId, entries) {
+// year: 어느 연도 만다라트의 변경인지 (그룹 로그는 생략)
+export async function writeLogs(userId, entries, year = null) {
   if (!userId || !entries?.length) return;
   try {
-    const { error } = await supabase.from('mandalartLogTable').insert(entries.map(e => toRow(userId, e)));
+    const { error } = await supabase.from('mandalartLogTable').insert(entries.map(e => toRow(userId, e, year)));
     if (error) console.error('로그 기록 실패:', error);
   } catch (e) {
     console.error('로그 기록 실패:', e);
@@ -32,20 +34,31 @@ export async function writeLogs(userId, entries) {
 }
 
 // 내 로그 초기화 시각 (settings.logClearedAt). 로그 행은 지우지 않으므로 그룹 로그에는 그대로 남음
+// 연도별 행마다 settings 가 따로 있으므로 가장 최근 초기화 시각을 쓴다
 async function getLogClearedAt(userId) {
-  const settings = await loadMandalartSettings(userId);
-  return settings?.logClearedAt ?? null;
+  const { data, error } = await supabase
+    .from('mandalartTable')
+    .select('settings')
+    .eq('user_id', userId);
+
+  if (error) {
+    console.error('로그 초기화 시각 조회 실패:', error);
+    return null;
+  }
+  const times = (data || []).map(r => r.settings?.logClearedAt).filter(Boolean).sort();
+  return times.length ? times[times.length - 1] : null;
 }
 
-// 내 로그 초기화: 지금 시각을 기록 → 내 로그에서는 이후 로그만 표시
-export async function clearMyLogs(userId) {
+// 내 로그 초기화: 지금 시각을 지금 보고 있는 연도 행에 기록 → 내 로그에서는 이후 로그만 표시
+export async function clearMyLogs(userId, year) {
   const clearedAt = new Date().toISOString();
-  const settings = { ...(await loadMandalartSettings(userId) || {}), logClearedAt: clearedAt };
+  const settings = { ...(await loadMandalartSettings(userId, year) || {}), logClearedAt: clearedAt };
 
   const { data, error } = await supabase
     .from('mandalartTable')
     .update({ settings })
     .eq('user_id', userId)
+    .eq('year', year)
     .select('user_id');
 
   if (error) {
@@ -53,7 +66,7 @@ export async function clearMyLogs(userId) {
     return { error: '내 로그 초기화에 실패했습니다.' };
   }
   // 만다라트를 아직 저장한 적 없는 사용자 → 빈 만다라트와 함께 설정 행 생성
-  if (!data?.length && !(await saveMandalartSettings(userId, settings, initEmptyState()))) {
+  if (!data?.length && !(await saveMandalartSettings(userId, year, settings, initEmptyState()))) {
     return { error: '내 로그 초기화에 실패했습니다.' };
   }
   return { clearedAt };

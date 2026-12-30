@@ -4,7 +4,7 @@ import { isMandalartPublic } from './mandalartSocialService';
 import { writeLogs } from './mandalartLogService';
 import {
   normalizeCells, getTotalProgress, normalizeSettings, isAchieved,
-  MEMBER_COLORS, GROUP_MAX_MEMBERS, firstFreeColor,
+  MEMBER_COLORS, GROUP_MAX_MEMBERS, firstFreeColor, currentYear,
 } from '../../utils/lifestyle/mandalartUtils';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0/O, 1/I 제외
@@ -196,8 +196,8 @@ export async function getMyGroups(userId) {
   }));
 }
 
-// 그룹 멤버 목록 (+ 만다라트 달성률, 핵심목표)
-export async function getGroupMembers(groupId) {
+// 그룹 멤버 목록 (+ 그 연도 만다라트의 달성률, 핵심목표)
+export async function getGroupMembers(groupId, year = currentYear()) {
   const { data: memberships, error } = await supabase
     .from('mandalartGroupMemberTable')
     .select('user_id, joined_at, color')
@@ -214,7 +214,7 @@ export async function getGroupMembers(groupId) {
 
   const [{ data: users }, { data: mandalarts }] = await Promise.all([
     supabase.from('userTable').select('id, login_id, userName').in('id', userIds),
-    supabase.from('mandalartTable').select('user_id, cells, updated_at, settings').in('user_id', userIds),
+    supabase.from('mandalartTable').select('user_id, cells, updated_at, settings').eq('year', year).in('user_id', userIds),
   ]);
 
   return userIds.map(uid => {
@@ -265,19 +265,19 @@ async function isGroupMate(viewerId, targetId) {
   return data.some(d => d.user_id === targetId && viewerGroups.has(d.group_id));
 }
 
-// 그룹원 또는 소셜 공개된 만다라트 조회 (메모 제외)
-export async function loadMemberMandalart(viewerId, targetId) {
+// 그룹원 또는 그 연도를 소셜에 공개한 사람의 만다라트 조회 (메모 제외)
+export async function loadMemberMandalart(viewerId, targetId, year) {
   const [mate, isPublic] = await Promise.all([
     isGroupMate(viewerId, targetId),
-    isMandalartPublic(targetId),
+    isMandalartPublic(targetId, year),
   ]);
   if (!mate && !isPublic) {
     return { error: '같은 그룹 멤버이거나 소셜에 공개된 만다라트만 볼 수 있습니다.' };
   }
 
   const [cells, settings, { data: target }] = await Promise.all([
-    loadMandalartFromDB(targetId),
-    loadMandalartSettings(targetId),
+    loadMandalartFromDB(targetId, year),
+    loadMandalartSettings(targetId, year),
     supabase.from('userTable').select('login_id, userName').eq('id', targetId).maybeSingle(),
   ]);
 

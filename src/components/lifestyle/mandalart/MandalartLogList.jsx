@@ -290,7 +290,7 @@ const GroupLogs = ({ userId, category, view }) => {
 
 // 활동 로그 창: [내 로그 | 그룹 로그] 토글 + 카테고리 필터
 // onCleared(clearedAt): 내 로그 초기화 후 화면이 들고 있는 설정에도 반영하도록 알림
-export const LogPanel = ({ userId, onCleared }) => {
+export const LogPanel = ({ userId, year, onCleared }) => {
   const [scope, setScope] = useState('me'); // 'me' | 'group'
   const [category, setCategory] = useState('all');
   const [confirmClear, setConfirmClear] = useState(false);
@@ -301,7 +301,7 @@ export const LogPanel = ({ userId, onCleared }) => {
 
   const handleClear = async () => {
     setClearing(true);
-    const result = await clearMyLogs(userId);
+    const result = await clearMyLogs(userId, year);
     setClearing(false);
     if (result.error) { setClearError(result.error); return; }
     setClearError('');

@@ -1,0 +1,27 @@
+/* ── 만다라트 연도 선택 칩 ── */
+.year-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* 전역 button 기본값을 덮도록 클래스 두 개로 */
+.year-tabs .year-tab {
+  padding: 4px 14px;
+  border: 1px solid #D1D5DB;
+  border-radius: 14px;
+  background: #fff;
+  color: #4B5563;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.year-tabs .year-tab:hover { background: #EEF2FF; }
+.year-tabs .year-tab.active {
+  border-color: #4A6FDC;
+  background: #4A6FDC;
+  color: #fff;
+}
+.year-tabs .year-tab:focus:not(:focus-visible) { outline: none; }

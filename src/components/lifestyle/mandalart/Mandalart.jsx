@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import {
   loadMandalartFromDB, saveMandalartToDB, loadMandalartSettings, saveMandalartSettings,
+  listMandalartYears,
 } from '../../../services/lifestyle/mandalartService';
 import { loadMemberMandalart } from '../../../services/lifestyle/mandalartGroupService';
 import { writeLogs } from '../../../services/lifestyle/mandalartLogService';
 import { diffCells, NUMERIC_FIELDS, TEXT_FIELDS } from '../../../utils/lifestyle/mandalartLog';
 import { LogPanel } from './MandalartLogList';
+import YearTabs from './YearTabs';
 import {
   SECTOR_COLORS, STATUS_CONFIG, CENTER_TO_SECTOR, getLinkedId, isCenterSectorCell,
   getSectorIndex, isCenterOfSector, initEmptyState, normalizeCells,
@@ -15,6 +17,7 @@ import {
   TARGET_OPTIONS, DEFAULT_SETTINGS, normalizeSettings, isAchieved,
   CELL_ROLE_NAMES, getCellRole, getSubGoalNo,
   hasText, getLockReason, getSubGoalCell,
+  FIRST_YEAR, currentYear, parseYear, yearOptions, isBlankMandalart, copyTitles,
 } from '../../../utils/lifestyle/mandalartUtils';
 import './Mandalart.css';
 
@@ -38,7 +41,8 @@ function saveToStorage(cells) {
   } catch {}
 }
 
-const Mandalart = () => {
+// 한 연도의 만다라트. 연도를 바꾸면 key 로 새로 마운트되어 상태가 모두 초기화된다
+const MandalartBoard = ({ year, years, onYearChange }) => {
   const { user, isAuthenticated } = useAuth();
   // /mandalart/view/:userId → 그룹원 만다라트 읽기 전용 모드
   const { userId: viewUserId } = useParams();
@@ -86,7 +90,7 @@ const Mandalart = () => {
           return;
         }
         setLoadingDB(true);
-        const result = await loadMemberMandalart(user.id, Number(viewUserId));
+        const result = await loadMemberMandalart(user.id, Number(viewUserId), year);
         if (result.error) {
           setViewError(result.error);
         } else {
@@ -101,12 +105,14 @@ const Mandalart = () => {
       if (isAuthenticated && user) {
         setLoadingDB(true);
         const [dbCells, dbSettings] = await Promise.all([
-          loadMandalartFromDB(user.id),
-          loadMandalartSettings(user.id),
+          loadMandalartFromDB(user.id, year),
+          loadMandalartSettings(user.id, year),
         ]);
         setSettings(normalizeSettings(dbSettings));
-        // DB에 없으면 localStorage 데이터 마이그레이션 or 빈 상태
-        const loaded = dbCells && Array.isArray(dbCells) ? normalizeCells(dbCells) : loadFromStorage();
+        // DB에 없으면 localStorage 데이터 마이그레이션(첫해만) or 빈 상태
+        const loaded = dbCells && Array.isArray(dbCells)
+          ? normalizeCells(dbCells)
+          : year === FIRST_YEAR ? loadFromStorage() : initEmptyState();
         loggedNumericRef.current = loaded;
         loggedTextRef.current = loaded;
         loadedCellsRef.current = loaded;
@@ -131,12 +137,12 @@ const Mandalart = () => {
       // DB 저장 debounce 1초
       if (saveDebounceRef.current) clearTimeout(saveDebounceRef.current);
       saveDebounceRef.current = setTimeout(async () => {
-        const saved = await saveMandalartToDB(user.id, cells);
+        const saved = await saveMandalartToDB(user.id, year, cells);
         if (!saved) return;
         // 진행도·상태 변경과 달성 이벤트를 활동 로그로 기록
         const entries = diffCells(loggedNumericRef.current, cells, settings.targetRate, { fields: NUMERIC_FIELDS });
         loggedNumericRef.current = cells;
-        writeLogs(user.id, entries);
+        writeLogs(user.id, entries, year);
       }, 1000);
     } else {
       saveToStorage(cells);
@@ -203,7 +209,7 @@ const Mandalart = () => {
     if (!entries.length) return;
     const updated = current.find(c => c.id === id);
     loggedTextRef.current = loggedTextRef.current.map(c => (c.id === id ? updated : c));
-    writeLogs(user.id, entries);
+    writeLogs(user.id, entries, year);
   };
   flushTextLogRef.current = flushTextLog;
 
@@ -306,9 +312,47 @@ const Mandalart = () => {
     const next = { ...settings, targetRate: rate };
     const prevRate = settings.targetRate;
     setSettings(next);
-    if (isAuthenticated && user && await saveMandalartSettings(user.id, next, cells)) {
-      writeLogs(user.id, [{ type: 'target_rate', before: String(prevRate), after: String(rate) }]);
+    if (isAuthenticated && user && await saveMandalartSettings(user.id, year, next, cells)) {
+      writeLogs(user.id, [{ type: 'target_rate', before: String(prevRate), after: String(rate) }], year);
     }
+  };
+
+  // 연도 전환 전에 입력 중이던 제목·달성 기준·메모 로그를 남긴다
+  const handleYearChange = (nextYear) => {
+    flushTextLog();
+    onYearChange(nextYear);
+  };
+
+  // 작년 만다라트 가져오기: 제목만 복사, 목표 달성률은 작년 설정을 이어받음
+  const prevYear = year - 1;
+  const canImportPrev = !readOnly && isAuthenticated && year > FIRST_YEAR && isBlankMandalart(cells);
+  const handleImportPrev = async () => {
+    const [prevCells, prevSettings] = await Promise.all([
+      loadMandalartFromDB(user.id, prevYear),
+      loadMandalartSettings(user.id, prevYear),
+    ]);
+    if (!Array.isArray(prevCells) || isBlankMandalart(prevCells)) {
+      alert(`${prevYear}년 만다라트가 없어요.`);
+      return;
+    }
+    if (!window.confirm(
+      `${prevYear}년 만다라트를 ${year}년으로 가져올까요?\n\n` +
+      '· 핵심 목표·세부 목표·실천 과제의 제목만 복사해요.\n' +
+      '· 달성 기준·진행도·실천 컨디션·메모는 비워요.\n' +
+      `· ${prevYear}년 만다라트는 그대로 남아요.`
+    )) return;
+    const next = copyTitles(normalizeCells(prevCells));
+    const nextSettings = { ...settings, targetRate: normalizeSettings(prevSettings).targetRate };
+    if (!await saveMandalartSettings(user.id, year, nextSettings, next)) {
+      alert('가져오기에 실패했어요. 다시 시도해 주세요.');
+      return;
+    }
+    // 가져온 제목은 로그 비교 기준에 포함 (칸을 열고 닫기만 해도 "제목 수정" 로그가 생기지 않게)
+    loggedNumericRef.current = next;
+    loggedTextRef.current = next;
+    loadedCellsRef.current = next; // 방금 저장했으므로 다시 저장하지 않음
+    setSettings(nextSettings);
+    setCells(next);
   };
 
   const handleCellProgressChange = (e) => {
@@ -526,13 +570,13 @@ const Mandalart = () => {
           {readOnly ? (
             <>
               <button className="back-btn back-btn-plain" onClick={() => navigate(-1)}>← 뒤로</button>
-              <h1 className="header-title">{viewName}님의 만다라트</h1>
+              <h1 className="header-title">{viewName}님의 {year} 만다라트</h1>
               <span className="user-badge">읽기 전용</span>
             </>
           ) : (
             <>
               <Link to="/" className="back-btn">← 홈</Link>
-              <h1 className="header-title">만다라트 [멤버십]</h1>
+              <h1 className="header-title">{year} 만다라트 [멤버십]</h1>
               {isAuthenticated && (
                 <>
                   <button className="log-btn" onClick={() => setLogOpen(true)}>📜 로그</button>
@@ -552,6 +596,9 @@ const Mandalart = () => {
             </>
           )}
         </div>
+        {(readOnly || isAuthenticated) && years.length > 1 && (
+          <YearTabs years={years} value={year} onChange={handleYearChange} />
+        )}
         <div className="global-progress">
           <span className="gp-label">전체 진행률</span>
           <div className="gp-track">
@@ -589,9 +636,16 @@ const Mandalart = () => {
               {' '}{CELL_ROLE_NAMES.action}의 진행도를 체크하면 돼요. 가운데 {CELL_ROLE_NAMES.core}는 나중에 적어도 돼요.
             </span>
           </div>
-          <button className="start-banner-btn" onClick={() => openPanel(getSubGoalCell(cells, 0))}>
-            {CELL_ROLE_NAMES.sub} 정하기
-          </button>
+          <div className="start-banner-actions">
+            <button className="start-banner-btn" onClick={() => openPanel(getSubGoalCell(cells, 0))}>
+              {CELL_ROLE_NAMES.sub} 정하기
+            </button>
+            {canImportPrev && (
+              <button className="start-banner-btn secondary" onClick={handleImportPrev}>
+                📥 {prevYear}년 만다라트 가져오기
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -802,6 +856,7 @@ const Mandalart = () => {
             </div>
             <LogPanel
               userId={user.id}
+              year={year}
               onCleared={(clearedAt) => setSettings(prev => ({ ...prev, logClearedAt: clearedAt }))}
             />
           </div>
@@ -821,6 +876,35 @@ const Mandalart = () => {
         </div>
       )}
     </div>
+  );
+};
+
+// /mandalart?year=2027 · /mandalart/view/:userId?year=2027 (year 없으면 올해)
+const Mandalart = () => {
+  const { user, isAuthenticated } = useAuth();
+  const { userId: viewUserId } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const year = parseYear(searchParams.get('year'));
+  const [myYears, setMyYears] = useState([]);
+
+  // 내 만다라트: 이미 만든 연도도 탭에 포함 (범위 밖 연도 대비)
+  useEffect(() => {
+    if (viewUserId || !isAuthenticated || !user) return;
+    listMandalartYears(user.id).then(setMyYears);
+  }, [isAuthenticated, user?.id, viewUserId]);
+
+  // 뒤로 가기가 연도 전환 대신 이전 화면으로 가도록 replace
+  const changeYear = (nextYear) => {
+    setSearchParams(nextYear === currentYear() ? {} : { year: String(nextYear) }, { replace: true });
+  };
+
+  return (
+    <MandalartBoard
+      key={year}
+      year={year}
+      years={yearOptions([...myYears, year])}
+      onYearChange={changeYear}
+    />
   );
 };
 
