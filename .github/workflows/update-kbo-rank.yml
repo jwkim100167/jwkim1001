@@ -1,10 +1,11 @@
 name: KBO 순위 자동 업데이트
 
 on:
-  schedule:
-    # 매일 새벽 5시 (KST) = UTC 20:00 (전날)
-    - cron: '0 20 * * *'
-  workflow_dispatch: # 수동 트리거 가능
+  # 매일 자동 실행은 꺼 둠 (2026 시즌 종료, 2027 개막 전).
+  # 다시 켜려면 아래 두 줄의 주석을 푼다: 매일 새벽 5시 (KST) = UTC 20:00 (전날)
+  # schedule:
+  #   - cron: '0 20 * * *'
+  workflow_dispatch: # 수동 트리거 가능 (Actions 탭 > Run workflow)
 
 jobs:
   update-rank:
