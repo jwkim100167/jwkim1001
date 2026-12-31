@@ -260,7 +260,7 @@ export const kboScheduleJob: ScheduleJob = {
   name: "kbo-schedule",
   cronExpression: "0 8 * * *", // 매일 08:00 KST
   timezone: "Asia/Seoul",
-  enabled: true,
+  enabled: false, // 비시즌이라 꺼 둠 (2027 개막 때 true 로)
   execute: async () => {
     const supabase = createClient(config.kboSupabase.url, config.kboSupabase.serviceKey);
 

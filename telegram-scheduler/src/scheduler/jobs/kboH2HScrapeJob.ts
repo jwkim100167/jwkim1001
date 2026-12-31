@@ -104,7 +104,7 @@ export const kboH2HScrapeJob: ScheduleJob = {
   name: "kbo-h2h-scrape",
   cronExpression: "30 0 * * *", // 매일 00:30 KST (경기 종료 후)
   timezone: "Asia/Seoul",
-  enabled: true,
+  enabled: false, // 비시즌이라 꺼 둠 (2027 개막 때 true 로)
   execute: async () => {
     const rows = await scrapeH2H();
     logger.info(`[kbo-h2h-scrape] 파싱 완료: ${rows.length}건`);
