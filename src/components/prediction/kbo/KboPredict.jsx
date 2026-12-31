@@ -1,7 +1,11 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getActualRank, getPredictions, findMyPrediction, getNextSchedule } from '../../../services/prediction/supabaseKbo';
+import { FIRST_SEASON, isSeasonClosed, seasonQuery } from '../../../utils/prediction/kboSeason';
+import { useSeason } from './useSeason';
+import SeasonTabs from './SeasonTabs';
 import './KboPredict.css';
+import './SeasonTabs.css';
 
 const BASE = 'https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular';
 const TEAMS = {
@@ -45,9 +49,10 @@ function computeRankNumbers(stats) {
   });
 }
 
+// actualRank 가 없으면(개막 전) 모두 0점
 function calcScore(userData, actualRank) {
   const predicted = userData.data.split('').map(Number);
-  const top5Actual = actualRank.slice(0, 5);
+  const top5Actual = actualRank ? actualRank.slice(0, 5) : [];
   const myTeam = parseInt(userData.myTeam, 10);
 
   let entryScore = 0;
@@ -65,8 +70,11 @@ function calcScore(userData, actualRank) {
   return { name: userData.name, myTeam, entryScore, exactScore, fanBonus, total: entryScore + exactScore + fanBonus, detail, submittedAt: userData.submittedAt ?? null };
 }
 
-export default function KboPredict() {
+// 한 시즌의 점수판. 시즌을 바꾸면 key 로 새로 마운트되어 상태가 모두 초기화된다
+function KboPredictBoard({ season, onSeasonChange }) {
   const navigate = useNavigate();
+  const closed = isSeasonClosed(season); // 지난 시즌은 수정 마감
+  const q = seasonQuery(season);
   const [actualRank, setActualRank] = useState(null);
   const [rankStats, setRankStats] = useState(null);
   const [users, setUsers] = useState(null);
@@ -91,20 +99,22 @@ export default function KboPredict() {
   useEffect(() => {
     async function loadData() {
       const [rankData, predData, schedule] = await Promise.all([
-        getActualRank(2026),
-        getPredictions(2026),
+        getActualRank(season),
+        getPredictions(season),
         getNextSchedule(),
       ]);
-      setActualRank(rankData?.rankOrder ?? MOCK_ACTUAL_RANK);
+      // MOCK 은 첫 시즌의 개발용. 새 시즌은 순위가 없으면 개막 전(actualRank = null)
+      const useMock = season === FIRST_SEASON;
+      setActualRank(rankData?.rankOrder ?? (useMock ? MOCK_ACTUAL_RANK : null));
       setRankStats(rankData?.rankStats ?? null);
-      setUsers(predData ?? MOCK_USERS);
-      setIsMock(!rankData || !predData);
+      setUsers(predData ?? (useMock ? MOCK_USERS : []));
+      setIsMock(useMock && (!rankData || !predData));
       setNextGames(schedule?.games ?? null);
       setNextGameDate(schedule?.date ?? null);
       setLoading(false);
     }
     loadData();
-  }, []);
+  }, [season]);
 
   const results = useMemo(() => {
     if (!actualRank || !users) return [];
@@ -182,7 +192,7 @@ export default function KboPredict() {
     setMySearching(true);
     setMyError('');
     setMyResult(null);
-    const found = await findMyPrediction({ name: myName.trim(), phone: rawPhone });
+    const found = await findMyPrediction({ name: myName.trim(), phone: rawPhone, season });
     setMySearching(false);
     if (!found) {
       setMyError('일치하는 정보가 없습니다. 이름과 전화번호를 확인해주세요.');
@@ -190,6 +200,8 @@ export default function KboPredict() {
       setMyResult(calcScore(found, actualRank));
     }
   };
+
+  const preseason = !actualRank; // 새 시즌 개막 전: 점수판·순위표 대신 안내
 
   if (loading) {
     return (
@@ -208,10 +220,26 @@ export default function KboPredict() {
         {/* 헤더 */}
         <div className="kbo-header">
           <button className="back-btn" onClick={() => navigate('/')}>← 홈</button>
-          <h1>⚾ 2026 KBO 순위 예측</h1>
+          <h1>⚾ {season} KBO 순위 예측</h1>
           <p className="kbo-subtitle">순위와 예측을 비교해 점수를 확인하세요.</p>
+          <SeasonTabs value={season} onChange={onSeasonChange} />
           {isMock && <div className="mock-badge">📋 MOCK DATA</div>}
         </div>
+
+        {preseason && (
+          <div className="kbo-season-notice">
+            {season} 시즌 개막 전이에요. 개막하면 실제 순위와 점수가 매일 갱신돼요.
+            <br />지금까지 <b>{users?.length ?? 0}명</b>이 예측했어요.
+            {!closed && (
+              <>
+                {' '}
+                <button className="my-score-edit-btn" onClick={() => navigate(`/kbo-predict/form${q}`)}>
+                  ✏️ 예측하러 가기
+                </button>
+              </>
+            )}
+          </div>
+        )}
 
         {/* 내 점수판 */}
         <section className="section-card my-score-section">
@@ -250,30 +278,35 @@ export default function KboPredict() {
                 <div className="my-score-result">
                   <div className="my-score-result-header">
                     <span className="my-score-name">{myResult.name}</span>
-                    <span className="my-score-total"><b>{myResult.total}</b>점</span>
+                    <span className="my-score-total">
+                      {preseason ? '개막 전' : <><b>{myResult.total}</b>점</>}
+                    </span>
                   </div>
                   <div className="prediction-list">
                     {myResult.detail.map((d) => (
-                      <div key={d.teamId} className={`prediction-item ${d.exactMatch ? 'exact' : d.inTop5 ? 'entry' : 'miss'}`}>
+                      <div key={d.teamId} className={`prediction-item ${preseason ? '' : d.exactMatch ? 'exact' : d.inTop5 ? 'entry' : 'miss'}`}>
                         <span className="pred-rank">{d.predictedRank}위 예측</span>
                         <span className="pred-team">
                           <img src={TEAMS[d.teamId].logo} alt={TEAMS[d.teamId].name} className="team-logo-xs" /> {TEAMS[d.teamId].name}
                         </span>
                         <span className="pred-result">
-                          {d.exactMatch ? '✅ +2' : d.inTop5 ? '🟡 +1' : '❌ 0'}
+                          {preseason ? '' : d.exactMatch ? '✅ +2' : d.inTop5 ? '🟡 +1' : '❌ 0'}
                         </span>
                       </div>
                     ))}
                   </div>
-                  <div className="score-breakdown">
-                    <span>가을야구 진입 <b>{myResult.entryScore}</b>점</span>
-                    <span>순위적중 <b>{myResult.exactScore}</b>점</span>
-                    <span>팬심보너스 <b>{myResult.fanBonus}</b>점</span>
-                    <span className="total-label">합계 <b>{myResult.total}</b>점</span>
-                  </div>
+                  {!preseason && (
+                    <div className="score-breakdown">
+                      <span>가을야구 진입 <b>{myResult.entryScore}</b>점</span>
+                      <span>순위적중 <b>{myResult.exactScore}</b>점</span>
+                      <span>팬심보너스 <b>{myResult.fanBonus}</b>점</span>
+                      <span className="total-label">합계 <b>{myResult.total}</b>점</span>
+                    </div>
+                  )}
+                  {!closed && (
                   <button
                     className="my-score-edit-btn"
-                    onClick={() => navigate('/kbo-predict/form', {
+                    onClick={() => navigate(`/kbo-predict/form${q}`, {
                       state: {
                         editMode: true,
                         name: myResult.name,
@@ -285,13 +318,15 @@ export default function KboPredict() {
                   >
                     ✏️ 예측 수정하기
                   </button>
+                  )}
                 </div>
               )}
             </div>
           )}
         </section>
 
-        {/* 예측 점수판 — TOP 3 */}
+        {/* 예측 점수판 — TOP 3 (개막 전에는 숨김) */}
+        {!preseason && (
         <section className="section-card">
           <h2 className="section-title">🎯 예측 점수판</h2>
           <div className="score-legend">
@@ -397,6 +432,8 @@ export default function KboPredict() {
           )}
         </section>
 
+        )}
+
         {/* 현황판 */}
         <section className="section-card">
           <h2 className="section-title">📊 가을야구 예측 현황판</h2>
@@ -404,7 +441,7 @@ export default function KboPredict() {
             {Object.entries(teamPickCount)
               .sort((a, b) => b[1] - a[1])
               .map(([teamId, count]) => {
-                const pct = users ? Math.round((count / users.length) * 100) : 0;
+                const pct = users?.length ? Math.round((count / users.length) * 100) : 0;
                 const tid = parseInt(teamId, 10);
                 return (
                   <div key={teamId} className={`pick-cell ${pct >= 50 ? 'top5' : ''}`}>
@@ -417,7 +454,8 @@ export default function KboPredict() {
           </div>
         </section>
 
-        {/* 실제 순위표 */}
+        {/* 실제 순위표 (개막 전에는 숨김) */}
+        {!preseason && (
         <section className="section-card">
           <h2 className="section-title">🏆 실제 순위표</h2>
 
@@ -525,6 +563,8 @@ export default function KboPredict() {
           </div>
         </section>
 
+        )}
+
         {/* 채점 기준 */}
         <section className="section-card rules-card">
           <h2 className="section-title">📌 채점 기준</h2>
@@ -544,4 +584,10 @@ export default function KboPredict() {
       </div>
     </div>
   );
+}
+
+// /kbo-predict/result?season=2026 (season 없으면 최신 시즌)
+export default function KboPredict() {
+  const [season, setSeason] = useSeason();
+  return <KboPredictBoard key={season} season={season} onSeasonChange={setSeason} />;
 }

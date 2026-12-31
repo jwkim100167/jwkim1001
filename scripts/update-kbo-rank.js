@@ -32,7 +32,14 @@ if (!SUPABASE_URL || !SERVICE_KEY) {
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
-const SEASON = 2026;
+// 시즌 = KST 기준 올해 (KBO_SEASON 환경변수로 직접 지정 가능)
+// 1~2월은 비시즌이라 건너뛴다. 3~4월 개막 전에는 Daum 에 지난 시즌 최종 순위가 떠 있으므로
+// 모든 팀이 이미 100경기 넘게 치른 표면 새 시즌 순위로 저장하지 않는다
+const nowKst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+const SEASON_OVERRIDE = Number(process.env.KBO_SEASON) || null;
+const SEASON = SEASON_OVERRIDE ?? nowKst.getUTCFullYear();
+const KST_MONTH = nowKst.getUTCMonth() + 1;
+const STALE_GAMES = 100;
 
 // 팀명 → 내부 ID 매핑
 const TEAM_NAME_MAP = {
@@ -105,6 +112,11 @@ async function scrapeStandings() {
 }
 
 async function main() {
+  if (!SEASON_OVERRIDE && KST_MONTH < 3) {
+    console.log(`⏸️  ${KST_MONTH}월은 비시즌 — ${SEASON} 시즌 순위 업데이트를 건너뜁니다.`);
+    process.exit(0);
+  }
+
   const rows = await scrapeStandings();
 
   if (!rows || rows.length < 10) {
@@ -132,6 +144,11 @@ async function main() {
   if (rankOrder.length < 10) {
     console.error(`❌ 팀 수 부족 (${rankOrder.length}/10). 팀명 매핑을 확인하세요.`);
     process.exit(1);
+  }
+
+  if (!SEASON_OVERRIDE && KST_MONTH <= 4 && rankStats.every((st) => st.w + st.d + st.l >= STALE_GAMES)) {
+    console.log(`⏸️  모든 팀이 ${STALE_GAMES}경기 이상 — 지난 시즌 최종 순위로 보고 ${SEASON} 시즌에 저장하지 않습니다.`);
+    process.exit(0);
   }
 
   // Supabase 업데이트

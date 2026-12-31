@@ -1,0 +1,38 @@
+/* ── KBO 시즌 선택 칩 (어두운 배경용) ── */
+.kbo-season-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.kbo-season-tabs .kbo-season-tab {
+  padding: 6px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kbo-season-tabs .kbo-season-tab:hover { background: rgba(255, 255, 255, 0.18); }
+.kbo-season-tabs .kbo-season-tab.active {
+  border-color: #ffd60a;
+  background: #ffd60a;
+  color: #0f2027;
+}
+
+/* 개막 전·마감 안내 */
+.kbo-season-notice {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 214, 10, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 214, 10, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}

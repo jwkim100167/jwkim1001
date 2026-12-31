@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { addPrediction, updatePrediction } from '../../../services/prediction/supabaseKbo';
+import { isSeasonClosed, seasonQuery } from '../../../utils/prediction/kboSeason';
+import { useSeason } from './useSeason';
 import './KboPredictForm.css';
+import './SeasonTabs.css';
 
 const BASE = 'https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/KBOHome/resources/images/emblem/regular';
 const TEAMS = [
@@ -29,6 +32,9 @@ function formatPhone(raw) {
 export default function KboPredictForm() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [season] = useSeason();
+  const closed = isSeasonClosed(season); // 지난 시즌은 예측·수정 마감
+  const q = seasonQuery(season);
   const editState = location.state; // { editMode, name, phone (raw), data, myTeam }
   const isEditMode = editState?.editMode === true;
 
@@ -73,13 +79,14 @@ export default function KboPredictForm() {
     if (!/^010\d{8}$/.test(rawPhone)) { setError('전화번호를 올바르게 입력해주세요. (010-XXXX-XXXX)'); return; }
     if (picks.length < 5) { setError('5강 팀을 모두 선택해주세요.'); return; }
     if (!myTeam) { setError('응원팀을 선택해주세요.'); return; }
+    if (closed) { setError(`${season} 시즌 예측은 마감됐어요.`); return; }
 
     setSubmitting(true);
     setError('');
     const data = picks.join(''); // e.g. "31856"
     const ok = isEditMode
-      ? await updatePrediction({ name: name.trim(), phone: rawPhone, data, myTeam, season: 2026 })
-      : await addPrediction({ name: name.trim(), phone: rawPhone, data, myTeam, season: 2026 });
+      ? await updatePrediction({ name: name.trim(), phone: rawPhone, data, myTeam, season })
+      : await addPrediction({ name: name.trim(), phone: rawPhone, data, myTeam, season });
     setSubmitting(false);
 
     if (ok === true) {
@@ -110,7 +117,7 @@ export default function KboPredictForm() {
                 );
               })}
             </div>
-            <button className="submit-btn" onClick={() => navigate('/kbo-predict/result')}>
+            <button className="submit-btn" onClick={() => navigate(`/kbo-predict/result${q}`)}>
               점수판 보기 →
             </button>
             <button className="secondary-btn" onClick={() => navigate('/')}>홈으로</button>
@@ -123,12 +130,18 @@ export default function KboPredictForm() {
   return (
     <div className="form-page">
       <div className="form-container">
-        <button className="form-back-btn" onClick={() => navigate('/kbo-predict')}>← 뒤로</button>
+        <button className="form-back-btn" onClick={() => navigate(`/kbo-predict${q}`)}>← 뒤로</button>
 
         <div className="form-header">
-          <h1>{isEditMode ? '✏️ 예측 수정' : '✏️ 2026 KBO 순위 예측'}</h1>
+          <h1>{isEditMode ? `✏️ ${season} 예측 수정` : `✏️ ${season} KBO 순위 예측`}</h1>
           <p>5강에 들 팀을 순서대로 선택하세요</p>
         </div>
+
+        {closed && (
+          <div className="kbo-season-notice">
+            {season} 시즌 예측은 마감됐어요. 결과는 점수판에서 볼 수 있어요.
+          </div>
+        )}
 
         {/* 이름 입력 */}
         <section className="form-section">
@@ -228,9 +241,9 @@ export default function KboPredictForm() {
         <button
           className="submit-btn"
           onClick={handleSubmit}
-          disabled={submitting}
+          disabled={submitting || closed}
         >
-          {submitting ? '저장 중...' : isEditMode ? '예측 수정하기' : '예측 제출하기'}
+          {closed ? '예측 마감' : submitting ? '저장 중...' : isEditMode ? '예측 수정하기' : '예측 제출하기'}
         </button>
       </div>
     </div>
